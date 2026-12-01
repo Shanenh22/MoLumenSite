@@ -6,14 +6,20 @@ import { photos, scenes } from '../config/images';
 import { orderServices, eligibilityLabel } from '../config/booking.ts';
 import YouTubeFacade from '../components/YouTubeFacade.astro';
 import { site } from '../config/site';
+import { utcKey } from '../lib/sky-calendar';
+import { isSkyEventPublished } from '../lib/sky-publishing';
 
 const welcomeId = site.integrations.welcomeVideoId;
 const welcomePoster = site.integrations.welcomeVideoPoster;
 const services = orderServices(await getCollection('services'), (s) => s.data.slug);
+// Render up to 6 events into HTML so the browser can roll the section forward
+// on the client without a new deployment. Only 2 are shown at a time; the rest
+// stay hidden until earlier ones expire. Mirrors the current-sky page approach.
+const now = new Date();
 const skyEvents = (await getCollection('skyEvents'))
-  .filter((e) => !e.data.draft && e.data.start >= new Date())
+  .filter((e) => isSkyEventPublished(e.data, now) && e.data.start >= now)
   .sort((a, b) => a.data.start.valueOf() - b.data.start.valueOf())
-  .slice(0, 2);
+  .slice(0, 6);
 const fmt = (d: Date) =>
   d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' });
 ---
@@ -161,13 +167,21 @@ const fmt = (d: Date) =>
   )}
 
   {skyEvents.length > 0 && (
-    <section class="section">
+    <section class="section" data-home-sky>
       <div class="container">
         <p class="eyebrow">Current sky</p>
         <h2>What I'm watching next</h2>
-        <div class="grid grid--2" style="margin-top: var(--space-6);">
+        {/* Up to 6 events are in the HTML; JS shows only the first 2 that are
+            still current. hidden is the default; the client script reveals them.
+            data-event-through matches the same convention as current-sky/index.astro. */}
+        <div class="grid grid--2" style="margin-top: var(--space-6);" data-home-sky-events>
           {skyEvents.map((e) => (
-            <article class="card">
+            <article
+              class="card"
+              data-sky-event
+              data-event-through={utcKey(e.data.displayThrough ?? e.data.end ?? e.data.start)}
+              hidden
+            >
               <p class="card__meta">{fmt(e.data.start)}</p>
               <h3><a href={`/current-sky/events/${e.id.replace(/\.mdx?$/, '')}/`}>{e.data.title}</a></h3>
               <p>{e.data.summary}</p>
@@ -178,6 +192,39 @@ const fmt = (d: Date) =>
       </div>
     </section>
   )}
+
+  <script>
+    // Reveal the first 2 sky-event cards whose event date has not yet passed.
+    // Runs on page load and re-checks every minute so the section stays current
+    // even when the visitor's tab has been open across midnight.
+    // Mirrors the rollover logic used on /current-sky/.
+    function todayUTCKey(): string {
+      const d = new Date();
+      const y = d.getUTCFullYear();
+      const m = String(d.getUTCMonth() + 1).padStart(2, '0');
+      const day = String(d.getUTCDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function refreshHomeSky(): void {
+      const cards = document.querySelectorAll<HTMLElement>('[data-sky-event]');
+      const today = todayUTCKey();
+      let shown = 0;
+      cards.forEach((card) => {
+        const through = card.dataset.eventThrough ?? '';
+        const show = through >= today && shown < 2;
+        card.hidden = !show;
+        if (show) shown += 1;
+      });
+      // If nothing survived (all events expired mid-visit), hide the whole
+      // section so the grid doesn't sit empty.
+      const section = document.querySelector<HTMLElement>('[data-home-sky]');
+      if (section) section.hidden = shown === 0;
+    }
+
+    refreshHomeSky();
+    window.setInterval(refreshHomeSky, 60_000);
+  </script>
 
   <section class="section">
     <div class="container feature-split feature-split--rev">
