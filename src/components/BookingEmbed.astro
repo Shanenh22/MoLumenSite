@@ -36,7 +36,7 @@ const configured = calUser.trim().length > 0;
 ---
 
 <div class="booking-pane">
-  <h2 id="pick-a-time">Pick a time</h2>
+  <h2 id="pick-a-time" tabindex="-1">Pick a time</h2>
   {configured && (
     <p class="booking-pane__choice" data-booking-choice hidden>
       <span>You chose <strong data-booking-choice-name /></span>{' '}
@@ -469,7 +469,11 @@ const configured = calUser.trim().length > 0;
     }),
   );
 
-  document.querySelector('[data-load-embed]')?.addEventListener('click', () => mountEmbed());
+  document.querySelector('[data-load-embed]')?.addEventListener('click', () => {
+    mountEmbed();
+    // The button that was pressed is gone now, so put focus where the calendar is.
+    document.getElementById('pick-a-time')?.focus({ preventScroll: true });
+  });
   fallback?.addEventListener('click', () => track('booking_external_fallback'));
 </script>
 

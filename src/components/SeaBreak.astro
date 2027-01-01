@@ -40,6 +40,8 @@ interface Props {
   flip?: boolean;
 }
 const { image, line, position, flip } = Astro.props;
+/** Only a band with words is a landmark worth announcing. */
+const Tag = line ? 'aside' : 'div';
 
 const style = [
   position ? `object-position: center ${position}` : null,
@@ -49,7 +51,7 @@ const style = [
   .join('; ');
 ---
 
-<aside class:list={['seabreak', line ? 'seabreak--quote' : 'seabreak--rest']}>
+<Tag class:list={['seabreak', line ? 'seabreak--quote' : 'seabreak--rest']}>
   <img
     class="seabreak__img"
     src={image.src}
@@ -69,4 +71,4 @@ const style = [
       </div>
     )
   }
-</aside>
+</Tag>

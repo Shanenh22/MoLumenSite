@@ -3243,6 +3243,12 @@ fieldset.booking-group > legend span {
     padding-block: 0 !important;
     background: none !important;
   }
+  .hero *,
+  .section--night,
+  .section--night * {
+    background: none !important;
+    color: #000 !important;
+  }
   .hero::after,
   .hero::before {
     display: none !important;
@@ -3652,9 +3658,6 @@ td > a:only-child {
   .cal-legend {
     display: none !important;
   }
-  .sky-calendar__month[hidden] {
-    display: block !important;
-  }
   .cal-grid {
     display: table !important;
     width: 100%;
@@ -3866,4 +3869,38 @@ td > a:only-child {
     gap: var(--space-3);
     padding: var(--space-2) var(--space-4);
   }
+}
+
+/* ---------- Keyboard, large text and small screens ---------- */
+/* Keep a focused control clear of the cookie banner while it is open. */
+html:has([data-consent]:not([hidden])) {
+  scroll-padding-bottom: 16rem;
+}
+/* Very large phone text wraps the header rather than cutting off "Menu". */
+@media (max-width: 767px) {
+  .site-header__inner {
+    flex-wrap: wrap;
+    row-gap: var(--space-1);
+  }
+}
+@media (max-width: 400px) {
+  .prose table :is(th, td),
+  .ws-table :is(th, td) {
+    padding-inline: var(--space-2);
+    overflow-wrap: anywhere;
+  }
+}
+/* The month grid is at its narrowest here, and "Retrograde" ran past its box. */
+@media (min-width: 768px) and (max-width: 819px) {
+  .cal-event .event-type {
+    font-size: 0.65rem;
+    letter-spacing: 0;
+  }
+}
+.footer-policies {
+  align-items: baseline;
+}
+/* The closing band and the footer are both dark: no pale stripe between them. */
+main:has(> .cta-band:last-child) + .site-footer {
+  margin-top: 0;
 }

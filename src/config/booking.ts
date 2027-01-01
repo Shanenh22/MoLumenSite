@@ -300,7 +300,7 @@ export function finalCtaAction(
   return {
     kind: "choose",
     label: "Review Booking Options",
-    ariaLabel: `Review the booking options for the ${service.name}`,
+    ariaLabel: `Review Booking Options: ${service.name}`,
     href: optionsAnchor,
     event: null,
   };

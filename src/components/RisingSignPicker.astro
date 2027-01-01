@@ -192,7 +192,11 @@ const signs = ZODIAC.map((name) => ({ name, slug: name.toLowerCase() }));
       if (select.value === '' || select.value === 'all') clearPreference();
       else choose(select.value, 'select');
     });
-    clear.addEventListener('click', clearPreference);
+    clear.addEventListener('click', () => {
+      clearPreference();
+      // This button hides itself, so hand focus back to the picker.
+      (phone.matches ? select : chips[0])?.focus();
+    });
 
     grids().forEach((grid) =>
       grid.addEventListener('click', (e) => {

@@ -314,7 +314,7 @@ const dayOfWeek = (key: string) =>
       return [...entries].filter((el) => !el.hidden).length;
     }
 
-    function render({ moveFocus = false, syncUrl = false } = {}) {
+    function render({ syncUrl = false } = {}) {
       sections.forEach((el, key) => {
         el.hidden = key !== current;
       });
@@ -332,8 +332,6 @@ const dayOfWeek = (key: string) =>
       const filteredEmpty = section?.querySelector<HTMLElement>('[data-cal-filtered]');
       if (filteredEmpty) filteredEmpty.hidden = !(published > 0 && n === 0);
 
-      if (moveFocus) section?.querySelector<HTMLElement>('.sky-calendar__heading')?.focus();
-
       if (syncUrl) {
         try {
           const url = new URL(location.href);
@@ -350,7 +348,11 @@ const dayOfWeek = (key: string) =>
     function goTo(key: string) {
       if (!sections.has(key)) return;
       current = key;
-      render({ moveFocus: true, syncUrl: true });
+      // Focus stays on the control, so a keyboard user can keep stepping through
+      // months. The polite status line announces the new month.
+      render({ syncUrl: true });
+      const active = document.activeElement as HTMLButtonElement | null;
+      if (!active || active === document.body || active.disabled) jump.focus();
     }
 
     root.querySelectorAll<HTMLButtonElement>('[data-cal-step]').forEach((btn) => {

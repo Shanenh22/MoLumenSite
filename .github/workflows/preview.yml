@@ -30,6 +30,8 @@ jobs:
         env:
           # Shows 2027 sky notes that are still waiting for Mo's approval.
           PUBLIC_REVIEW_BUILD: 'true'
+      # Never promote one of these versions to production in Cloudflare: it
+      # carries draft notes Mo has not approved. Merge to main instead.
       - name: Upload preview version
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

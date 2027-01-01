@@ -62,6 +62,10 @@ jobs:
           test -f dist/index.html || { echo "::error::dist/index.html missing"; exit 1; }
           test -f dist/llms.txt   || { echo "::error::dist/llms.txt missing"; exit 1; }
           test -f dist/_headers   || { echo "::error::dist/_headers missing"; exit 1; }
+          if grep -rlq "Draft for Mo to review" dist; then
+            echo "::error::Unapproved draft notes are in this build; refusing to deploy."
+            exit 1
+          fi
           pages=$(find dist -name '*.html' | wc -l)
           echo "Built $pages HTML pages."
           if [ "$pages" -lt 100 ]; then

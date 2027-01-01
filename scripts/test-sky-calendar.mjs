@@ -211,10 +211,8 @@ ok(
 await page.click("[data-cal-today]");
 ok("Today returns to the current month", (await visible())[0] === startMonth);
 ok(
-  "focus lands on the month heading, not the button",
-  await page.evaluate(
-    () => document.activeElement?.className === "sky-calendar__heading",
-  ),
+  "focus stays on the control that was used",
+  await page.evaluate(() => document.activeElement?.matches("[data-cal-today]") ?? false),
   await page.evaluate(() => document.activeElement?.className ?? "(none)"),
 );
 
