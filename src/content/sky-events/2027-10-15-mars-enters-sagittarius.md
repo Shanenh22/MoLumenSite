@@ -10,6 +10,7 @@ summary: "Mars enters Sagittarius, and effort heads for open country. Enthusiasm
 featured: false
 sourceNote: "Date, time and position computed with Swiss Ephemeris, 2027-01-01"
 lastVerified: 2027-01-01
+searchable: false
 draft: true
 ownerReview: false
 ---
@@ -18,4 +19,4 @@ After six weeks in the depths of Scorpio, Mars comes up for air. Sagittarius giv
 
 This is a generous, restless placement. It inspires other people. It also tends to leave before checking whether anyone packed the map.
 
-An Aries full moon falls earlier the same day, so there is plenty of fire about. Which adventure still appeals to you after you have pictured the dull part in the middle?
+An Aries full moon falls earlier the same day, so there is plenty of fire about. A fair test for a Sagittarian idea is whether it still appeals once the dull part in the middle has been pictured too.

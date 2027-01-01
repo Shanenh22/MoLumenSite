@@ -10,6 +10,7 @@ summary: "Jupiter in Leo and Saturn in Aries form a trine, the first of two this
 featured: false
 sourceNote: "Date, time and position computed with Swiss Ephemeris, 2027-01-01"
 lastVerified: 2027-01-01
+searchable: false
 draft: true
 ownerReview: false
 ---

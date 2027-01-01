@@ -17,9 +17,7 @@ const crumbs = [{ label: 'Search', href: '/search/' }];
       <p class="eyebrow">Find something specific</p>
       <h1>Search Mo Lumen Astrology</h1>
       <p class="lede">
-        Search is for when you already have a word, topic, or question in mind. If you are still
-        figuring out where to begin, <a href="/start-here/">Start Here</a> or
-        <a href="/explore/">Explore Astrology</a> will give the subject more structure.
+        Not sure what to look for? <a href="/start-here/">Start here</a>.
       </p>
     </div>
   </section>
@@ -48,7 +46,7 @@ const crumbs = [{ label: 'Search', href: '/search/' }];
 </BaseLayout>
 
 <script>
-  import { searchDocuments } from '../lib/search.mjs';
+  import { correctQuery, searchDocuments } from '../lib/search.mjs';
 
   const form = document.querySelector<HTMLFormElement>('[data-site-search]');
   const input = document.querySelector<HTMLInputElement>('#site-search');
@@ -70,17 +68,29 @@ const crumbs = [{ label: 'Search', href: '/search/' }];
     return documents;
   }
 
-  function render(query: string, matches: any[]) {
+  const HELP = `
+    <p>Try one or two words, or go to:</p>
+    <ul>
+      <li><a href="/readings/">Readings and prices</a></li>
+      <li><a href="/reading-finder/">Find your reading</a></li>
+      <li><a href="/birth-time/">Birth time help</a></li>
+      <li><a href="/booking-policy/">Cancel or reschedule</a></li>
+      <li><a href="/explore/">All astrology topics</a></li>
+      <li><a href="/contact/">Contact Mo</a></li>
+    </ul>`;
+
+  function render(query: string, matches: any[], typed = query) {
     if (!status || !results) return;
     if (!query.trim()) {
       status.textContent = 'Enter a topic to search the site.';
       results.innerHTML = '';
       return;
     }
+    const corrected = matches.length > 0 && typed !== query;
     status.textContent = matches.length
-      ? `${matches.length} result${matches.length === 1 ? '' : 's'} for “${query}”`
-      : `No close matches for “${query}”. Try a shorter term, or browse Explore Astrology.`;
-    results.innerHTML = matches.map((item) => `
+      ? `${corrected ? `Nothing matched “${typed}”. Here are ` : ''}${matches.length} result${matches.length === 1 ? '' : 's'} for “${query}”`
+      : `Nothing matched “${typed}”.`;
+    results.innerHTML = !matches.length ? HELP : matches.map((item) => `
       <article class="search-result">
         <p class="search-result__meta">${escapeHtml(item.category)}${item.date ? ` · ${escapeHtml(item.date)}` : ''}</p>
         <h2><a href="${escapeHtml(item.url)}" data-search-result data-result-category="${escapeHtml(item.category)}">${escapeHtml(item.title)}</a></h2>
@@ -96,9 +106,15 @@ const crumbs = [{ label: 'Search', href: '/search/' }];
     status.textContent = 'Searching…';
     try {
       const index = await ensureIndex();
-      render(cleaned, searchDocuments(index, cleaned, 20));
+      let used = cleaned;
+      let matches = searchDocuments(index, cleaned, 20);
+      if (!matches.length) {
+        used = correctQuery(index, cleaned) || cleaned;
+        if (used !== cleaned) matches = searchDocuments(index, used, 20);
+      }
+      render(used, matches, cleaned);
       // Intentionally do not send the query. Only the fact that search was used.
-      (window as any).mlTrack?.('site_search_used', { has_results: results.children.length > 0 });
+      (window as any).mlTrack?.('site_search_used', { has_results: matches.length > 0 });
     } catch {
       status.textContent = 'Search is unavailable right now. Browse Explore Astrology or Resources instead.';
       results.innerHTML = '';

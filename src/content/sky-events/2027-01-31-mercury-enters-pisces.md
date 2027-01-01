@@ -11,11 +11,12 @@ featured: false
 minor: true
 sourceNote: "Date, time and position computed with Swiss Ephemeris, 2027-01-01"
 lastVerified: 2027-01-01
+searchable: false
 draft: true
 ownerReview: false
 ---
 
-Mercury likes to sort. Pisces would rather absorb. Traditional astrology gives Mercury two forms of difficulty in this sign, and you can feel why: the tool for making distinctions has wandered into water.
+Mercury likes to sort. Pisces would rather absorb. Traditional astrology gives Mercury two [forms of difficulty](/explore/dignities/) in this sign, and you can feel why: the tool for making distinctions has wandered into water.
 
 It can also be a lovely placement for music, metaphor, and hearing what someone meant underneath what they said.
 

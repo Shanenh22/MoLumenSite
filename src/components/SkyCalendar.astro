@@ -123,14 +123,14 @@ const dayOfWeek = (key: string) =>
   */}
   <div class="sky-calendar__controls" data-cal-controls>
     <button type="button" class="btn btn--ghost" data-cal-step="-1">
-      <span aria-hidden="true">‹</span> Previous
+      <span aria-hidden="true">‹</span> <span class="sky-calendar__word">Previous<span class="visually-hidden"> month</span></span>
     </button>
     <label class="visually-hidden" for="cal-jump">Jump to month</label>
     <select id="cal-jump" class="sky-calendar__jump" data-cal-jump>
       {months.map((m) => <option value={m.key}>{shortMonthLabel(m.year, m.month)}</option>)}
     </select>
     <button type="button" class="btn btn--ghost" data-cal-step="1">
-      Next <span aria-hidden="true">›</span>
+      <span class="sky-calendar__word">Next<span class="visually-hidden"> month</span></span> <span aria-hidden="true">›</span>
     </button>
     <button type="button" class="btn btn--ghost" data-cal-today>Today</button>
   </div>
@@ -338,6 +338,8 @@ const dayOfWeek = (key: string) =>
         try {
           const url = new URL(location.href);
           url.searchParams.set('m', current);
+          if (filter === 'all') url.searchParams.delete('type');
+          else url.searchParams.set('type', filter);
           history.replaceState(null, '', url);
         } catch (e) {
           /* URL state is a convenience; never let it break navigation */
@@ -375,14 +377,18 @@ const dayOfWeek = (key: string) =>
       track('sky_calendar_today');
     });
 
+    function applyFilter(next: string) {
+      filter = next;
+      filterButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === next)));
+      root!.querySelectorAll<HTMLElement>('[data-event-type]').forEach((el) => {
+        el.hidden = filter !== 'all' && el.dataset.eventType !== filter;
+      });
+    }
+
     filterButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
-        filter = btn.dataset.filter!;
-        filterButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-        root.querySelectorAll<HTMLElement>('[data-event-type]').forEach((el) => {
-          el.hidden = filter !== 'all' && el.dataset.eventType !== filter;
-        });
-        render();
+        applyFilter(btn.dataset.filter!);
+        render({ syncUrl: true });
         track('sky_calendar_filter', { filter });
       });
     });
@@ -393,6 +399,10 @@ const dayOfWeek = (key: string) =>
         track('sky_event_open', { from: 'calendar', type: link.dataset.eventType || 'unknown' });
       }
     });
+
+    // Coming back from an event keeps the filter as well as the month.
+    const wanted = new URLSearchParams(location.search).get('type');
+    if (wanted && [...filterButtons].some((b) => b.dataset.filter === wanted)) applyFilter(wanted);
 
     track('sky_calendar_view', {
       from: document.referrer.includes('/current-sky/') ? 'list' : 'direct',

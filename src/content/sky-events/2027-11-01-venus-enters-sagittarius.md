@@ -11,6 +11,7 @@ featured: false
 minor: true
 sourceNote: "Date, time and position computed with Swiss Ephemeris, 2027-01-01"
 lastVerified: 2027-01-01
+searchable: false
 draft: true
 ownerReview: false
 ---
@@ -19,4 +20,4 @@ Venus began 2027 by moving into Sagittarius, and now it comes back around. It ha
 
 Sagittarius loves with its eyes on the horizon. It wants to share an idea, a trip, or a laugh that gets out of hand. Honesty is part of its charm, even when the delivery needs work.
 
-After the privacy of Scorpio, this can feel like opening the windows. What have you learned this year about the company you want to keep?
+After the privacy of Scorpio, this can feel like opening the windows. If Venus is crossing something important in your chart, January may be worth comparing with now.

@@ -11,6 +11,7 @@ featured: false
 minor: true
 sourceNote: "Date, time and position computed with Swiss Ephemeris, 2027-01-01"
 lastVerified: 2027-01-01
+searchable: false
 draft: true
 ownerReview: false
 ---
@@ -19,4 +20,4 @@ Aries lights the match. Taurus wonders whether there is enough wood for the even
 
 This sign knows the value of repetition: the same walk, the same garden bed, the same good bread. It can also stay put long after the reason for staying has gone.
 
-Chiron arrived in Taurus last week, which adds a more tender note to the month. What does enough feel like to you, physically, when you notice it?
+Chiron arrived in Taurus last week, which adds a more tender note to the month. Where any of this lands for you depends on the house Taurus occupies in your chart.

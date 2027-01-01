@@ -37,6 +37,12 @@ const configured = calUser.trim().length > 0;
 
 <div class="booking-pane">
   <h2 id="pick-a-time">Pick a time</h2>
+  {configured && (
+    <p class="booking-pane__choice" data-booking-choice hidden>
+      <span>You chose <strong data-booking-choice-name /></span>{' '}
+      <a href="#choose-your-reading">Change</a>
+    </p>
+  )}
 
   {
     configured ? (
@@ -54,12 +60,13 @@ const configured = calUser.trim().length > 0;
             for times.
           </p>
         </div>
-        <div id="cal-mount" data-cal-mount aria-live="polite" />
+        <p class="booking-embed__status" role="status" data-embed-status hidden />
+        <div id="cal-mount" data-cal-mount />
       </div>
     ) : (
       <div class="card booking-embed__pending">
         <p>
-          <strong>Online scheduling is being set up.</strong> Until it's live, email Mo and she'll
+          <strong>Online scheduling is being set up.</strong> Until it's live, email me and I'll
           find a time with you, usually within a day.
         </p>
         <p style="margin: 0;">
@@ -75,19 +82,16 @@ const configured = calUser.trim().length > 0;
     {configured && (
       <>
         If the calendar doesn't load,{' '}
-        <a data-booking-fallback href={`https://cal.com/${calUser}`} rel="noopener" target="_blank">
-          open the booking page in a new tab
-        </a>
-        .{' '}
+        <a data-booking-fallback href={`https://cal.com/${calUser}`} rel="noopener" target="_blank">open the booking page in a new tab</a>.{' '}
       </>
     )}
-    Prefer to talk first? Referral clients often do, just <a href={`mailto:${site.email}`}>email Mo</a>{' '}
-    and she'll take it from there.
+    Prefer to talk first? Just <a href={`mailto:${site.email}`}>email me</a>{' '}
+    and I'll take it from there.
   </p>
 </div>
 
 <script>
-  type Bookable = { key: string; name: string; event: string };
+  type Bookable = { key: string; name: string; event: string; duration: string; price: string | null };
 
   const root = document.querySelector<HTMLElement>('[data-embed-root]');
   const radios = document.querySelectorAll<HTMLInputElement>('input[name="booking-service"]');
@@ -153,8 +157,34 @@ const configured = calUser.trim().length > 0;
     return new URL(path, 'https://cal.com/').toString();
   }
 
+  const choice = document.querySelector<HTMLElement>('[data-booking-choice]');
+  const choiceName = document.querySelector<HTMLElement>('[data-booking-choice-name]');
+
   function updateFallback() {
     if (fallback && calUser) fallback.href = calUrl(calUser, selectedEvent());
+    // Say what is about to be booked, next to where it is paid for.
+    const b = bookables[selectedKey()];
+    if (choice && choiceName && b) {
+      // An option's name already carries its length, so only add what is missing.
+      const parts = b.name.includes(b.duration) ? [b.name] : [b.name, b.duration];
+      choiceName.textContent = [...parts, b.price].filter(Boolean).join(', ');
+      choice.hidden = false;
+    }
+  }
+
+  const status = document.querySelector<HTMLElement>('[data-embed-status]');
+  function setStatus(text: string, withLink = false) {
+    if (!status) return;
+    status.hidden = !text;
+    status.textContent = text;
+    if (text && withLink) {
+      const a = document.createElement('a');
+      a.href = calUrl(calUser, selectedEvent());
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = 'Open it in a new tab';
+      status.append(' ', a, '.');
+    }
   }
 
   /**
@@ -200,9 +230,12 @@ const configured = calUser.trim().length > 0;
   }
 
   function showEmbedFailure(mount: HTMLElement) {
+    clearTimers();
+    setStatus('');
     mount.innerHTML = '';
+    mount.classList.add('is-failed');
     const p = document.createElement('p');
-    p.className = 'card__meta';
+    p.setAttribute('role', 'alert');
     p.textContent = 'The calendar could not load. ';
     const a = document.createElement('a');
     a.href = calUser ? calUrl(calUser, selectedEvent()) : 'mailto:mo@molumen.com';
@@ -210,13 +243,44 @@ const configured = calUser.trim().length > 0;
     a.rel = 'noopener';
     a.textContent = 'Open the booking page in a new tab';
     p.appendChild(a);
-    mount.appendChild(p);
+    const retry = document.createElement('button');
+    retry.type = 'button';
+    retry.className = 'btn btn--ghost';
+    retry.textContent = 'Try again';
+    retry.addEventListener('click', () => {
+      // A script that never arrived has to be requested again from scratch.
+      if (!scriptArrived) {
+        document.querySelector('script[src="https://app.cal.com/embed/embed.js"]')?.remove();
+        delete (window as any).Cal;
+        eventsBound = false;
+      }
+      mountEmbed();
+    });
+    mount.append(p, retry);
     track('booking_embed_failed', { service: selectedKey() });
   }
 
   let calLoaded = false;
+  let slowTimer = 0;
   let failureTimer = 0;
-  let successBound = false;
+  let eventsBound = false;
+  let scriptArrived = false;
+  let openReported = false;
+  let readyReported = false;
+
+  function clearTimers() {
+    window.clearTimeout(slowTimer);
+    window.clearTimeout(failureTimer);
+  }
+
+  /** Cal.com says the calendar is on screen. */
+  function calendarReady() {
+    clearTimers();
+    setStatus('');
+    if (readyReported) return;
+    readyReported = true;
+    track('booking_calendar_ready', { service: selectedKey() });
+  }
 
   /**
    * The payment form can be much taller than Cal.com's success view. When Cal
@@ -266,8 +330,8 @@ const configured = calUser.trim().length > 0;
    *    would attach a second handler per switch and report one booking as
    *    several.
    */
-  function bindBookingSuccess() {
-    if (successBound) return;
+  function bindCalEvents() {
+    if (eventsBound) return;
     const Cal = (window as any).Cal;
     if (typeof Cal !== 'function') return;
     Cal('on', {
@@ -277,7 +341,15 @@ const configured = calUser.trim().length > 0;
         revealBookingConfirmation();
       },
     });
-    successBound = true;
+    Cal('on', { action: 'linkReady', callback: calendarReady });
+    Cal('on', {
+      action: 'linkFailed',
+      callback: () => {
+        const mount = document.querySelector<HTMLElement>('[data-cal-mount]');
+        if (mount) showEmbedFailure(mount);
+      },
+    });
+    eventsBound = true;
   }
 
   function mountEmbed() {
@@ -285,10 +357,13 @@ const configured = calUser.trim().length > 0;
     const prompt = document.querySelector<HTMLElement>('[data-embed-prompt]');
     if (!mount || !calUser) return;
 
-    mount.classList.add('is-loading');
-    mount.textContent = 'Loading available times…';
+    clearTimers();
+    setStatus("Loading Mo's available times. This can take a few seconds.");
 
     ensureCalLoader();
+    document
+      .querySelector('script[src="https://app.cal.com/embed/embed.js"]')
+      ?.addEventListener('load', () => (scriptArrived = true), { once: true });
     const Cal = (window as any).Cal;
     if (typeof Cal !== 'function') {
       showEmbedFailure(mount);
@@ -296,8 +371,11 @@ const configured = calUser.trim().length > 0;
     }
 
     mount.innerHTML = '';
+    mount.classList.remove('is-failed');
     try {
       Cal('init', { origin: 'https://cal.com' });
+      // Bound before the calendar is requested, so a fast "ready" is not missed.
+      bindCalEvents();
       Cal('inline', {
         elementOrSelector: '#cal-mount',
         // selectedEvent() is allowlisted against the server-rendered map, so a
@@ -315,7 +393,6 @@ const configured = calUser.trim().length > 0;
         hideEventTypeDetails: false,
         layout: 'month_view',
       });
-      bindBookingSuccess();
     } catch {
       showEmbedFailure(mount);
       return;
@@ -323,12 +400,16 @@ const configured = calUser.trim().length > 0;
 
     calLoaded = true;
     if (prompt) prompt.hidden = true;
-    mount.classList.remove('is-loading');
-    track('booking_embed_open', { service: selectedKey() });
+    if (!openReported) {
+      openReported = true;
+      track('booking_embed_open', { service: selectedKey() });
+    }
 
     // Cal renders asynchronously. Give it room, then check something arrived
     // rather than leaving the visitor staring at an empty box.
-    window.clearTimeout(failureTimer);
+    slowTimer = window.setTimeout(() => {
+      setStatus('Not seeing the calendar yet?', true);
+    }, 6000);
     failureTimer = window.setTimeout(() => {
       if (mount.childElementCount === 0) showEmbedFailure(mount);
     }, 15000);
@@ -383,6 +464,7 @@ const configured = calUser.trim().length > 0;
   radios.forEach((r) =>
     r.addEventListener('change', () => {
       updateFallback();
+      track('booking_reading_selected', { service: selectedKey() });
       if (calLoaded) mountEmbed(); // reload the calendar for the new reading
     }),
   );
@@ -392,6 +474,13 @@ const configured = calUser.trim().length > 0;
 </script>
 
 <style>
+  .booking-pane__choice {
+    margin-block: 0 var(--space-4);
+  }
+  .booking-pane__choice a {
+    display: inline-block;
+    padding-block: 0.5rem;
+  }
   [data-cal-mount] {
     scroll-margin-top: 6rem;
   }

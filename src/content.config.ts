@@ -95,6 +95,13 @@ const skyEvents = defineCollection({
     /** Retrogrades only: position at `end`, and the date the planet backs into the previous sign. */
     endPosition: z.string().optional(),
     signChange: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.date().optional()),
+    /** Retrogrades only: when the planet first crosses, and finally clears, the same degrees. */
+    shadowStart: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.date().optional()),
+    shadowEnd: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.date().optional()),
+    /** Optional page heading, when `title` alone would not say what or when. */
+    heading: z.string().optional(),
+    /** Short calendar notes set this to false so search engines skip them. */
+    searchable: z.boolean().default(true),
     /** Optional search-result title and description. The page heading stays `title`. */
     seoTitle: z.string().optional(),
     seoDescription: z.string().optional(),

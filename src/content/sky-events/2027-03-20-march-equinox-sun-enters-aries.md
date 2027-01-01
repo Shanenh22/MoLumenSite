@@ -11,6 +11,7 @@ summary: "The Sun enters Aries at the March equinox, when day and night are clos
 featured: false
 sourceNote: "Date, time and position computed with Swiss Ephemeris, 2027-01-01"
 lastVerified: 2027-01-01
+searchable: false
 draft: true
 ownerReview: false
 ---

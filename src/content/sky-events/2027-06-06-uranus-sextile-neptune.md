@@ -6,15 +6,16 @@ exactAt: 2027-06-06T10:08:00Z
 position: "Uranus 6°21′ Gemini, Neptune 6°21′ Aries"
 timezone: "America/Chicago"
 planets: ["Uranus", "Neptune"]
-summary: "Uranus and Neptune meet in a second exact sextile, now near 6° of Gemini and Aries. An idea that first appeared in January may have a clearer outline."
+summary: "Uranus and Neptune form their last exact sextile in a series that began in 2025, now near 6° of Gemini and Aries. Ideas that have been forming for a while may have a clearer outline."
 featured: false
 sourceNote: "Date, time and position computed with Swiss Ephemeris, 2027-01-01"
 lastVerified: 2027-01-01
+searchable: false
 draft: true
 ownerReview: false
 ---
 
-The same cooperative angle that was exact in January returns, a few degrees further along. Two slow planets are still talking, and by now the conversation has some history.
+This cooperative angle was first exact in August 2025 and most recently in January. Today is the fifth and last time in the series, so the conversation has some history.
 
 Uranus in Gemini experiments with language, tools, and connection. Neptune in Aries dreams about beginnings. Inspiration comes readily here. Discernment has to be invited.
 

@@ -13,11 +13,12 @@ featured: false
 minor: true
 sourceNote: "Date, time and position computed with Swiss Ephemeris, 2027-01-01"
 lastVerified: 2027-01-01
+searchable: false
 draft: true
 ownerReview: false
 ---
 
-Chiron spends several months of every year in retrograde motion, so this is an ordinary turn. What makes it interesting is how new Taurus still is as a setting.
+Chiron, a small body between Saturn and Uranus, spends several months of every year in retrograde motion, so this is an ordinary turn. What makes it interesting is how new Taurus still is as a setting.
 
 Since April the questions have been physical and practical. What do I need in order to feel steady? What do I believe I have to earn? Where does my body disagree with my schedule?
 

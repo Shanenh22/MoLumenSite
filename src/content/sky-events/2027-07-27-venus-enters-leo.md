@@ -11,11 +11,12 @@ featured: false
 minor: true
 sourceNote: "Date, time and position computed with Swiss Ephemeris, 2027-01-01"
 lastVerified: 2027-01-01
+searchable: false
 draft: true
 ownerReview: false
 ---
 
-Venus in Leo gives with both hands. It enjoys romance, color, good seats, and the pleasure of celebrating someone properly.
+Venus in Leo gives with both hands. It enjoys color, good seats, a grand gesture, and the pleasure of celebrating someone properly.
 
 Jupiter has only just moved on to Virgo, so the atmosphere is changing from abundance toward discernment while Venus is still pouring the wine.
 

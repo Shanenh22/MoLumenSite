@@ -1,5 +1,5 @@
 import fs from 'node:fs/promises';
-import { searchDocuments } from '../src/lib/search.mjs';
+import { correctQuery, searchDocuments } from '../src/lib/search.mjs';
 
 const indexPath = 'dist/search-index.json';
 const raw = await fs.readFile(indexPath, 'utf8');
@@ -64,6 +64,37 @@ expectIncluded('horoscope', '/horoscopes/', 3);
 expectIncluded('cost', '/readings/', 5);
 expectIncluded('recording', '/booking-policy/', 8);
 expectIncluded('career purpose', '/explore/personal-purpose/', 8);
+
+// Questions as people actually type them.
+expectIncluded('how much does it cost', '/readings/', 5);
+expectIncluded('how much is a reading', '/readings/', 5);
+expectIncluded('gift certificate', '/readings/gift/', 2);
+expectIncluded('gift card', '/readings/gift/', 2);
+expectIncluded('cancel my appointment', '/booking-policy/', 3);
+expectIncluded('phone number', '/contact/', 3);
+expectIncluded('love', '/readings/relationship/', 5);
+
+// Misspellings are corrected only when the typed word is not on the site.
+for (const [typed, fixed] of [
+  ['mercury retrogade', 'mercury retrograde'],
+  ['natel chart', 'natal chart'],
+  ['ascendent', 'ascendant'],
+  ['compatability', 'compatibility'],
+  ['jupitor', 'jupiter'],
+  ['sagitarius', 'sagittarius'],
+]) {
+  const got = correctQuery(documents, typed);
+  if (got !== fixed) fail(`${typed} should be corrected to ${fixed}; got ${got || '(nothing)'}`);
+  else if (!searchDocuments(documents, got, 5).length) fail(`${fixed} should return results`);
+}
+if (correctQuery(documents, 'saturn return')) fail('a correct search must not be changed');
+
+// Dated sky notes run forward from today.
+const moonHits = searchDocuments(documents, 'next full moon', 20, Date.parse('2027-01-01T12:00:00-06:00'))
+  .filter((item) => item.date);
+if (moonHits[0] && Date.parse(moonHits[0].date) < Date.parse('2027-01-01')) {
+  fail(`next full moon should lead with a coming date; got ${moonHits[0].date}`);
+}
 
 // Current-sky searches may have several dated matches. Event-detail results,
 // unlike the Current Sky hub or annual overview, must always carry the date.

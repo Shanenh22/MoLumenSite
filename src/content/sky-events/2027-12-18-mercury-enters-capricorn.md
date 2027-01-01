@@ -6,11 +6,12 @@ exactAt: 2027-12-18T11:58:00Z
 timezone: "America/Chicago"
 planets: ["Mercury"]
 sign: "Capricorn"
-summary: "Mercury enters Capricorn, and thinking turns practical, economical, and dry-humored. Plans get shorter and more likely to happen."
+summary: "Mercury enters Capricorn, and thinking turns practical, economical, and dry-humored. The plan gets shorter, and the questions get more specific."
 featured: false
 minor: true
 sourceNote: "Date, time and position computed with Swiss Ephemeris, 2027-01-01"
 lastVerified: 2027-01-01
+searchable: false
 draft: true
 ownerReview: false
 ---

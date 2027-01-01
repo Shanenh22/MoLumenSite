@@ -6,7 +6,8 @@ import CTABand from '../../../components/CTABand.astro';
 import RisingSignGuidance from '../../../components/RisingSignGuidance.astro';
 import { bandFor, celestial, ocean, type SiteImage } from '../../../config/images';
 import RetrogradeHouses from '../../../components/RetrogradeHouses.astro';
-import { SKY_TYPE_SHORT, exactTimeLabel } from '../../../lib/sky-calendar';
+import { site } from '../../../config/site';
+import { SKY_TYPE_SHORT, dayKeyInTimeZone, exactTimeLabel, utcKey } from '../../../lib/sky-calendar';
 import { isReviewBuild, isSkyEventPublished } from '../../../lib/sky-publishing';
 
 export async function getStaticPaths() {
@@ -40,7 +41,8 @@ const monthYear = e.start.toLocaleDateString('en-US', {
 });
 const pageTitle = `${e.title}: ${monthYear}`;
 /** People search for the event and its date, so single-day events carry the full date. */
-const heading = e.end || e.title.includes(':') ? e.title : `${e.title}: ${fmt(e.start)}`;
+const heading =
+  e.heading ?? (e.end || e.title.includes(':') ? e.title : `${e.title}: ${fmt(e.start)}`);
 const datedTitle = `${heading} | Mo Lumen Astrology`;
 const seoTitle = e.seoTitle ?? (!e.end && datedTitle.length <= 60 ? datedTitle : undefined);
 const isMoon = e.eventType === 'lunation' || e.eventType === 'eclipse';
@@ -53,8 +55,38 @@ const seoDescription =
         timeZone: 'America/Chicago',
       })} Central, ${e.position}. What it means and where it falls for your rising sign.`
     : e.summary);
+/** These short notes have no rising-sign section, and the closing band already offers a reading. */
+const hasRisingGuide = isMoon || Boolean(e.end && e.sign);
 const moment =
   e.eventType === 'eclipse' ? 'eclipse' : /new moon/i.test(e.title) ? 'new moon' : /full moon/i.test(e.title) ? 'full moon' : 'transit';
+/** A finished event points to the next one of the same kind, so old pages stay useful. */
+const isPast = utcKey(e.displayThrough ?? e.end ?? e.start) < dayKeyInTimeZone(now, site.timezone);
+const family = (x: typeof e) =>
+  x.eventType === 'retrograde' && x.end
+    ? `retrograde ${x.planets[0]}`
+    : x.eventType === 'eclipse'
+      ? 'eclipse'
+      : x.eventType === 'lunation'
+        ? x.title
+        : undefined;
+const successor =
+  isPast && family(e)
+    ? allEvents.find(
+        (item) =>
+          family(item.data) === family(e) &&
+          utcKey(item.data.start) >= dayKeyInTimeZone(now, site.timezone),
+      )
+    : undefined;
+
+const guide = (
+  {
+    lunation: { href: '/explore/moon-phases/', label: 'How to read the moon phases' },
+    eclipse: { href: '/explore/eclipses/', label: 'What eclipses mean in astrology' },
+    retrograde: { href: '/explore/retrogrades/', label: 'How retrogrades work' },
+    ingress: { href: '/explore/signs/', label: 'What the twelve signs describe' },
+    aspect: { href: '/explore/aspects/', label: 'How aspects connect two planets' },
+  } as Record<string, { href: string; label: string }>
+)[e.eventType];
 const crumbs = [
   { label: 'Current Sky', href: '/current-sky/' },
   { label: e.title, href: `/current-sky/events/${slug}/` },
@@ -83,6 +115,7 @@ const heroImage = heroFor();
   path={`/current-sky/events/${slug}/`}
   breadcrumbs={crumbs}
   ogType="article"
+  noindex={!e.searchable}
 >
   <Breadcrumbs crumbs={crumbs} />
   <article>
@@ -113,25 +146,48 @@ const heroImage = heroFor();
         {isReviewBuild && e.draft && (
           <p class="callout"><strong>Draft for Mo to review.</strong> This note is on the review site only.</p>
         )}
+        {successor && (
+          <p class="callout">
+            This one has passed. Next: <a href={`/current-sky/events/${successor.id.replace(/\.mdx?$/, '')}/`}>{successor.data.title}</a>, {fmt(successor.data.start)}.
+          </p>
+        )}
         {(e.exactAt || e.position) && (
           <dl class="sky-facts">
             {e.exactAt && <div><dt>Exact</dt><dd>{exactTimeLabel(e.exactAt)}</dd></div>}
             {e.position && !e.end && <div><dt>Position</dt><dd>{e.position}</dd></div>}
+            {e.shadowStart && <div><dt>Shadow begins</dt><dd>{fmt(e.shadowStart)}</dd></div>}
             {e.end && e.position && <div><dt>Turns retrograde</dt><dd>{fmt(e.start)}, at {e.position}</dd></div>}
             {e.signChange && e.endPosition && <div><dt>Returns to {e.endPosition.split(' ').at(-1)}</dt><dd>{fmt(e.signChange)}</dd></div>}
             {e.end && e.endPosition && <div><dt>Turns direct</dt><dd>{fmt(e.end)}, at {e.endPosition}</dd></div>}
+            {e.shadowEnd && <div><dt>Shadow ends</dt><dd>{fmt(e.shadowEnd)}</dd></div>}
           </dl>
+        )}
+        {e.shadowStart && e.shadowEnd && (
+          <p class="card__meta">
+            The shadow is the time before and after a retrograde when {e.planets[0]} crosses the same
+            stretch of the zodiac going forward.
+          </p>
         )}
         <Content />
         <aside class="callout">
           <p><strong>Have a question of your own about this {moment}?</strong></p>
-          <p>
-            Your rising sign gives the broad picture. A reading looks at your whole chart, the timing
-            around it, and what is actually happening in your life.
-          </p>
-          <p style="margin-bottom: 0;">
-            <a class="btn btn--primary" href="/reading-finder/">Find Your Reading</a>
-          </p>
+          {hasRisingGuide ? (
+            <>
+              <p>
+                Your rising sign gives the broad picture. A reading looks at your whole chart, the
+                timing around it, and what is actually happening in your life.
+              </p>
+              <p style="margin-bottom: 0;">
+                <a class="btn btn--primary" href="/reading-finder/">Find Your Reading</a>
+              </p>
+            </>
+          ) : (
+            <p style="margin-bottom: 0;">
+              For the broad picture, see the <a href="/horoscopes/">horoscopes by rising sign</a>. A
+              <a href="/reading-finder/">reading</a> looks at your whole chart and what is actually
+              happening in your life.
+            </p>
+          )}
         </aside>
         <hr />
         <p class="card__meta">
@@ -167,6 +223,14 @@ const heroImage = heroFor();
           <h2>Keep the larger cycle in view</h2>
           <p>The calendar gathers the dates so you can see what comes before and after this event.</p>
         </>
+      )}
+      {(guide || e.start.getUTCFullYear() === 2027) && (
+        <ul>
+          {guide && <li><a href={guide.href}>{guide.label}</a></li>}
+          {e.start.getUTCFullYear() === 2027 && (
+            <li><a href="/current-sky/the-sky-in-2027/">All the 2027 eclipses, retrogrades, and moons</a></li>
+          )}
+        </ul>
       )}
       <p>
         <a href="/current-sky/calendar/">See the Sky Calendar</a> ·

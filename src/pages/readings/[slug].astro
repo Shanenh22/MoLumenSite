@@ -26,7 +26,9 @@ export async function getStaticPaths() {
 const { service } = Astro.props;
 const s = service.data;
 const all = await getCollection('services');
-const related = all.filter((x) => s.related.includes(x.data.slug));
+const related = all
+  .filter((x) => s.related.includes(x.data.slug))
+  .sort((a, b) => Number(a.data.audience === 'established') - Number(b.data.audience === 'established'));
 const actions = bookingActions(s);
 const multiOption = actions.length > 1;
 const finalCta = finalCtaAction(s);
@@ -34,11 +36,17 @@ const testimonial = (await getCollection('testimonials'))
   .filter((t) => t.data.approved && t.data.service === s.slug)
   .sort((a, b) => a.id.localeCompare(b.id))[0];
 const breakImage = bandFor(s.slug, 7);
+/** Asked most before paying, so these follow the reading's own questions. */
+const FIRST_FAQS = ['no-birth-time', 'cancel-or-reschedule', 'what-is-reading'];
+const faqRank = (id: string) => {
+  const i = FIRST_FAQS.indexOf(id);
+  return i === -1 ? FIRST_FAQS.length : i;
+};
 const faqs = (await getCollection('faqs'))
   .filter((f) => f.data.scope === 'global' || f.data.scope === s.slug)
   .sort((a, b) => {
     const scoped = (f: typeof a) => (f.data.scope === s.slug ? 0 : 1);
-    return scoped(a) - scoped(b) || a.data.order - b.data.order;
+    return scoped(a) - scoped(b) || faqRank(a.id) - faqRank(b.id) || a.data.order - b.data.order;
   })
   .slice(0, 5);
 const crumbs = [
@@ -118,9 +126,18 @@ if (faqs.length > 0) {
           {s.audience === 'established' && <li>Established clients</li>}
         </ul>
         <p class="hero__cta">
-          <a class="btn btn--accent" href="#fit">See if this reading fits</a>
-          <a class="btn btn--ghost" href="/reading-finder/">Not sure? Find your reading</a>
+          {s.audience === 'established' ? (
+            <a class="btn btn--accent" href="#fit">See if this reading fits</a>
+          ) : (
+            <>
+              <a class="btn btn--accent" href={multiOption ? '#options' : actions[0].href} aria-label={multiOption ? undefined : actions[0].ariaLabel}>
+                {multiOption ? 'Choose your length and book' : 'Book this reading'}
+              </a>
+              <a class="btn btn--ghost" href="#fit">See if this reading fits</a>
+            </>
+          )}
         </p>
+        <p class="card__meta"><a href="/reading-finder/">Not sure? Find your reading</a></p>
       </div>
       {serviceImages[s.slug] && (
         <img
@@ -157,7 +174,17 @@ if (faqs.length > 0) {
     </div>
   </section>
 
-  {s.audience === 'established' && <EstablishedClientChooser currentSlug={s.slug} />}
+  {testimonial && (
+    <section class="section section--flush-top">
+      <div class="container" style="max-width: 46rem;">
+        <p class="eyebrow">In their words</p>
+        <figure class="quote-card">
+          <blockquote>{testimonial.data.quote}</blockquote>
+          <figcaption>{testimonial.data.attribution} · {s.shortName.toLowerCase()} reading</figcaption>
+        </figure>
+      </div>
+    </section>
+  )}
 
   <section class="section section--alt">
     <div class="container">
@@ -171,8 +198,22 @@ if (faqs.length > 0) {
         <dt>Who can book</dt>
         <dd>{s.audience === 'new' ? 'New clients: no prior reading needed' : s.audience === 'established' ? 'Established clients: after a natal reading with Mo' : 'New and returning clients'}</dd>
         <dt>Birth data</dt>
-        <dd>{s.birthDataRequired === 'none' ? 'Not needed' : s.birthDataRequired === 'both' ? 'Date, time, and place for both people' : 'Your date, exact time, and place of birth'}</dd>
+        <dd>
+          {s.birthDataRequired === 'none' ? 'Not needed' : (
+            <>
+              {s.birthDataRequired === 'both' ? 'Date, place, and time for both people' : 'Your birth date, place, and time'},
+              as exact as you know it. <a href="/birth-time/#unknown">No birth time?</a> You can still book.
+            </>
+          )}
+        </dd>
         <dt>Afterward</dt><dd>{s.deliverables.join(' + ')}</dd>
+        <dt>If plans change</dt>
+        <dd>
+          Cancel or reschedule at least 48 hours before and there is no charge. Inside 48 hours, what
+          you paid is held as credit toward a future session. <a href="/booking-policy/">Booking policy</a>
+        </dd>
+        <dt>Your astrologer</dt>
+        <dd>Mo Lumen. <a href="/credentials/">See my training</a></dd>
       </dl>
 
       {s.options.length > 0 && (
@@ -184,7 +225,7 @@ if (faqs.length > 0) {
               return (
                 <article class="card">
                   <h3 style="font-size: var(--text-lg); margin: 0;">{o.label}</h3>
-                  <p class="card__meta" style="margin: 0;">{o.durationLabel}</p>
+                  {!o.label.includes(o.durationLabel) && <p class="card__meta" style="margin: 0;">{o.durationLabel}</p>}
                   <p class="price" style="margin: 0;">${o.price}</p>
                   {o.note && <p style="margin: 0;">{o.note}</p>}
                   {multiOption && <p class="card__actions" style="margin-top: auto;"><a class="btn btn--accent" href={a.href} aria-label={a.ariaLabel}>{a.label}</a></p>}
@@ -201,6 +242,8 @@ if (faqs.length > 0) {
     </div>
   </section>
 
+  {s.audience === 'established' && <EstablishedClientChooser currentSlug={s.slug} />}
+
   <section class="section">
     <div class="container grid grid--2">
       <div class="prose flow">
@@ -216,18 +259,6 @@ if (faqs.length > 0) {
       </div>
     </div>
   </section>
-
-  {testimonial && (
-    <section class="section section--alt">
-      <div class="container" style="max-width: 46rem;">
-        <p class="eyebrow">In their words</p>
-        <figure class="quote-card">
-          <blockquote>{testimonial.data.quote}</blockquote>
-          <figcaption>{testimonial.data.attribution} · {s.shortName.toLowerCase()} reading</figcaption>
-        </figure>
-      </div>
-    </section>
-  )}
 
   <SeaBreak image={breakImage} />
 
@@ -254,6 +285,9 @@ if (faqs.length > 0) {
           {related.map((r) => (
             <article class="card">
               <h3 style="margin: 0;"><a href={`/readings/${r.data.slug}/`}>{r.data.name}</a></h3>
+              {s.audience !== 'established' && r.data.audience === 'established' && (
+                <p class="card__meta" style="margin: 0;">For returning clients, after a natal reading</p>
+              )}
               <p style="margin: 0;">{r.data.purpose}</p>
             </article>
           ))}

@@ -10,6 +10,7 @@ summary: "Mercury stations direct at 21° Aquarius, ending the first of three re
 featured: false
 sourceNote: "Date, time and position computed with Swiss Ephemeris, 2027-01-01"
 lastVerified: 2027-01-01
+searchable: false
 draft: true
 ownerReview: false
 ---

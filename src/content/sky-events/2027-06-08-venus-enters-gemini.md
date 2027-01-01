@@ -11,6 +11,7 @@ featured: false
 minor: true
 sourceNote: "Date, time and position computed with Swiss Ephemeris, 2027-01-01"
 lastVerified: 2027-01-01
+searchable: false
 draft: true
 ownerReview: false
 ---
@@ -19,4 +20,4 @@ Venus leaves the quiet satisfactions of Taurus and goes looking for company. In 
 
 This placement keeps things light, and lightness has real value. It can also slide past a difficult subject with a joke.
 
-Mercury, which rules Gemini, turns retrograde in two days. An old friend, an old message, or an old interest may drift back through. You can enjoy the visit without deciding what it means.
+Mercury, which rules Gemini, turns retrograde in two days. That combination suits rereading, catching up, and returning to an old interest. None of it has to mean anything beyond the pleasure of it.

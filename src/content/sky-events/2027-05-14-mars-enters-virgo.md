@@ -10,6 +10,7 @@ summary: "Mars enters Virgo again, this time moving forward over ground it cross
 featured: false
 sourceNote: "Date, time and position computed with Swiss Ephemeris, 2027-01-01"
 lastVerified: 2027-01-01
+searchable: false
 draft: true
 ownerReview: false
 ---
@@ -18,4 +19,4 @@ Mars spent the start of the year in Virgo and turned retrograde there in January
 
 Virgo gives Mars patience for detail. It would sooner fix the process than push harder. It can also pour all its energy into correcting small things because the large one is uncomfortable.
 
-Think back to January, without forcing a connection. Is there a way of working you questioned then that you understand better now?
+If you questioned a way of working in January, you may understand it better now. If nothing comes to mind, there is no need to force a connection. The houses Mars is crossing in your chart say more than the date does.

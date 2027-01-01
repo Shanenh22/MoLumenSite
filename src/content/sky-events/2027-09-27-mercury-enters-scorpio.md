@@ -11,6 +11,7 @@ featured: false
 minor: true
 sourceNote: "Date, time and position computed with Swiss Ephemeris, 2027-01-01"
 lastVerified: 2027-01-01
+searchable: false
 draft: true
 ownerReview: false
 ---
@@ -19,4 +20,4 @@ Scorpio does not take the brochure's word for it. Mercury here is perceptive, pr
 
 This is a fine placement for research and for honest conversation between people who trust each other. It can also see a hidden motive where there was only a clumsy one.
 
-Mercury will back into Libra in mid-October and return in November. For now, I would gather what you notice and hold your conclusions a bit loosely.
+Mercury will back into Libra in mid-October and return in November. With that much of the route still ahead, early conclusions can stay in pencil.

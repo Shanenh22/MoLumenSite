@@ -15,14 +15,6 @@ const schema = [
     publisher: { '@type': 'Organization', name: site.name, url: site.url }, inLanguage: 'en-US', isAccessibleForFree: true,
     about: [{ '@type': 'Thing', name: 'Birth time' }, { '@type': 'Thing', name: 'Ascendant' }, { '@type': 'Thing', name: 'Natal chart' }],
   },
-  {
-    '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-      { '@type': 'Question', name: 'How accurate does a birth time need to be for astrology?', acceptedAnswer: { '@type': 'Answer', text: 'There is no single number of minutes that is always enough. Birth time determines the rising sign and exact ascendant degree, and different house systems use that information differently. A broad time range may be enough to establish the rising sign in some charts, while a chart near a sign boundary or a technique that depends on exact angles can require much greater precision. The useful question is how certain the time is and which techniques the reading needs.' } },
-      { '@type': 'Question', name: 'Where is a birth time officially recorded?', acceptedAnswer: { '@type': 'Answer', text: 'Most often on the long-form or full birth certificate held by the government office responsible for vital records where the birth took place. The short certificate many households keep frequently omits the time. Whether a time was recorded at all, and whether it is released on request, varies by country, state or province, and by how old the record is. Hospital medical records, baby books, family papers and newspaper birth announcements are the other places worth looking.' } },
-      { '@type': 'Question', name: 'What if two family members remember different birth times?', acceptedAnswer: { '@type': 'Answer', text: 'Keep both. Recorded conflict is more useful than a premature decision, because two candidate times can be compared while a single guessed time can quietly acquire more certainty than it deserves. Note who said what, how confident they were, and what they were anchoring the memory to. A documented time from a certificate generally deserves more weight than recollection.' } },
-      { '@type': 'Question', name: 'Can you read a chart without a birth time?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, with stated limits. Without a birth time the rising sign and exact angles are unavailable, house placement may be unavailable or handled differently depending on technique, and the Moon may need to be treated as a range across the day. Many planetary sign positions and aspects remain usable. A careful reading works with what is known and says plainly what remains uncertain.' } },
-    ]
-  }
 ];
 ---
 
@@ -63,6 +55,7 @@ const schema = [
         <li>Enter them into any free online birth chart calculator.</li>
         <li>Look for "Ascendant," "ASC," or "Rising." The sign next to it is your rising sign.</li>
       </ol>
+      <p><strong>Got it?</strong> <a href="/horoscopes/">Go to the horoscopes and choose your rising sign</a>.</p>
       <p>
         No birth time? Then the rising sign cannot be known for certain, and I would leave it open
         rather than guess. You can still read the rest of these pages, and
@@ -106,6 +99,7 @@ const schema = [
       <p><strong>What becomes uncertain:</strong> the rising sign and exact angles are unavailable; house placement may be unavailable or approached differently depending on technique; and the Moon may need to be treated as a range across the day.</p>
       <p><strong>What often remains usable:</strong> slower planets' sign positions, many aspects between planets, planetary condition, and current transits to natal placements that do not depend on an exact angle.</p>
       <p>A chart without a known birth time is not a consolation prize. It is a chart with fewer reliable layers. Good technique means knowing the difference.</p>
+      <p><a href="/blog/dont-know-your-birth-time/">See how a reading works without a birth time</a>.</p>
 
       <h2>What rectification is, and is not</h2>
       <p><strong>Rectification is an astrological technique for narrowing a probable birth time by working backward from known life events.</strong> It can be careful, substantial work, and some astrologers specialize in it.</p>

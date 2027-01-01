@@ -10,12 +10,13 @@ summary: "Mars enters Capricorn, the sign of its exaltation in traditional astro
 featured: false
 sourceNote: "Date, time and position computed with Swiss Ephemeris, 2027-01-01"
 lastVerified: 2027-01-01
+searchable: false
 draft: true
 ownerReview: false
 ---
 
 Traditional astrologers held Mars in high regard here. All that force has a structure to work within, and a reason to last until the end.
 
-Capricorn climbs. It conserves energy, studies the route, and keeps going in bad weather. It can also forget to ask whether this is still the right mountain.
+Capricorn climbs. It conserves energy, studies the route, and keeps going in bad weather. What it may forget to ask is whether this is still the right mountain.
 
-With Venus arriving the same day, desire and discipline are in rare agreement. What would you work toward steadily, even if nobody were watching?
+With Venus arriving the same day, desire and discipline are in rare agreement. Steady work toward something you chose feels very different from steady work toward something you inherited, and only you can say which one this is.

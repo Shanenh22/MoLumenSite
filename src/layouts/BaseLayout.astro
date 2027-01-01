@@ -416,7 +416,8 @@ const ga4Id = site.integrations.ga4Id;
           var m = href.match(/[?&]service=([^&#]+)/);
           window.mlTrack('booking_cta_click', {
             service: m ? decodeURIComponent(m[1]) : 'unspecified',
-            from: location.pathname
+            // Dated sky pages would otherwise lose this to the digit filter above.
+            from: location.pathname.replace(/\d{4}-\d{2}-\d{2}-|-?in-\d{4}/g, '')
           });
         });
       })();

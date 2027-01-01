@@ -205,6 +205,15 @@ content:
           - name: signChange
             label: Retrogrades only, date the planet returns to the previous sign
             type: string
+          - name: shadowStart
+            label: Retrogrades only, shadow begins (YYYY-MM-DD)
+            type: string
+          - name: shadowEnd
+            label: Retrogrades only, shadow ends (YYYY-MM-DD)
+            type: string
+          - name: heading
+            label: Page heading (optional, replaces the title at the top of the page)
+            type: string
           - name: seoTitle
             label: Google title (optional, 60 characters or fewer)
             type: string
@@ -229,6 +238,10 @@ content:
             label: Calendar only (leave out of the short "next" lists)
             type: boolean
             default: false
+          - name: searchable
+            label: Let Google list this page (turn on once the note is about 300 words or more)
+            type: boolean
+            default: true
           - name: displayThrough
             label: Display through
             type: date

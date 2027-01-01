@@ -13,13 +13,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <p class="eyebrow">404: not found</p>
       <h1>This page isn't here.</h1>
       <p class="lede" style="margin-inline: auto;">
-        The address may have changed during the site rebuild, or the link may have been mistyped.
-        You do not have to start over; choose the path that is closest to what you came for.
+        The link may be old or mistyped. Search for what you wanted, or try one of these instead.
       </p>
+      <form class="not-found-search" role="search" action="/search/" method="get">
+        <label for="nf-search">Search this site</label>
+        <div>
+          <input id="nf-search" name="q" type="search" autocomplete="off" />
+          <button class="btn btn--primary" type="submit">Search</button>
+        </div>
+      </form>
 
       <div class="grid grid--3" style="text-align: left; margin-top: var(--space-6);">
         <article class="card">
-          <h2 style="font-size: var(--text-lg); margin: 0;"><a href="/readings/">I am considering a reading</a></h2>
+          <h2 style="font-size: var(--text-lg); margin: 0;"><a href="/readings/">See readings and prices</a></h2>
           <p style="margin: 0;">Compare the readings, or use the Reading Finder if you are not sure which one fits.</p>
           <p style="margin: 0;"><a href="/reading-finder/">Find Your Reading →</a></p>
         </article>
@@ -42,3 +48,32 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .not-found-search {
+    display: grid;
+    gap: var(--space-2);
+    max-width: 30rem;
+    margin-inline: auto;
+    text-align: left;
+  }
+  .not-found-search label {
+    font-weight: 700;
+  }
+  .not-found-search div {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-3);
+  }
+  .not-found-search input {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 0 var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+  }
+</style>

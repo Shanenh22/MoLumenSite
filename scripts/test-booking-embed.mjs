@@ -296,7 +296,8 @@ await phone.goto(`http://localhost:${PORT}/book/`, { waitUntil: "load" });
 await phone.waitForTimeout(300);
 const mobile = await phone.evaluate(() => {
   const g2 = document.querySelector('[data-group-index="1"]');
-  const btn = document.querySelector("[data-load-embed]");
+  // The first button that opens the calendar sits under the chosen reading.
+  const btn = document.querySelector("[data-choose-time]");
   const checked = document.querySelector('input[name="booking-service"]:checked');
   return {
     checked: checked?.value,
@@ -318,9 +319,23 @@ ok(
   `toggle offers the follow-ups (got ${mobile.toggle})`,
 );
 ok(
-  mobile.calendarTop < 844 * 2,
-  `"Show available times" within two screens (got ${mobile.calendarTop}px)`,
+  mobile.calendarTop < 844 * 1.25,
+  `"Choose a time" within one and a quarter screens (got ${mobile.calendarTop}px)`,
 );
+
+/* It has to follow the selection, or a follow-up reading has no visible next step. */
+await phone.check('input[name="booking-service"][value="relationship"]');
+ok(
+  await phone.evaluate(
+    () =>
+      document
+        .querySelector('input[name="booking-service"]:checked')
+        ?.closest("label")
+        ?.nextElementSibling?.matches("[data-booking-next]") ?? false,
+  ),
+  "the next step sits directly under the chosen reading",
+);
+await phone.check('input[name="booking-service"][value="natal-90"]');
 
 /* Expanding must reveal all nine and keep the default selected. */
 await phone.click(".booking-group__toggle");

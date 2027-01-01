@@ -11,12 +11,13 @@ featured: false
 minor: true
 sourceNote: "Date, time and position computed with Swiss Ephemeris, 2027-01-01"
 lastVerified: 2027-01-01
+searchable: false
 draft: true
 ownerReview: false
 ---
 
-Traditional astrology considers Venus in detriment in Scorpio. The planet that loves ease has entered a sign that is willing to be uncomfortable for the sake of something true.
+Traditional astrology considers Venus in [detriment](/explore/dignities/) in Scorpio. The planet that loves ease has entered a sign that is willing to be uncomfortable for the sake of something true.
 
 Loyalty runs deep here, and so does the fear of losing what matters. Wanting closeness and testing it can happen in the same hour.
 
-With Mercury stationing in the sign, a conversation about trust may take a few attempts. What would you need to hear in order to relax, and have you told anyone?
+With Mercury stationing in the sign, a conversation about trust may take a few attempts. That is no reason to avoid the conversation. It is a reason to leave room for a second one.

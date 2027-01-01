@@ -11,12 +11,13 @@ featured: false
 minor: true
 sourceNote: "Date, time and position computed with Swiss Ephemeris, 2027-01-01"
 lastVerified: 2027-01-01
+searchable: false
 draft: true
 ownerReview: false
 ---
 
 In Gemini, Venus enjoyed the conversation. In Cancer, it remembers what you said and brings soup.
 
-This is an affectionate and protective placement. It notices who has gone quiet. It can also retreat when hurt and hope that somebody will guess the reason.
+This is an affectionate and protective placement. It notices who has gone quiet. When hurt, it tends to retreat and hope that somebody will guess the reason.
 
 A Cancer new moon follows tomorrow, so the sign has plenty of emphasis. What kind of care do you give easily, and what kind would you have to ask for?

@@ -11,12 +11,13 @@ summary: "The Sun enters Libra at the September equinox, when day and night retu
 featured: false
 sourceNote: "Date, time and position computed with Swiss Ephemeris, 2027-01-01"
 lastVerified: 2027-01-01
+searchable: false
 draft: true
 ownerReview: false
 ---
 
 At 1:02 AM Central, the Sun crosses the celestial equator heading south. Autumn begins in the northern hemisphere and spring in the southern.
 
-Equal light is a brief condition. The balance tips by the next day, and I find that a helpful thing to remember about Libra. Balance is something we keep doing.
+Equal light is a brief condition. Within days the balance has tipped, and I find that a helpful thing to remember about Libra. Balance is something we keep doing.
 
 Six months ago the Sun entered Aries and something began. What has that beginning asked of the other people in your life, and what have they asked of it?

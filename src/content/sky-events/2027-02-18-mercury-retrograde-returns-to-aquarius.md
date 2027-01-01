@@ -11,11 +11,12 @@ featured: false
 minor: true
 sourceNote: "Date, time and position computed with Swiss Ephemeris, 2027-01-01"
 lastVerified: 2027-01-01
+searchable: false
 draft: true
 ownerReview: false
 ---
 
-Halfway through its retrograde, Mercury returns to ground it covered in January. The shift from Pisces to Aquarius moves thought from the felt sense of something toward the pattern behind it.
+Nine days into its retrograde, Mercury returns to ground it covered in January. The shift from Pisces to Aquarius moves thought from the felt sense of something toward the pattern behind it.
 
 I find this stretch useful for conversations that became tangled in feeling or in guesswork. A little air can help. So can hearing an objection you waved away the first time.
 

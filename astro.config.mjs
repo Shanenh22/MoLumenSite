@@ -1,4 +1,5 @@
 // @ts-check
+import { readFileSync, readdirSync } from "node:fs";
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import pageDates from "./src/data/page-dates.json" with { type: "json" };
@@ -20,6 +21,13 @@ const alwaysNoindex = new Set([
   "/guides/",
   "/birth-time-toolkit/worksheets/",
 ]);
+/** Short calendar notes marked `searchable: false` stay reachable but out of the sitemap. */
+const skyDir = new URL("./src/content/sky-events/", import.meta.url);
+for (const file of readdirSync(skyDir)) {
+  if (/^searchable:\s*false\s*$/m.test(readFileSync(new URL(file, skyDir), "utf8"))) {
+    alwaysNoindex.add(`/current-sky/events/${file.replace(/\.mdx?$/, "")}/`);
+  }
+}
 const hasPublishedVideos = Array.isArray(videos) && videos.some((video) => !video.draft);
 
 export default defineConfig({

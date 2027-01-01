@@ -47,6 +47,7 @@ const bySlug = Object.fromEntries(
             : s.data.birthDataRequired === 'both'
               ? 'Birth data for both people'
               : 'Your birth date, time, and place',
+        both: s.data.birthDataRequired === 'both',
         purpose: s.data.purpose,
         /** Where "Book this reading" should actually go for this service. */
         bookHref: cta.href,
@@ -60,7 +61,12 @@ const bySlug = Object.fromEntries(
 
 /** Every bookable Cal.com event key -> its /book/ deep link. */
 const eventHrefs = Object.fromEntries(
-  services.flatMap((s) => bookingActions(s.data).map((a) => [a.event, a.href]))
+  services.flatMap((s) =>
+    bookingActions(s.data).map((a) => [
+      a.event,
+      { href: a.href, label: a.label, duration: a.durationLabel, price: a.price },
+    ])
+  )
 );
 
 const crumbs = [{ label: 'Readings', href: '/readings/' }, { label: 'Find Your Reading', href: '/reading-finder/' }];
@@ -237,7 +243,7 @@ const crumbs = [{ label: 'Readings', href: '/readings/' }, { label: 'Find Your R
       <p class="card__meta" style="margin-top: var(--space-4);">
         This is a recommendation, not a requirement. <a href="/contact/">I'm happy to advise</a> if
         you're unsure. Follow-up readings are available only after you've had your original natal
-        reading with Mo, so she already has an overview of your chart.
+        reading with me, so I already have an overview of your chart.
       </p>
 
       <div class="finder__nurture" data-finder-nurture hidden>
@@ -429,9 +435,17 @@ const crumbs = [{ label: 'Readings', href: '/readings/' }, { label: 'Find Your R
       const { primary, book, alt, why } = recommend();
       const p = services[primary];
       const a = alt ? services[alt] : null;
-      const bookHref = (book && eventHrefs[book]) || p.bookHref;
-      const bookLabel = book ? 'Book this reading' : p.bookLabel;
+      // When a length was chosen, show that length and price and nothing else.
+      const chosen = book ? eventHrefs[book] : null;
+      const bookHref = chosen?.href ?? p.bookHref;
+      const bookLabel = chosen?.label ?? p.bookLabel;
       const birth = answer('birthtime');
+      const birthNeeded =
+        birth === 'yes'
+          ? p.birth
+          : p.both
+            ? 'Birth dates and places for both people, and whatever you know about the times. You can still book.'
+            : 'Your birth date and place, and whatever you know about the time. You can still book.';
 
       track('reading_finder_complete', { recommendation: primary });
       track('reading_recommendation_view', { service: primary });
@@ -441,7 +455,7 @@ const crumbs = [{ label: 'Readings', href: '/readings/' }, { label: 'Find Your R
       backBtn.hidden = false;
       restartBtn.hidden = false;
       nextBtn.hidden = true;
-      progress.textContent = 'Here’s what I’d suggest';
+      progress.textContent = '';
 
       const mailBody = [
         'Hi Mo,',
@@ -465,27 +479,31 @@ const crumbs = [{ label: 'Readings', href: '/readings/' }, { label: 'Find Your R
         '&body=' +
         encodeURIComponent(mailBody);
 
+      // Answer first, button second, reasoning after. On a phone the old order put
+      // the booking button more than a screen below the answer.
       result.innerHTML = `
-        <h2>Here’s what I’m hearing</h2>
-        <p class="finder__readback">${esc(readback())}</p>
-        <p>${birth && BIRTH_LINE[birth] ? BIRTH_LINE[birth] : ''}</p>
-        <h3>So I’d suggest the ${esc(p.name)}</h3>
-        <p>${why}</p>
-        <dl class="factlist">
-          <dt>Length</dt><dd>${esc(p.duration)}</dd>
-          <dt>Price</dt><dd>${esc(p.price)}</dd>
-          <dt>You'll need</dt><dd>${esc(p.birth)}</dd>
-        </dl>
+        <h2>I’d suggest the ${esc(p.name)}</h2>
+        <p class="finder__summary"><strong>${esc(chosen?.duration ?? p.duration)} · ${esc(chosen?.price ?? p.price)}</strong></p>
         <div class="finder__exits">
           <a class="btn btn--primary" href="${bookHref}">${esc(bookLabel)}</a>
-          <a class="btn btn--ghost" href="${mailto}">Send this to me first</a>
           <a class="btn btn--ghost" href="/readings/${p.slug}/">Full details</a>
         </div>
-        <p class="card__meta">
-          “Send this to me” opens your own email with your answers filled in, so you can add the
-          actual question before you decide anything. Nothing is sent until you press send.
+        <h3>Why this one</h3>
+        <p class="finder__readback">${esc(readback())}</p>
+        <p>${why}</p>
+        <h3>About your birth time</h3>
+        <p>${birth && BIRTH_LINE[birth] ? BIRTH_LINE[birth] : ''}</p>
+        <p><strong>You’ll need:</strong> ${esc(birthNeeded)}</p>
+        <h3>Rather ask me first?</h3>
+        <p>
+          <a href="${mailto}" data-finder-email>Send this to me first</a>. It opens your own email
+          with your answers filled in, so you can add your question. Nothing is sent until you press
+          send.
         </p>
         ${a ? `<p>Also worth a look: <a href="/readings/${a.slug}/">${esc(a.name)}</a>: ${esc(a.purpose)}</p>` : ''}`;
+      result.querySelector('[data-finder-email]')?.addEventListener('click', () => track('reading_finder_email'));
+      // Back and Start over belong after the answer, not above it.
+      form.before(result);
       const nurture = document.querySelector<HTMLElement>('[data-finder-nurture]');
       if (nurture) nurture.hidden = false;
 

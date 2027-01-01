@@ -29,14 +29,14 @@
   "options": [
     {
       "label": "90 minutes: the full tour",
-      "durationLabel": "1 hour 30 minutes",
+      "durationLabel": "90 minutes",
       "price": 200,
       "bookingEventId": "natal-90",
       "note": "Recommended for first readings: more room for the natal chart, current conditions, and your questions."
     },
     {
       "label": "60 minutes: the essentials",
-      "durationLabel": "1 hour",
+      "durationLabel": "60 minutes",
       "price": 150,
       "bookingEventId": "natal-60",
       "bookingLine": "The same whole-chart reading, with less time for questions."
@@ -50,7 +50,7 @@
   "birthDataRequired": "self",
   "intakeRequirements": [
     "Birth date",
-    "Exact birth time (birth certificate if possible)",
+    "Birth time, as exact as you know it (you can still book if it is unknown)",
     "Birth city and country",
     "The focus you want, via the intake form after booking"
   ],

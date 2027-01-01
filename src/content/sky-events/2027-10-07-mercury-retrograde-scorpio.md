@@ -9,6 +9,9 @@ signChange: 2027-10-16
 timezone: "America/Chicago"
 planets: ["Mercury"]
 sign: "Scorpio"
+heading: "Mercury Retrograde: October 7 to 28, 2027"
+shadowStart: 2027-09-17
+shadowEnd: 2027-11-13
 seoTitle: "Mercury Retrograde October 2027: Dates, Meaning | Mo Lumen"
 seoDescription: "Mercury is retrograde October 7 to 28, 2027, from 5° Scorpio back to 19° Libra. What it means and which houses it covers by rising sign."
 summary: "Mercury stations retrograde at 5° Scorpio, returns to Libra, and turns direct October 28 at 19° Libra. The movement contrasts Scorpio's depth with Libra's measured, comparative style."

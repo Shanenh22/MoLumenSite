@@ -3,7 +3,18 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { scenes } from '../../config/images';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import CTABand from '../../components/CTABand.astro';
+import { getCollection } from 'astro:content';
 import { site } from '../../config/site';
+import { orderServices } from '../../config/booking.ts';
+
+/** Only readings a first-time client may have can be given to someone new. */
+const giftable = orderServices(
+  (await getCollection('services')).filter((s) => s.data.available && s.data.audience !== 'established'),
+  (s) => s.data.slug
+);
+const giftMail = `mailto:${site.email}?subject=${encodeURIComponent('Gift reading')}&body=${encodeURIComponent(
+  "Hi Mo,\n\nReading I'd like to give:\nRecipient's name:\nMy question, if any:\n"
+)}`;
 const crumbs = [
   { label: 'Readings', href: '/readings/' },
   { label: 'Gift a Reading', href: '/readings/gift/' },
@@ -41,12 +52,23 @@ const crumbs = [
   </section>
   <section class="section">
     <div class="container prose flow">
+      <h2>Readings you can give</h2>
+      <ul>
+        {giftable.map((s) => (
+          <li>
+            <a href={`/readings/${s.data.slug}/`}>{s.data.name}</a>: {s.data.priceLabel ?? `$${s.data.price}`}
+            {!s.data.priceLabel?.includes('min') && `, ${s.data.durationLabel}`}
+          </li>
+        ))}
+      </ul>
+      <p><a class="btn btn--primary" href={giftMail}>Email me about a gift</a></p>
       <h2>How it works</h2>
       <ol>
         <li>Choose the reading you'd like to give. For someone who has not worked with me before, the <a href="/readings/natal/">Natal Chart Reading</a> is the usual starting point.</li>
-        <li>Email me at <a href={`mailto:${site.email}?subject=Gift%20reading`}>{site.email}</a> with the reading and your recipient's name; I'll arrange payment and send you a gift confirmation to share.</li>
-        <li>Your recipient books their own time and shares their own birth details privately. Birth data stays between them and Mo.</li>
+        <li>Email me at <a href={giftMail}>{site.email}</a> with the reading and your recipient's name; I'll arrange payment and send you a gift confirmation to share.</li>
+        <li>Your recipient books their own time and shares their own birth details privately. Birth data stays between the two of us.</li>
       </ol>
+      <p>Gift readings follow the same <a href="/booking-policy/">cancellation and refund terms</a> as any other reading.</p>
       <div class="callout">
         <p style="margin: 0;">
           <strong>A good gift reading starts with interest.</strong> It works best for someone who is
@@ -58,8 +80,8 @@ const crumbs = [
   <CTABand
     heading="Questions about gifting?"
     body="Email me and I'll walk you through it."
-    buttonLabel="Contact Mo"
-    buttonHref="/contact/"
+    buttonLabel="Email me about a gift"
+    buttonHref={giftMail}
     secondaryLabel="Compare the readings first"
     secondaryHref="/readings/"
   />

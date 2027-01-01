@@ -10,6 +10,7 @@ summary: "Mercury stations direct at 27° Gemini, one of its own signs, ending t
 featured: false
 sourceNote: "Date, time and position computed with Swiss Ephemeris, 2027-01-01"
 lastVerified: 2027-01-01
+searchable: false
 draft: true
 ownerReview: false
 ---

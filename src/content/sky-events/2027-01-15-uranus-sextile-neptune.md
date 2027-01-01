@@ -6,10 +6,11 @@ exactAt: 2027-01-15T09:31:00Z
 position: "Uranus 1°56′ Gemini, Neptune 1°56′ Aries"
 timezone: "America/Chicago"
 planets: ["Uranus", "Neptune"]
-summary: "Uranus in Gemini and Neptune in Aries form a sextile, a cooperative angle between two very slow planets. Invention and imagination are on speaking terms, and the conversation runs through the whole year."
+summary: "Uranus in Gemini and Neptune in Aries form a sextile, a cooperative angle between two very slow planets. Invention and imagination are on speaking terms, and they meet again at this angle in June."
 featured: false
 sourceNote: "Date, time and position computed with Swiss Ephemeris, 2027-01-01"
 lastVerified: 2027-01-01
+searchable: false
 draft: true
 ownerReview: false
 ---

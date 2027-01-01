@@ -11,6 +11,7 @@ featured: false
 minor: true
 sourceNote: "Date, time and position computed with Swiss Ephemeris, 2027-01-01"
 lastVerified: 2027-01-01
+searchable: false
 draft: true
 ownerReview: false
 ---
@@ -19,4 +20,4 @@ Virgo is what happens after the applause, when someone stays to sweep the stage 
 
 The Sun joins Jupiter, Mercury, and Venus in this sign, so Virgo has a great deal of emphasis. Refinement is appealing, and so is the endless list.
 
-Improvement needs a stopping point. I would choose one thing to tend well this month and let a few others be ordinary. Which one would make the rest easier?
+Improvement needs a stopping point. One thing tended well can be enough for a month, and the others are allowed to be ordinary.

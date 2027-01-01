@@ -11,12 +11,13 @@ featured: false
 minor: true
 sourceNote: "Date, time and position computed with Swiss Ephemeris, 2027-01-01"
 lastVerified: 2027-01-01
+searchable: false
 draft: true
 ownerReview: false
 ---
 
-Traditional astrology places Venus in its fall here, since Virgo examines what Venus would like simply to enjoy. There is still a great deal to love about it.
+Traditional astrology places Venus in [its fall](/explore/dignities/) here, opposite Pisces, where it is exalted. Virgo examines what Venus would like simply to enjoy, and there is still a great deal to love about that.
 
 It is the love that reads the instructions. It notices what is needed and quietly does it. Its difficulty is feeling lovable before everything has been put right.
 
-Can you receive something imperfect with pleasure? Can you let yourself be the imperfect thing? Virgo's humility is most beautiful when it includes a little mercy.
+A slightly crooked shelf that somebody built for you is still a shelf, and still a gift. Virgo's humility is most beautiful when it includes a little mercy.

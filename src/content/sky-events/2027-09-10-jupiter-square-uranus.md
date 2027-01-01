@@ -10,6 +10,7 @@ summary: "Jupiter in Virgo squares Uranus in Gemini near 10°. The wish to impro
 featured: false
 sourceNote: "Date, time and position computed with Swiss Ephemeris, 2027-01-01"
 lastVerified: 2027-01-01
+searchable: false
 draft: true
 ownerReview: false
 ---

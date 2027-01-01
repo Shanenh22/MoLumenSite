@@ -2,6 +2,7 @@
 title: "What If You Don't Know Your Birth Time?"
 description: "You can still have a useful astrology reading without an exact birth time. Here is what remains reliable, what becomes uncertain, and how to look for better records without pretending a guess is a fact."
 publishDate: 2026-08-04
+seoTitle: "Astrology Reading Without a Birth Time | Mo Lumen"
 category: "Chart Basics"
 tags: ["birth time", "preparation", "rectification", "houses"]
 heroImage: "prepareReading"

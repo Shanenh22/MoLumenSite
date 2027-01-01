@@ -6,10 +6,11 @@ exactAt: 2027-02-21T14:13:00Z
 timezone: "America/Chicago"
 planets: ["Mars"]
 sign: "Leo"
-summary: "Retrograde Mars crosses from Virgo back into Leo, where it stays until it turns direct on April 1. Attention moves from how the work is done to why you wanted to do it."
+summary: "Retrograde Mars crosses from Virgo back into Leo, where it turns direct on April 1 and stays until mid-May. Attention moves from how the work is done to why you wanted to do it."
 featured: false
 sourceNote: "Date, time and position computed with Swiss Ephemeris, 2027-01-01"
 lastVerified: 2027-01-01
+searchable: false
 draft: true
 ownerReview: false
 ---

@@ -6,11 +6,12 @@ exactAt: 2027-03-01T06:32:00Z
 timezone: "America/Chicago"
 planets: ["Venus"]
 sign: "Aquarius"
-summary: "Venus enters Aquarius, where friendship and affection look very much alike. Connection needs space, and originality is attractive."
+summary: "Venus enters Aquarius, where affection comes with room to breathe. Originality is attractive, and so is a mind of one's own."
 featured: false
 minor: true
 sourceNote: "Date, time and position computed with Swiss Ephemeris, 2027-01-01"
 lastVerified: 2027-01-01
+searchable: false
 draft: true
 ownerReview: false
 ---

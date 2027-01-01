@@ -11,12 +11,13 @@ featured: false
 minor: true
 sourceNote: "Date, time and position computed with Swiss Ephemeris, 2027-01-01"
 lastVerified: 2027-01-01
+searchable: false
 draft: true
 ownerReview: false
 ---
 
-Venus prefers harmony, and Aries would rather be clear. Traditional astrology calls this a detriment because the planet of accord is working in a sign that does not mind a little friction.
+Venus prefers harmony, and Aries would rather be clear. Traditional astrology calls this a [detriment](/explore/dignities/), meaning Venus is opposite a sign it rules. I read it as the planet of accord working in a sign that does not mind a little friction.
 
 There is something refreshing in it. Affection comes without a strategy. Taste gets bolder. An argument may end as fast as it began.
 
-The sign opposite is Libra, which Venus rules, so the missing ingredient is easy to name: the other person's view. What changes when you say what you want and then stay to hear the answer?
+That opposite sign is Libra, so the missing ingredient is easy to name: the other person's view. What changes when you say what you want and then stay to hear the answer?

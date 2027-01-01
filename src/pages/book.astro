@@ -116,7 +116,7 @@ const groups = [
     <div class="container">
       <div class="grid grid--2" style="align-items: start;">
         <div class="flow">
-          <h2>Choose your reading</h2>
+          <h2 id="choose-your-reading">Choose your reading</h2>
           <div
             class="booking-groups"
             data-booking-services
@@ -144,7 +144,7 @@ const groups = [
                         />
                         <span class="choice__body">
                           <span class="choice__name">{b.name}</span>
-                          {b.line && <span class="choice__line">{b.line}</span>}
+                          {(b.note || b.line) && <span class="choice__line">{b.note || b.line}</span>}
                           <span class="choice__meta">
                             <span class="choice__tag">{b.duration}</span>
                             <a class="choice__details" href={`/readings/${b.service}/`}>
@@ -160,20 +160,27 @@ const groups = [
               ))
             }
           </div>
-          <p class="booking-mobile-next">
-            <a class="btn btn--primary" href="#pick-a-time" data-choose-time>Choose a time ↓</a>
+          <p class="booking-mobile-next" data-booking-next>
+            <a class="btn btn--primary" href="#pick-a-time" data-choose-time>Choose a time</a>
           </p>
         </div>
 
         <div class="flow">
           <BookingEmbed calUser={calUser} />
           <div class="callout">
-            <p style="margin: 0;">
+            <p>
               <strong>Before you book:</strong> for a first chart-based reading, have the birth date,
               birthplace, and birth time ready, as exact as you know it. If the time is uncertain or
-              unknown, you can still book; <a href="/birth-time/">see your options</a>. Booking means
-              you accept the <a href="/booking-policy/">booking policy</a> (cancellation,
-              rescheduling, and recording details).
+              unknown, you can still book; <a href="/birth-time/">see your options</a>.
+            </p>
+            <p>
+              <strong>If plans change:</strong> cancel or reschedule at least 48 hours before and
+              there is no charge. Inside 48 hours, what you paid is held as credit toward a future
+              session. Booking means you accept the full <a href="/booking-policy/">booking policy</a>.
+            </p>
+            <p style="margin-bottom: 0;">
+              Your reading is with me, Mo. Here is <a href="/credentials/">my training</a> and
+              <a href="/about/">how I came to this work</a>.
             </p>
           </div>
         </div>
@@ -189,7 +196,7 @@ const groups = [
           [
             ['Right away', 'Confirmation email with your appointment details and, when applicable, your session link, plus links to reschedule or cancel if needed.'],
             ['Before we meet', 'Preparation notes and a reminder: nothing to study, just a few ways to make the most of your session.'],
-            ['Afterward', 'Your recording and a copy of your chart.'],
+            ['Afterward', 'Your recording and the chart materials included with your reading.'],
           ].map(([t, d]) => (
             <li class="card" style="gap: var(--space-2);">
               <h3 style="margin: 0; font-size: var(--text-lg);">{t}</h3>
@@ -203,7 +210,21 @@ const groups = [
 </BaseLayout>
 
 <script>
-  // On phones this is the one button under the list, so it opens the calendar too.
+  /* The next step sits directly under whichever reading is chosen. Left at the
+     end of the list, a follow-up chosen by deep link had no visible button. */
+  const nextStep = document.querySelector<HTMLElement>('[data-booking-next]');
+  const placeNextStep = () => {
+    const card = document
+      .querySelector<HTMLInputElement>('input[name="booking-service"]:checked')
+      ?.closest('label');
+    if (nextStep && card) card.after(nextStep);
+  };
+  placeNextStep();
+  document
+    .querySelectorAll('input[name="booking-service"]')
+    .forEach((r) => r.addEventListener('change', placeNextStep));
+
+  // This button opens the calendar too, so nobody has to press twice.
   document.querySelector('[data-choose-time]')?.addEventListener('click', () => {
     document.querySelector<HTMLButtonElement>('[data-load-embed]')?.click();
   });
@@ -266,17 +287,12 @@ const groups = [
   }
 
   .booking-mobile-next {
-    display: none;
+    margin: 0;
   }
 
   @media (max-width: 767px) {
     .section.booking-section {
       padding-top: var(--space-4);
-    }
-
-    .booking-mobile-next {
-      display: block;
-      margin-top: var(--space-5);
     }
 
     .booking-mobile-next .btn {

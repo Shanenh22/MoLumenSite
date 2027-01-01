@@ -10,6 +10,7 @@ summary: "Jupiter and Saturn form their second trine of 2027, now near 27° of L
 featured: false
 sourceNote: "Date, time and position computed with Swiss Ephemeris, 2027-01-01"
 lastVerified: 2027-01-01
+searchable: false
 draft: true
 ownerReview: false
 ---

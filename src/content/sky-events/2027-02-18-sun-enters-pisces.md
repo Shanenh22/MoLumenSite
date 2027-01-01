@@ -11,6 +11,7 @@ featured: false
 minor: true
 sourceNote: "Date, time and position computed with Swiss Ephemeris, 2027-01-01"
 lastVerified: 2027-01-01
+searchable: false
 draft: true
 ownerReview: false
 ---
@@ -19,4 +20,4 @@ On the same day that Mercury backs out of Pisces, the Sun walks in. I enjoy that
 
 Pisces is receptive, compassionate, and porous. It notices the mood of a room before anyone speaks. It can also lose track of where someone else's feeling stops and its own begins.
 
-This is the closing chapter of the zodiacal year, which starts again in Aries on March 20. What could be allowed to finish gently, without a full explanation?
+This is the closing chapter of the zodiacal year, which starts again in Aries on March 20. Some things can finish gently, without a full explanation.

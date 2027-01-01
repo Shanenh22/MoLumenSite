@@ -10,6 +10,7 @@ summary: "Neptune in Aries and Pluto in Aquarius form a sextile near 7°, part o
 featured: false
 sourceNote: "Date, time and position computed with Swiss Ephemeris, 2027-01-01"
 lastVerified: 2027-01-01
+searchable: false
 draft: true
 ownerReview: false
 ---

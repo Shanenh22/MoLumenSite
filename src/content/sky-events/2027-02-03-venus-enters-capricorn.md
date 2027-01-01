@@ -11,6 +11,7 @@ featured: false
 minor: true
 sourceNote: "Date, time and position computed with Swiss Ephemeris, 2027-01-01"
 lastVerified: 2027-01-01
+searchable: false
 draft: true
 ownerReview: false
 ---
@@ -19,4 +20,4 @@ After the open road of Sagittarius, Venus in Capricorn wants to know what will s
 
 This can look reserved from the outside. Capricorn often feels a great deal and sees no reason to announce it. Care may arrive as a repaired hinge or a remembered appointment.
 
-What in your life has earned your loyalty? And is there something you keep maintaining only because you have already put so much into it?
+I trust that quiet kind of loyalty. I also think it deserves an honest look now and then, because having put a great deal into something is not the same as still wanting it.

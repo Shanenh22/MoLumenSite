@@ -9,6 +9,9 @@ signChange: 2027-02-18
 timezone: "America/Chicago"
 planets: ["Mercury"]
 sign: "Pisces"
+heading: "Mercury Retrograde: February 9 to March 3, 2027"
+shadowStart: 2027-01-25
+shadowEnd: 2027-03-23
 seoTitle: "Mercury Retrograde February 2027: Dates, Meaning | Mo Lumen"
 seoDescription: "Mercury is retrograde February 9 to March 3, 2027, from 6° Pisces back to 21° Aquarius. What it means and which houses it covers by rising sign."
 summary: "Mercury stations retrograde at 6° Pisces, returns to Aquarius, and turns direct March 3 at 21° Aquarius. The sign change compares Pisces's receptive, imaginative style with Aquarius's independent, objective, reform-minded perspective."

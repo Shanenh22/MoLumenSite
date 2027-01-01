@@ -11,6 +11,7 @@ featured: false
 minor: true
 sourceNote: "Date, time and position computed with Swiss Ephemeris, 2027-01-01"
 lastVerified: 2027-01-01
+searchable: false
 draft: true
 ownerReview: false
 ---
@@ -19,4 +20,4 @@ Scorpio went down into the cave. Sagittarius comes out with a story about it and
 
 This is the sign of the long view: philosophy, conviction, and the belief that experience adds up to something. Faith is its strength. Certainty can be its blind spot.
 
-Mars and Venus are both in Sagittarius as the Sun arrives, though only for a few more days. What do you believe more firmly now than you did in January, and what taught you that?
+Mars and Venus are both in Sagittarius as the Sun arrives, though only for a few more days. Sagittarius is at its best when a belief has been out in the world and come back changed.

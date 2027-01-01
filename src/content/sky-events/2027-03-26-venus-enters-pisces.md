@@ -11,12 +11,13 @@ featured: false
 minor: true
 sourceNote: "Date, time and position computed with Swiss Ephemeris, 2027-01-01"
 lastVerified: 2027-01-01
+searchable: false
 draft: true
 ownerReview: false
 ---
 
 Traditional astrologers gave Venus special honor in Pisces. The planet of love and beauty has room here to be tender without keeping score.
 
-This is a beautiful placement for art, forgiveness, and the sort of kindness nobody hears about. It can also fall for a possibility and overlook the person standing in front of it.
+This is a beautiful placement for art, forgiveness, and the sort of kindness nobody hears about. The risk is falling for a possibility and overlooking the person standing in front of it.
 
-Compassion with open eyes is still compassion. Who or what have you been seeing through a soft lens, and what would you love about it in ordinary daylight?
+Compassion with open eyes is still compassion. I think it is the better kind, because it has seen someone in ordinary daylight and stayed.
