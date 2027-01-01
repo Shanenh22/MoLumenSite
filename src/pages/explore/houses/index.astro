@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { scenes } from '../../../config/images';
+import CTABand from '../../../components/CTABand.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import ChartGrammar from '../../../components/ChartGrammar.astro';
 import HouseWheel from '../../../components/HouseWheel.astro';
@@ -64,6 +65,8 @@ const groups = ['Angular', 'Succedent', 'Cadent'] as const;
       <p class="prose">Go next to <a href="/explore/angles/">the four angles</a> or compare <a href="/explore/house-systems/">house systems</a>.</p>
     </div>
   </section>
+
+  <CTABand />
 </BaseLayout>
 
 <style>

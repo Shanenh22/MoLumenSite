@@ -251,7 +251,7 @@ const groups = [
       width: 100%;
     }
 
-    fieldset.booking-group--returning {
+    fieldset.booking-group.booking-group--returning {
       margin-top: var(--space-2);
       padding: var(--space-5);
       border: 1px solid rgb(15 110 107 / 0.3);
@@ -259,7 +259,7 @@ const groups = [
       background: var(--color-teal-tint);
     }
 
-    fieldset.booking-group--returning > legend {
+    fieldset.booking-group.booking-group--returning > legend {
       float: left;
       width: 100%;
       margin-bottom: var(--space-2);
@@ -271,11 +271,11 @@ const groups = [
       color: var(--color-teal);
     }
 
-    fieldset.booking-group--returning > legend + * {
+    fieldset.booking-group.booking-group--returning > legend + * {
       clear: both;
     }
 
-    fieldset.booking-group--returning > legend span {
+    fieldset.booking-group.booking-group--returning > legend span {
       margin-top: var(--space-2);
       font-size: var(--text-base);
       line-height: var(--leading-body);
@@ -285,7 +285,7 @@ const groups = [
       color: var(--ink);
     }
 
-    fieldset.booking-group--returning .booking-group__toggle {
+    fieldset.booking-group.booking-group--returning .booking-group__toggle {
       width: 100%;
       justify-content: center;
       min-height: 52px;
@@ -300,13 +300,13 @@ const groups = [
       font-weight: 700;
     }
 
-    fieldset.booking-group--returning .booking-group__toggle:hover,
-    fieldset.booking-group--returning .booking-group__toggle:focus-visible {
+    fieldset.booking-group.booking-group--returning .booking-group__toggle:hover,
+    fieldset.booking-group.booking-group--returning .booking-group__toggle:focus-visible {
       background: var(--color-teal-deep);
       color: #ffffff;
     }
 
-    fieldset.booking-group--returning:not([data-collapsed='true']) .booking-list {
+    fieldset.booking-group.booking-group--returning:not([data-collapsed='true']) .booking-list {
       margin-top: var(--space-4);
     }
   }

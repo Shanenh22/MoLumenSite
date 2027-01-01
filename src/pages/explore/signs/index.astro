@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { scenes } from '../../../config/images';
+import CTABand from '../../../components/CTABand.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import ChartGrammar from '../../../components/ChartGrammar.astro';
 import { signs } from '../../../data/signs';
@@ -58,6 +59,8 @@ const modalities = ['Cardinal', 'Fixed', 'Mutable'] as const;
       <p>Venus in Aries and Saturn in Aries share a cardinal-fire style without doing the same job. Keep asking what is expressing through the sign, where in life it is operating, and what relationships modify it. That is more revealing than asking what a sign is "like" in isolation.</p>
     </div>
   </section>
+
+  <CTABand />
 </BaseLayout>
 
 <style>

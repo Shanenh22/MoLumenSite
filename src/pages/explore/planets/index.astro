@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { scenes } from '../../../config/images';
+import CTABand from '../../../components/CTABand.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import ChartGrammar from '../../../components/ChartGrammar.astro';
 import { planets } from '../../../data/planets';
@@ -74,6 +75,8 @@ const crumbs = [
       </p>
     </div>
   </section>
+
+  <CTABand />
 </BaseLayout>
 
 <style>
