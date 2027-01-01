@@ -28,6 +28,7 @@ Priority labels: **P0** production blocker · **P1** high-value launch improveme
 ## P2 — post-launch / growth
 - Maintain the rolling Current Sky horizon. Public coverage currently extends through December 2027; owner-reviewed 2028 material is staged behind the July 1, 2027 publication gate and will enter the static site on the scheduled rebuild.
 - **OWNER** Mo reviews the interpretation on `/current-sky/the-sky-in-2027/`.
+- **OWNER** Mo reviews the 67 draft 2027 sky notes, then turns off Draft in Pages CMS on each one she approves.
 - Expand blog clusters using Search Console and real query performance.
 - After real funnel traffic exists, use Reading Finder step data and `booking_complete` attribution to decide whether any question, homepage section, or CTA needs simplification; do not optimize by page length alone.
 - Add testimonials/case studies only when real content and permission exist.

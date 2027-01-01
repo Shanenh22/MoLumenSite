@@ -14,6 +14,9 @@ This file contains only recent, human-useful project highlights. Git history is 
 - The phone rising-sign picker shows one sign at a time; its rule was scoped to the wrong component and never applied.
 - Current Sky months collapse after the first two; the Reading Finder dropped the timing question; beginner pages show their step.
 
+## 2027-01-01 — complete 2027 sky calendar (drafts)
+- 67 new sky notes bring 2027 to 107 events. They are `draft: true` and show only on branch previews until Mo approves each one. See `docs/current-sky-2027-sources.md`.
+
 ## 2026-08-10 — editorial ecosystem and machine-readable cleanup
 - Recentered public copy around Mo's practice: warm authority without mystique, collaborative astrological synthesis, wonder with complexity, and retained client agency.
 - Reworked the learning journey so Explore teaches and deepens, Current Sky interprets shared cycles, Horoscopes stay a broad rising-sign lens, Blog develops durable ideas, Newsletter remains broader monthly correspondence, and personal questions move toward the Reading Finder rather than directly to checkout.
