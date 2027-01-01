@@ -37,6 +37,10 @@
 https://molumen.shanenh.workers.dev/*
   X-Robots-Tag: noindex
 
+# Branch previews get the same treatment.
+https://:preview.shanenh.workers.dev/*
+  X-Robots-Tag: noindex
+
 # HTML documents must revalidate, or visitors keep seeing an old page after Mo publishes.
 /
   Cache-Control: public, max-age=0, must-revalidate

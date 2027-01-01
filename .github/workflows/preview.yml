@@ -1,0 +1,35 @@
+name: Preview a branch
+
+# Uploads the branch as a Worker version with its own address. `versions upload`
+# never changes what molumen.com serves; only deploy.yml on main does that.
+on:
+  push:
+    branches: ['visibility-**', 'preview-**']
+
+concurrency:
+  group: preview-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Upload preview version
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          ALIAS: ${{ github.ref_name }}
+        run: npx --yes wrangler@4.114.0 versions upload --preview-alias "$ALIAS"
