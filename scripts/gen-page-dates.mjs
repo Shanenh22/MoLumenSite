@@ -116,6 +116,7 @@ for (const [dir, base] of [
 ]) {
   for (const file of walk(dir)) {
     if (!/\.(mdx?|json)$/.test(file)) continue;
+    if (/^draft: true/m.test(readFileSync(file, "utf8"))) continue;
     const d = gitDate(file);
     const id = relative(dir, file)
       .split(sep)

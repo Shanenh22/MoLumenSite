@@ -43,11 +43,11 @@ The 2028 files are an authoring library, not a publication queue. Some filenames
 
 Notable internal names to normalize during the eventual publication review:
 
-- `2028-01-11-crab-lunar-eclipse.md` is the January 11 partial lunar eclipse/full moon in the sign represented by the Crab.
-- `2028-06-22-crab-new-moon.md` is the June 22 new moon in that same sign.
-- `2028-07-21-eclipse-draft.md` is the July 21 Central-time total solar eclipse/new moon near the end of that sign.
-- `2028-05-09-outer-planet-retrograde.md` and `2028-10-18-draft-event.md` are the May-to-October slow outer-planet retrograde/direct pair in Aquarius.
-- `2028-12-31-year-end-draft.md` is the December 31 total lunar eclipse/full moon in the sign represented by the Crab.
+- `2028-01-11-cancer-lunar-eclipse.md` is the January 11 partial lunar eclipse/full moon in the sign represented by the Crab.
+- `2028-06-22-cancer-new-moon.md` is the June 22 new moon in that same sign.
+- `2028-07-21-cancer-solar-eclipse.md` is the July 21 Central-time total solar eclipse/new moon near the end of that sign.
+- `2028-05-09-outer-planet-retrograde.md` and `2028-10-18-pluto-direct.md` are the May-to-October slow outer-planet retrograde/direct pair in Aquarius.
+- `2028-12-31-cancer-lunar-eclipse.md` is the December 31 total lunar eclipse/full moon in the sign represented by the Crab.
 
 Before publishing 2028, normalize internal filenames/titles where useful, review every title/summary/body in Mo's voice, confirm the astronomical data again close to publication, and remove `draft: true` only from entries explicitly approved for release.
 
