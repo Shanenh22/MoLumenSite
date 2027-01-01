@@ -166,7 +166,7 @@ content:
                 - { name: lunation, label: New or Full Moon }
                 - { name: eclipse, label: Eclipse }
                 - { name: retrograde, label: Retrograde / station }
-                - { name: ingress, label: Ingress }
+                - { name: ingress, label: Sign change }
                 - { name: aspect, label: Major aspect }
                 - { name: other, label: Other }
           - name: start
@@ -223,6 +223,10 @@ content:
             default: true
           - name: featured
             label: Featured
+            type: boolean
+            default: false
+          - name: minor
+            label: Calendar only (leave out of the short "next" lists)
             type: boolean
             default: false
           - name: displayThrough

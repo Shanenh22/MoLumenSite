@@ -18,7 +18,7 @@ const services = orderServices(await getCollection('services'), (s) => s.data.sl
 const now = new Date();
 const todayKey = dayKeyInTimeZone(now, site.timezone);
 const skyEvents = (await getCollection('skyEvents'))
-  .filter((e) => isSkyEventPublished(e.data, now) && utcKey(e.data.start) >= todayKey)
+  .filter((e) => isSkyEventPublished(e.data, now) && !e.data.minor && utcKey(e.data.start) >= todayKey)
   .sort((a, b) => a.data.start.valueOf() - b.data.start.valueOf())
   .slice(0, 6);
 const fmt = (d: Date) =>

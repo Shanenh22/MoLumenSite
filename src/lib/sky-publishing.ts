@@ -29,6 +29,9 @@ function dateKeyInSiteTimeZone(date: Date): string {
   return `${parts.year}-${parts.month}-${parts.day}`;
 }
 
+/** True only in the branch preview (see .github/workflows/preview.yml). */
+export const isReviewBuild = import.meta.env.PUBLIC_REVIEW_BUILD === 'true';
+
 export interface SkyPublishingData {
   draft?: boolean;
   ownerReview?: boolean;
@@ -46,6 +49,9 @@ export interface SkyPublishingData {
  */
 export function isSkyEventPublished(data: SkyPublishingData, now = new Date()): boolean {
   if (!data.draft) return true;
+  // Branch previews show this year's unapproved notes so Mo can read them in
+  // place. The live build never sets this, so they stay private there.
+  if (isReviewBuild && data.start.getUTCFullYear() === 2027) return true;
   if (!data.ownerReview) return false;
 
   const releaseOn = SCHEDULED_YEAR_RELEASES[data.start.getUTCFullYear()];

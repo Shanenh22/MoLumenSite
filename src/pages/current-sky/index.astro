@@ -28,7 +28,7 @@ const spans = published.filter((e) => e.data.end && throughKey(e) >= todayKey);
 const isActive = (e: (typeof published)[number]) => utcKey(e.data.start) < todayKey;
 // Keep extra cards in the HTML so the browser can roll the list forward at
 // midnight Central without requiring a fresh site deployment. Only three show.
-const nextEvents = events.slice(0, 12);
+const nextEvents = events.filter((e) => !e.data.minor).slice(0, 12);
 const types = [...new Set(events.map((e) => e.data.eventType))];
 const typeLabels = SKY_TYPE_LABELS;
 const fmt = (d: Date) =>
@@ -181,7 +181,7 @@ const crumbs = [{ label: 'Current Sky', href: '/current-sky/' }];
                 <p class="card__meta" style="margin: 0 0 var(--space-2);">
                   {fmt(e.data.start)}{e.data.end ? ` – ${fmt(e.data.end)}` : ''}{e.data.sign ? ` · ${e.data.sign}` : ''}
                 </p>
-                <p style="margin: 0;">{e.data.summary}</p>
+                {!e.data.minor && <p style="margin: 0;">{e.data.summary}</p>}
               </li>
             ))}
           </ol>

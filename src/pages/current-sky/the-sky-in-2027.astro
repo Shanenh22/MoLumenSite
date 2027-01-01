@@ -24,6 +24,8 @@ const time = (d?: Date) =>
   d?.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Chicago' });
 const eclipses = events.filter((e) => e.data.eventType === 'eclipse');
 const moons = events.filter((e) => ['lunation', 'eclipse'].includes(e.data.eventType));
+const changes = events.filter((e) => e.data.eventType === 'ingress');
+const aspects = events.filter((e) => e.data.eventType === 'aspect');
 const eclipseKind = (t: string) =>
   /annular/i.test(t) ? 'Annular solar eclipse' : /total/i.test(t) ? 'Total solar eclipse' : 'Penumbral lunar eclipse';
 const moonKind = (t: string) => (/new moon/i.test(t) ? 'New moon' : 'Full moon');
@@ -122,6 +124,34 @@ const moonKind = (t: string) => (/new moon/i.test(t) ? 'New moon' : 'Full moon')
         </table>
       </div>
       </details>
+      {[
+        { id: 'sign-changes', title: 'Sign changes in 2027', label: 'sign changes', rows: changes },
+        { id: 'aspects', title: 'Aspects between the slow planets', label: 'aspects', rows: aspects },
+      ]
+        .filter((t) => t.rows.length > 1)
+        .map((t) => (
+          <>
+            <h2 id={t.id}>{t.title}</h2>
+            <details class="faq">
+              <summary>Show all {t.rows.length} {t.label}</summary>
+              <div class="table-scroll table-scroll--fit" tabindex="0" role="region" aria-label={t.title}>
+                <table>
+                  <thead><tr><th scope="col">Date</th><th scope="col">Time (Central)</th><th scope="col">Event</th></tr></thead>
+                  <tbody>
+                    {t.rows.map((e) => (
+                      <tr>
+                        <th scope="row">{day(e.data.start)}</th>
+                        <td>{time(e.data.exactAt)}</td>
+                        <td><a href={href(e.id)}>{e.data.title}</a></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          </>
+        ))}
+
       <p class="card__meta">
         Dates and times are US Central. Positions are astronomy; the interpretation below is astrology.
       </p>

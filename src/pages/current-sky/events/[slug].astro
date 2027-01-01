@@ -6,8 +6,8 @@ import CTABand from '../../../components/CTABand.astro';
 import RisingSignGuidance from '../../../components/RisingSignGuidance.astro';
 import { bandFor, celestial, ocean, type SiteImage } from '../../../config/images';
 import RetrogradeHouses from '../../../components/RetrogradeHouses.astro';
-import { exactTimeLabel } from '../../../lib/sky-calendar';
-import { isSkyEventPublished } from '../../../lib/sky-publishing';
+import { SKY_TYPE_SHORT, exactTimeLabel } from '../../../lib/sky-calendar';
+import { isReviewBuild, isSkyEventPublished } from '../../../lib/sky-publishing';
 
 export async function getStaticPaths() {
   const now = new Date();
@@ -29,7 +29,8 @@ const allEvents = (await getCollection('skyEvents'))
   .filter((item) => isSkyEventPublished(item.data, now))
   .sort((a, b) => a.data.start.valueOf() - b.data.start.valueOf());
 const currentIndex = allEvents.findIndex((item) => item.id === event.id);
-const nextEvent = currentIndex >= 0 ? allEvents[currentIndex + 1] : undefined;
+const nextEvent =
+  currentIndex >= 0 ? allEvents.slice(currentIndex + 1).find((item) => !item.data.minor) : undefined;
 const nextSlug = nextEvent?.id.replace(/\.mdx?$/, '');
 
 const monthYear = e.start.toLocaleDateString('en-US', {
@@ -88,7 +89,7 @@ const heroImage = heroFor();
     <section class="hero hero--split">
       <div class="container">
         <div>
-          <p class="eyebrow">{e.eventType}{e.sign ? ` · ${e.sign}` : ''}</p>
+          <p class="eyebrow">{SKY_TYPE_SHORT[e.eventType] ?? e.eventType}{e.sign ? ` · ${e.sign}` : ''}</p>
           <h1>{heading}</h1>
           <p class="card__meta">
             {fmt(e.start)}{e.end ? ` – ${fmt(e.end)}` : ''} · by
@@ -109,6 +110,9 @@ const heroImage = heroFor();
     </section>
     <section class="section">
       <div class="container prose flow">
+        {isReviewBuild && e.draft && (
+          <p class="callout"><strong>Draft for Mo to review.</strong> This note is on the review site only.</p>
+        )}
         {(e.exactAt || e.position) && (
           <dl class="sky-facts">
             {e.exactAt && <div><dt>Exact</dt><dd>{exactTimeLabel(e.exactAt)}</dd></div>}

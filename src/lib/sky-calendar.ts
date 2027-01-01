@@ -42,7 +42,7 @@ export const SKY_TYPE_LABELS: Record<string, string> = {
   lunation: "New & Full Moons",
   eclipse: "Eclipses",
   retrograde: "Retrogrades",
-  ingress: "Ingresses",
+  ingress: "Sign Changes",
   aspect: "Aspects",
   other: "Other",
 };
@@ -60,7 +60,7 @@ export const SKY_TYPE_SHORT: Record<string, string> = {
   lunation: "Moon",
   eclipse: "Eclipse",
   retrograde: "Retrograde",
-  ingress: "Ingress",
+  ingress: "Sign change",
   aspect: "Aspect",
   other: "Event",
 };

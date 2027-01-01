@@ -112,3 +112,21 @@ All 40 entries carry `ownerReview: true`. They are drafted from verified data in
 her established voice, but they are interpretive content published under her
 byline and belong on the same review list as the blog posts and the rising-sign
 lunation guidance.
+
+
+## Added 2027-01-01: the rest of the year's events
+
+67 entries joined the original 40, so the calendar now covers every 2027 sign
+change of the Sun, Mercury, Venus, Mars, Jupiter and Chiron, every station of
+Mercury through Pluto and Chiron, the equinoxes and solstices, and every major
+aspect (conjunction, sextile, square, trine, opposition) among Jupiter through
+Pluto and Chiron. Dates, times and positions were computed with Swiss Ephemeris
+and cross-checked against the original 40, which all agreed.
+
+Still left out on purpose: Moon sign changes, void-of-course periods, and aspects
+made by the Sun, Mercury, Venus and Mars, which number in the hundreds.
+
+**They are drafts.** Each has `draft: true` and `ownerReview: false`. They appear
+on branch previews (`PUBLIC_REVIEW_BUILD`) and never in the live build. To publish
+one, Mo reads it, then turns off Draft in Pages CMS. `minor: true` keeps an entry
+in the calendar and timeline but out of the short "next" lists.

@@ -104,6 +104,8 @@ const skyEvents = defineCollection({
     displayThrough: z.coerce.date().optional(),
     sourceNote: z.string().default(""),
     lastVerified: z.coerce.date(),
+    /** Shown in the calendar and timeline, but not in the short "next" lists. */
+    minor: z.boolean().default(false),
     draft: z.boolean().default(false), // CMS-safe work-in-progress flag
     ownerReview: z.boolean().default(true),
   }),
