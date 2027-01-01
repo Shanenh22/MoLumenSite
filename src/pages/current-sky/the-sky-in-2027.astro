@@ -1,0 +1,205 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CTABand from '../../components/CTABand.astro';
+import RetrogradeTable from '../../components/RetrogradeTable.astro';
+import { photos } from '../../config/images';
+import { isSkyEventPublished } from '../../lib/sky-publishing';
+
+const crumbs = [
+  { label: 'Current Sky', href: '/current-sky/' },
+  { label: 'The Sky in 2027', href: '/current-sky/the-sky-in-2027/' },
+];
+
+/** Every date and degree below comes from the verified Current Sky entries. */
+const now = new Date();
+const events = (await getCollection('skyEvents'))
+  .filter((e) => isSkyEventPublished(e.data, now) && e.data.start.getUTCFullYear() === 2027)
+  .sort((a, b) => a.data.start.valueOf() - b.data.start.valueOf());
+const href = (id: string) => `/current-sky/events/${id.replace(/\.mdx?$/, '')}/`;
+const day = (d: Date) =>
+  d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' });
+const time = (d?: Date) =>
+  d?.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Chicago' });
+const eclipses = events.filter((e) => e.data.eventType === 'eclipse');
+const moons = events.filter((e) => ['lunation', 'eclipse'].includes(e.data.eventType));
+const eclipseKind = (t: string) =>
+  /annular/i.test(t) ? 'Annular solar eclipse' : /total/i.test(t) ? 'Total solar eclipse' : 'Penumbral lunar eclipse';
+const moonKind = (t: string) => (/new moon/i.test(t) ? 'New moon' : 'Full moon');
+---
+
+<BaseLayout
+  title="The Sky in 2027: eclipses, retrogrades, and key dates"
+  seoTitle="2027 Astrology: Key Dates, Eclipses, Retrogrades | Mo Lumen"
+  description="Every 2027 eclipse, retrograde, new moon, and full moon with exact dates and degrees, plus the longer patterns astrologer Mo Lumen is watching."
+  path="/current-sky/the-sky-in-2027/"
+  breadcrumbs={crumbs}
+  ogType="article"
+>
+  <Breadcrumbs crumbs={crumbs} />
+  <section class="hero hero--split">
+    <div class="container">
+      <div>
+        <p class="eyebrow">The bigger picture</p>
+        <h1>The sky in 2027</h1>
+        <p class="lede">
+          2027 opens with Mars turning retrograde on January 10 and brings five eclipses, three
+          Mercury retrogrades, and Jupiter's move from Leo into Virgo in late July. None of the outer
+          planets changes signs, so the year develops themes already underway.
+        </p>
+        <p class="card__meta">By <a href="/about/">Mo Lumen</a> · <a href="/credentials/">Credentials</a></p>
+      </div>
+      <img
+        class="hero__img hero__img--portrait"
+        src={photos.skyReal2.src}
+        alt={photos.skyReal2.alt}
+        width={photos.skyReal2.width}
+        height={photos.skyReal2.height}
+        fetchpriority="high"
+      />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="prose flow" style="margin-bottom: var(--space-7);">
+        <p class="eyebrow">At a glance</p>
+        <h2>Four threads I am watching in 2027</h2>
+        <p>
+          These are collective themes to observe, not forecasts of what will happen to an individual.
+          A transit becomes personal through the natal chart and the life already being lived.
+        </p>
+      </div>
+      <div class="grid grid--2">
+        <article class="card"><h3>Effort and method</h3><p>Mars is retrograde from January 10 to April 1, moving from Virgo back into Leo. Where is effort precise, and where is it being spent out of habit?</p></article>
+        <article class="card"><h3>Individual and collective</h3><p>Three of the year's five eclipses fall in Aquarius or Leo, keeping personal leadership and a wider, more inclusive view in the same conversation.</p></article>
+        <article class="card"><h3>Growth that survives scrutiny</h3><p>Jupiter leaves Leo for Virgo on July 25. Its instinct to enlarge meets a sign that sorts, tests, and refines.</p></article>
+        <article class="card"><h3>Giving form to an ideal</h3><p>Saturn and Neptune spend the whole year in Aries together, bringing structure, imagination, and the act of beginning into one long story.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container prose flow">
+      <p class="eyebrow">Dates and degrees</p>
+      <h2 id="eclipses">Eclipses in 2027</h2>
+      <div class="table-scroll table-scroll--fit" tabindex="0" role="region" aria-label="Eclipses in 2027">
+        <table>
+          <thead><tr><th scope="col">Date</th><th scope="col">Eclipse</th><th scope="col">Position</th></tr></thead>
+          <tbody>
+            {eclipses.map((e) => (
+              <tr>
+                <th scope="row"><a href={href(e.id)}>{day(e.data.start)}</a></th>
+                <td>{eclipseKind(e.data.title)}</td>
+                <td>{e.data.position}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="retrogrades">Retrogrades in 2027</h2>
+      <p>Venus is not retrograde in 2027. Jupiter also begins the year retrograde and turns direct on April 12.</p>
+      <RetrogradeTable year={2027} />
+
+      <h2 id="moons">New and full moons in 2027</h2>
+      <div class="table-scroll table-scroll--fit" tabindex="0" role="region" aria-label="New and full moons in 2027">
+        <table>
+          <thead><tr><th scope="col">Date</th><th scope="col">Exact (Central)</th><th scope="col">Moon</th><th scope="col">Position</th></tr></thead>
+          <tbody>
+            {moons.map((e) => (
+              <tr>
+                <th scope="row"><a href={href(e.id)}>{day(e.data.start)}</a></th>
+                <td>{time(e.data.exactAt)}</td>
+                <td>{moonKind(e.data.title)}{e.data.eventType === 'eclipse' ? ', eclipse' : ''}</td>
+                <td>{e.data.position}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="card__meta">
+        Dates and times are US Central. Positions are astronomy; the interpretation below is astrology.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose flow">
+      <h2>Mars retrograde: January 10 to April 1</h2>
+      <p>
+        <a href="/explore/planets/mars/">Mars</a> describes how effort gets mobilized: desire,
+        assertion, anger, courage, and the willingness to act. Virgo pays attention to method, craft,
+        and the details that let a system work. Later in the cycle Mars returns to Leo, and the
+        emphasis moves toward authorship, pride, and the will to create or lead.
+      </p>
+      <p>
+        Mars retrograde is not a universal prohibition against beginning or deciding. I am more
+        interested in where effort is effective, and where a habit of pushing has taken over.
+        <a href="/current-sky/events/2027-01-10-mars-retrograde/">Read the full note on Mars retrograde.</a>
+      </p>
+
+      <h2>Five eclipses, mostly along Aquarius and Leo</h2>
+      <p>
+        The <a href="/current-sky/events/2027-02-06-aquarius-solar-eclipse/">February 6 solar eclipse</a>
+        in Aquarius, the <a href="/current-sky/events/2027-08-02-leo-solar-eclipse/">August 2 total solar eclipse</a>
+        in Leo, and the August 17 lunar eclipse in Aquarius keep one pair of signs in view. Leo brings
+        warmth, generosity, creative expression, and personal leadership. Aquarius brings
+        independence, objectivity, and a humanitarian, inclusive perspective. Neither cancels the other.
+      </p>
+      <p>
+        <a href="/explore/eclipses/">Eclipses</a> are traditionally given more weight than ordinary new
+        and full moons. More weight is not the same thing as a guaranteed event. Their personal
+        importance depends on the houses involved and whether they closely contact something in your chart.
+      </p>
+
+      <h2>Three Mercury retrogrades, each across two signs</h2>
+      <p>
+        <a href="/explore/planets/mercury/">Mercury</a> is retrograde from
+        <a href="/current-sky/events/2027-02-09-mercury-retrograde-pisces/">February 9 to March 3</a>,
+        <a href="/current-sky/events/2027-06-10-mercury-retrograde-cancer/">June 10 to July 4</a>, and
+        <a href="/current-sky/events/2027-10-07-mercury-retrograde-scorpio/">October 7 to 28</a>. Each time it
+        backs out of a water sign and into an air sign: Pisces to Aquarius, Cancer to Gemini, Scorpio to
+        Libra. What interests me is how thought changes when a question moves between what is felt and
+        what can be put into words.
+      </p>
+
+      <h2>Jupiter into Virgo: July 25</h2>
+      <p>
+        <a href="/explore/planets/jupiter/">Jupiter</a> enlarges and seeks meaning. Virgo sorts, tests,
+        edits, and asks whether the parts actually function. Traditional astrology calls Jupiter in
+        Virgo a detriment, but I would not translate that into "bad." The planet is operating in a sign
+        whose methods are not its easiest ones, and that friction is what makes the transit interesting.
+        <a href="/current-sky/events/2027-07-26-jupiter-enters-virgo/">Read more on Jupiter in Virgo.</a>
+      </p>
+
+      <h2>Saturn and Neptune, both in Aries</h2>
+      <p>
+        <a href="/explore/planets/saturn/">Saturn</a> asks about limits, responsibility, and consequence.
+        <a href="/explore/planets/neptune/">Neptune</a> brings imagination, ideals, and ambiguity. Aries
+        begins. How do you give form to an impulse without strangling it, and how do you test an ideal
+        without reducing it to what is already familiar? That is a question for years, not for one date.
+      </p>
+
+      <h2>What to do with all this</h2>
+      <p>
+        At the collective level, these movements give us themes to watch. They become specific only
+        against a natal chart. Which houses are involved? Are exact aspects being made? And what is
+        actually happening in your life?
+      </p>
+      <p>
+        For last year's longer movements, see <a href="/current-sky/the-sky-in-2026/">The Sky in 2026</a>.
+      </p>
+    </div>
+  </section>
+
+  <CTABand
+    heading="Wondering where 2027 lands in your chart?"
+    body="The shared sky gives us the larger pattern. A reading adds your chart, your circumstances, and the conversation needed to see which parts matter for you."
+    buttonLabel="Find Your Reading"
+    buttonHref="/reading-finder/"
+    secondaryLabel="Open the Sky Calendar"
+    secondaryHref="/current-sky/calendar/"
+  />
+</BaseLayout>

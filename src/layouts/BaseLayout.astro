@@ -18,6 +18,8 @@ interface Props {
   /** Path beginning and ending with '/'; used for canonical URL. */
   path: string;
   breadcrumbs?: Breadcrumb[];
+  /** Complete search-result title, used as written. `title` still names the page in schema. */
+  seoTitle?: string;
   ogType?: 'website' | 'article';
   publishedDate?: Date;
   updatedDate?: Date;
@@ -51,6 +53,7 @@ interface Props {
  */
 const {
   title,
+  seoTitle,
   description,
   path,
   breadcrumbs = [],
@@ -66,17 +69,22 @@ const canonical = new URL(path, site.url).href;
 
 /** Keep titles under ~60 chars so search results don't truncate mid-word. */
 function buildTitle(t: string): string {
-  if (path === '/') return `${site.name} | ${site.tagline}`;
+  if (seoTitle) return seoTitle;
   const full = `${t} | ${site.name}`;
   if (full.length <= 60) return full;
   const short = `${t} | Mo Lumen`;
   if (short.length <= 60) return short;
   return t.length <= 60 ? t : t.slice(0, 57).replace(/\s+\S*$/, '') + '…';
 }
-/** Clamp meta descriptions to ~155 chars at a word boundary. */
+/**
+ * Keep meta descriptions under ~158 chars. Prefer ending on a complete sentence;
+ * cut mid-sentence only when the first sentence alone is too long.
+ */
 function clampDesc(d: string): string {
   const t = d.replace(/\s+/g, ' ').trim();
   if (t.length <= 158) return t;
+  const whole = t.slice(0, 158).match(/^.*[.?!](?=\s)/)?.[0];
+  if (whole && whole.length >= 70) return whole;
   return t.slice(0, 155).replace(/[\s,;:—-]+\S*$/, '') + '…';
 }
 const fullTitle = buildTitle(title);
@@ -112,9 +120,17 @@ const dateModified = resolveModified();
  * should describe what she actually works with without classifying her into a
  * single astrological school.
  */
+const personId = `${site.url}/about/#mo`;
+const businessId = `${site.url}/#business`;
+const websiteId = `${site.url}/#website`;
+/** Short references to the two entities defined once in baseSchema below. */
+const moRef = { '@type': 'Person', '@id': personId, name: 'Maureen "Mo" Lumen', url: new URL('/about/', site.url).href };
+const businessRef = { '@type': 'ProfessionalService', '@id': businessId, name: site.name, url: site.url };
 const moPerson = {
   '@type': 'Person',
+  '@id': personId,
   name: 'Maureen "Mo" Lumen',
+  alternateName: 'Mo Lumen',
   jobTitle: 'Astrologer',
   url: new URL('/about/', site.url).href,
   sameAs: [site.social.instagram, site.social.facebook, site.social.youtube].filter(Boolean),
@@ -126,15 +142,24 @@ const moPerson = {
     'Horary astrology',
     'Astrological transits and timing',
   ],
-  worksFor: { '@type': 'ProfessionalService', name: site.name, url: site.url },
+  hasCredential: {
+    '@type': 'EducationalOccupationalCredential',
+    name: "Horary Practitioner's Certificate",
+    url: new URL('/credentials/', site.url).href,
+    recognizedBy: { '@type': 'Organization', name: 'School of Traditional Astrology (STA)' },
+  },
+  worksFor: { '@id': businessId },
 };
 
 const baseSchema: object[] = [
   {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
+    '@id': businessId,
     name: site.name,
     url: site.url,
+    logo: new URL('/icon-512.png', site.url).href,
+    image: new URL('/og-default.png', site.url).href,
     email: site.email,
     description: site.description,
     /**
@@ -160,15 +185,16 @@ const baseSchema: object[] = [
       addressLocality: 'Dallas–Fort Worth Metroplex',
     },
     founder: moPerson,
-    employee: moPerson,
+    employee: { '@id': personId },
     sameAs: [site.social.instagram, site.social.facebook, site.social.youtube].filter(Boolean),
   },
   {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
+    '@id': websiteId,
     name: site.name,
     url: site.url,
-    publisher: { '@type': 'Organization', name: site.name, url: site.url },
+    publisher: { '@id': businessId },
   },
 ];
 
@@ -183,6 +209,7 @@ const ARTICLE_EXACT = new Set([
   '/start-here/',
   '/approach/',
   '/current-sky/the-sky-in-2026/',
+  '/current-sky/the-sky-in-2027/',
 ]);
 const EXPLORE_COLLECTIONS = new Set([
   '/explore/',
@@ -209,8 +236,9 @@ if (dateModified && !suppliesOwnArticle && isArticleLike) {
     headline: title,
     description: metaDescription,
     mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
-    author: moPerson,
-    publisher: { '@type': 'Organization', name: site.name, url: site.url },
+    image: [ogImage],
+    author: moRef,
+    publisher: businessRef,
     dateModified,
     ...(publishedDate ? { datePublished: publishedDate.toISOString() } : {}),
     inLanguage: 'en-US',
@@ -227,8 +255,8 @@ if (dateModified && !suppliesOwnArticle && isArticleLike) {
     url: canonical,
     dateModified,
     inLanguage: 'en-US',
-    isPartOf: { '@type': 'WebSite', name: site.name, url: site.url },
-    ...(path === '/' ? {} : { publisher: { '@type': 'Organization', name: site.name, url: site.url } }),
+    isPartOf: { '@id': websiteId },
+    ...(path === '/' ? {} : { publisher: { '@id': businessId } }),
   });
 }
 if (breadcrumbs.length > 0) {
@@ -274,8 +302,8 @@ const ga4Id = site.integrations.ga4Id;
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content={effectiveOgType} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    {!shareImage && <meta property="og:image:width" content="1200" />}
+    {!shareImage && <meta property="og:image:height" content="630" />}
     <meta property="og:image:alt" content={fullTitle} />
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />

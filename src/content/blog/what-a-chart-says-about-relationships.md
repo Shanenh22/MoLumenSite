@@ -1,5 +1,6 @@
 ---
 title: "What a Chart Can Tell You About a Relationship, and What It Can't"
+seoTitle: "What a Birth Chart Says About Relationships | Mo Lumen"
 description: "Relationship astrology can show patterns between two charts, but it cannot reduce a relationship to a score or verdict. Here is what synastry can actually add to the conversation."
 publishDate: 2026-08-04
 category: "Understanding Readings"

@@ -1,7 +1,8 @@
 ---
 title: "New Moon in Virgo"
 eventType: lunation
-start: 2026-09-11
+start: 2026-09-10
+exactAt: 2026-09-11T03:27:00Z
 timezone: "America/Chicago"
 planets: ["Sun", "Moon"]
 sign: "Virgo"

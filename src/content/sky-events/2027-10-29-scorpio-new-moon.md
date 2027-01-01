@@ -2,6 +2,8 @@
 title: "New Moon in Scorpio"
 eventType: lunation
 start: 2027-10-29
+exactAt: 2027-10-29T13:37:00Z
+position: "5°54′ Scorpio"
 timezone: "America/Chicago"
 planets: ["Sun", "Moon"]
 sign: "Scorpio"

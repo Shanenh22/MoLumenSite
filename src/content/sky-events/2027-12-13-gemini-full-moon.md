@@ -2,6 +2,8 @@
 title: "Full Moon in Gemini"
 eventType: lunation
 start: 2027-12-13
+exactAt: 2027-12-13T16:09:00Z
+position: "21°25′ Gemini"
 timezone: "America/Chicago"
 planets: ["Sun", "Moon"]
 sign: "Gemini"

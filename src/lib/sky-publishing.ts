@@ -7,7 +7,7 @@ import { site } from '../config/site';
  * The date is evaluated in the site's Central time zone. Because this is a
  * static Astro site, a build/deploy must run on or after the release date for
  * newly eligible pages to enter the HTML, sitemap, search index, calendar, and
- * Rising Sign Guide. The deploy workflow has a matching July 1 schedule.
+ * Rising Sign Guide. The deploy workflow rebuilds daily.
  */
 const SCHEDULED_YEAR_RELEASES: Readonly<Record<number, string>> = {
   2028: '2027-07-01',

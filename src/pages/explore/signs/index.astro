@@ -12,7 +12,8 @@ const elements = ['Fire', 'Earth', 'Air', 'Water'] as const;
 const modalities = ['Cardinal', 'Fixed', 'Mutable'] as const;
 ---
 
-<BaseLayout title="The 12 Zodiac Signs. Styles of expression" description="The twelve zodiac signs describe styles of expression, not twelve kinds of people. Learn elements, modalities, rulers, and how signs modify planets and houses in context." path="/explore/signs/" breadcrumbs={crumbs}>
+<BaseLayout seoTitle="The 12 Zodiac Signs and Their Meanings | Mo Lumen"
+  title="The 12 Zodiac Signs. Styles of expression" description="The twelve zodiac signs describe styles of expression, not twelve kinds of people. Learn elements, modalities, rulers, and how signs modify planets and houses in context." path="/explore/signs/" breadcrumbs={crumbs}>
   <Breadcrumbs crumbs={crumbs} />
   <section class="hero hero--split">
     <div class="container">
@@ -33,16 +34,18 @@ const modalities = ['Cardinal', 'Fixed', 'Mutable'] as const;
         <p>The zodiac combines four elements with three modalities. That structure is more useful than memorizing twelve disconnected lists of traits. A sign tells you <em>how</em>; the planet tells you <em>what</em> is expressing.</p>
       </div>
       <div class="sign-matrix" role="table" aria-label="Signs by element and modality">
-        <div class="sign-matrix__corner" aria-hidden="true"></div>
+        <div class="sign-matrix__row" role="row">
+        <div class="sign-matrix__corner" role="columnheader"><span class="visually-hidden">Element</span></div>
         {modalities.map((modality) => <div class="sign-matrix__header" role="columnheader">{modality}</div>)}
+        </div>
         {elements.map((element) => (
-          <>
+          <div class="sign-matrix__row" role="row">
             <div class="sign-matrix__header" role="rowheader">{element}</div>
             {modalities.map((modality) => {
               const sign = signs.find((s) => s.element === element && s.modality === modality);
               return <div class="sign-matrix__cell" role="cell">{sign && <a href={`/explore/signs/${sign.slug}/`}><span aria-hidden="true">{sign.glyph}</span> <strong>{sign.name}</strong><span>{sign.keywords.join(' · ')}</span></a>}</div>;
             })}
-          </>
+          </div>
         ))}
       </div>
       <p class="prose"><a href="/explore/elements-and-modalities/">Go deeper into how elements and modalities work.</a></p>
@@ -59,6 +62,7 @@ const modalities = ['Cardinal', 'Fixed', 'Mutable'] as const;
 
 <style>
   .sign-matrix { display: grid; grid-template-columns: minmax(4.5rem, .65fr) repeat(3, minmax(8rem, 1fr)); gap: 1px; margin-block: var(--space-8); overflow-x: auto; border: 1px solid var(--border-color, currentColor); }
+  .sign-matrix__row { display: contents; }
   .sign-matrix__header, .sign-matrix__corner, .sign-matrix__cell { padding: var(--space-4); border: 1px solid var(--border-color, currentColor); }
   .sign-matrix__header { font-weight: 700; }
   .sign-matrix__cell a { display: flex; min-height: 7rem; flex-direction: column; justify-content: center; gap: var(--space-2); text-decoration: none; }

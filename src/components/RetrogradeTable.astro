@@ -1,0 +1,59 @@
+---
+/** Retrograde periods touching one year, read from the verified Current Sky entries. */
+import { getCollection } from 'astro:content';
+import { isSkyEventPublished } from '../lib/sky-publishing';
+
+interface Props {
+  year: number;
+}
+const { year } = Astro.props;
+const from = new Date(Date.UTC(year, 0, 1));
+const to = new Date(Date.UTC(year + 1, 0, 1));
+const now = new Date();
+const rows = (await getCollection('skyEvents'))
+  .filter(
+    (e) =>
+      isSkyEventPublished(e.data, now) &&
+      e.data.eventType === 'retrograde' &&
+      e.data.end &&
+      e.data.start < to &&
+      e.data.end >= from
+  )
+  .sort((a, b) => a.data.start.valueOf() - b.data.start.valueOf());
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-US', {
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+    ...(d.getUTCFullYear() === year ? {} : { year: 'numeric' }),
+  });
+---
+
+<div class="table-scroll table-scroll--fit" tabindex="0" role="region" aria-label={`Retrogrades in ${year}`}>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Planet</th>
+        <th scope="col">Turns retrograde</th>
+        <th scope="col">Turns direct</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map(({ id, data: e }) => (
+          <tr>
+            <th scope="row">
+              <a href={`/current-sky/events/${id.replace(/\.mdx?$/, '')}/`}>{e.planets[0]}</a>
+            </th>
+            <td>
+              {[fmt(e.start), e.position].filter(Boolean).join(', ')}
+            </td>
+            <td>
+              {[fmt(e.end!), e.endPosition].filter(Boolean).join(', ')}
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

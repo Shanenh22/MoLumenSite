@@ -2,6 +2,8 @@
 title: "Full Moon in Libra"
 eventType: lunation
 start: 2027-03-22
+exactAt: 2027-03-22T10:44:00Z
+position: "1°35′ Libra"
 timezone: "America/Chicago"
 planets: ["Sun", "Moon"]
 sign: "Libra"

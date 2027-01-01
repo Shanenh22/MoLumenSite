@@ -2,6 +2,8 @@
 title: "Full Moon in Aries"
 eventType: lunation
 start: 2027-10-15
+exactAt: 2027-10-15T13:47:00Z
+position: "21°59′ Aries"
 timezone: "America/Chicago"
 planets: ["Sun", "Moon"]
 sign: "Aries"

@@ -2,6 +2,8 @@
 title: "New Moon in Taurus"
 eventType: lunation
 start: 2027-05-06
+exactAt: 2027-05-06T10:59:00Z
+position: "15°43′ Taurus"
 timezone: "America/Chicago"
 planets: ["Sun", "Moon"]
 sign: "Taurus"

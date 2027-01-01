@@ -1,5 +1,6 @@
 ---
 title: "What Are Essential Dignities, and Why Do Astrologers Use Them?"
+seoTitle: "Why Astrologers Use Essential Dignities | Mo Lumen"
 description: "Essential dignity is one traditional way of assessing a planet's condition by sign. Here is what domicile, exaltation, detriment, and fall mean, and why none should be read as a verdict."
 publishDate: 2026-08-04
 category: "Technique"

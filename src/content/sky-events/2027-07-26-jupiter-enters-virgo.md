@@ -1,10 +1,12 @@
 ---
 title: "Jupiter Enters Virgo"
 eventType: ingress
-start: 2027-07-26
+start: 2027-07-25
+exactAt: 2027-07-26T04:49:00Z
 timezone: "America/Chicago"
 planets: ["Jupiter"]
 sign: "Virgo"
+seoDescription: "Jupiter enters Virgo late on July 25, 2027 (Central) and stays into 2028. What growth looks like in a sign that sorts, tests, and refines."
 summary: "Jupiter enters Virgo, where it remains into 2028. The ingress brings Jupiter's symbolism of growth, meaning, confidence, and excess into Virgo's emphasis on discernment, craft, work, and refinement; traditional astrology also treats Virgo as a sign of Jupiter's detriment."
 featured: true
 sourceNote: "Stations, degrees and ingress from cafeastrology.com 2027 planetary overview (ET), 2026-08-07"

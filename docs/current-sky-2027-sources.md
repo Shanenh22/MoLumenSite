@@ -26,7 +26,7 @@ So every entry has a `sourceNote` naming where the figure came from and a
 | Mercury retrogrades | 3 | Stations only, with `end` set to the direct station |
 | Mars retrograde | 1 | Jan 10 – Apr 1, the only one until 2029 |
 | Outer-planet stations | 10 | Jupiter, Saturn, Uranus, Neptune, Pluto |
-| Ingresses | 1 | Jupiter into Virgo, 26 July |
+| Ingresses | 1 | Jupiter into Virgo, 25 July (Central) |
 
 Deliberately **not** included: minor aspects, Moon void-of-course periods, and
 personal-planet ingresses. The editorial model is collective sky events a reader
@@ -59,6 +59,16 @@ timed between 00:00 and 00:59 ET, which falls on the previous day in Central. No
 every published date is identical in both zones. **This does not hold
 automatically for a future window. Check it again.**
 
+**Correction, 2027-01-01.** The Jupiter ingress was missed by the check above: it
+is exact at 12:49 AM ET on July 26, which is 11:49 PM Central on July 25. Its
+`start` is now July 25. Five late-2026 lunations had the same problem and were
+corrected. Filenames stay as they are because they are published URLs.
+
+**Second check, 2027-01-01.** Every 2027 date, degree and station was recomputed
+with Swiss Ephemeris (Moshier mode) and matched. `exactAt` (UTC), `position`,
+`endPosition` and `signChange` in the frontmatter come from that run, rounded to
+the nearest minute.
+
 ## One conflict, and how it was resolved
 
 The 18 July 2027 lunar eclipse is listed differently by different sources.
@@ -78,7 +88,7 @@ Two facts shaped the writing and are worth carrying forward:
 
 1. **No outer planet changes sign all year.** Saturn and Neptune are both in
    Aries, Uranus in Gemini, Pluto in Aquarius, for the whole of 2027. Jupiter
-   entering Virgo on 26 July is the only ingress of any slow planet. After
+   entering Virgo on 25 July (Central) is the only ingress of any slow planet. After
    several years of thresholds this is a genuinely settled sky, and several
    entries say so.
 2. **All three Mercury retrogrades cross a sign boundary backwards** — Pisces

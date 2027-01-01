@@ -1,5 +1,6 @@
 ---
 title: "What Is a Saturn Return, and What Actually Happens During One?"
+seoTitle: "What Happens During a Saturn Return? | Mo Lumen"
 description: "A Saturn return happens when Saturn returns to its natal position, roughly every 29 years. Here is what astrologers watch, what varies by chart, and why it is better understood as a cycle than a crisis script."
 publishDate: 2026-08-04
 category: "Timing"

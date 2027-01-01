@@ -1,7 +1,8 @@
 ---
 title: "Full Moon Lunar Eclipse in Pisces"
 eventType: eclipse
-start: 2026-08-28
+start: 2026-08-27
+exactAt: 2026-08-28T04:19:00Z
 timezone: "America/Chicago"
 planets: ["Sun", "Moon"]
 sign: "Pisces"

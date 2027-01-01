@@ -2,6 +2,12 @@
 
 This file contains only recent, human-useful project highlights. Git history is the complete implementation record. Older accumulated notes are preserved at `archive/CHANGELOG-through-2026-08-08.md` and are not current instructions.
 
+## 2027-01-01 — search visibility and 2027 accuracy
+- Added The Sky in 2027, exact times and degrees on 2027 events, and house tables on retrogrades that carry an end date.
+- Separated "next" from "still active" on Current Sky, and moved the site to a daily rebuild so dated lists do not go stale.
+- Added `seoTitle`/`seoDescription` for events, readings and blog posts; search titles are no longer cut with an ellipsis.
+- Every Explore and blog page now links to a reading. Kit loads only on `/newsletter/` or on click.
+
 ## 2026-08-10 — editorial ecosystem and machine-readable cleanup
 - Recentered public copy around Mo's practice: warm authority without mystique, collaborative astrological synthesis, wonder with complexity, and retained client agency.
 - Reworked the learning journey so Explore teaches and deepens, Current Sky interprets shared cycles, Horoscopes stay a broad rising-sign lens, Blog develops durable ideas, Newsletter remains broader monthly correspondence, and personal questions move toward the Reading Finder rather than directly to checkout.

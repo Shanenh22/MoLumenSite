@@ -270,3 +270,46 @@ export function spanLabel(start: Date, end?: Date): string {
   if (!end || utcKey(end) === utcKey(start)) return fmt(start);
   return `${fmt(start)} – ${fmt(end)}`;
 }
+
+/** The calendar day in the site's time zone, as the same YYYY-MM-DD key events use. */
+export function dayKeyInTimeZone(date: Date, timeZone: string): string {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("en-US", {
+      timeZone,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    })
+      .formatToParts(date)
+      .map((part) => [part.type, part.value]),
+  );
+  return `${parts.year}-${parts.month}-${parts.day}`;
+}
+
+/**
+ * "Thursday, January 7, 2027 at 2:24 PM Central (3:24 PM Eastern)".
+ * Names the Eastern date too when the two zones fall on different days.
+ */
+export function exactTimeLabel(exactAt: Date): string {
+  const day = (tz: string) =>
+    exactAt.toLocaleDateString("en-US", {
+      weekday: "long",
+      month: "long",
+      day: "numeric",
+      year: "numeric",
+      timeZone: tz,
+    });
+  const time = (tz: string) =>
+    exactAt.toLocaleTimeString("en-US", {
+      hour: "numeric",
+      minute: "2-digit",
+      timeZone: tz,
+    });
+  const ct = "America/Chicago";
+  const et = "America/New_York";
+  const eastern =
+    dayKeyInTimeZone(exactAt, ct) === dayKeyInTimeZone(exactAt, et)
+      ? time(et)
+      : `${exactAt.toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: et })} at ${time(et)}`;
+  return `${day(ct)} at ${time(ct)} Central (${eastern} Eastern)`;
+}

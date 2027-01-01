@@ -2,6 +2,8 @@
 title: "Full Moon in Leo"
 eventType: lunation
 start: 2027-01-22
+exactAt: 2027-01-22T12:17:00Z
+position: "2°14′ Leo"
 timezone: "America/Chicago"
 planets: ["Sun", "Moon"]
 sign: "Leo"

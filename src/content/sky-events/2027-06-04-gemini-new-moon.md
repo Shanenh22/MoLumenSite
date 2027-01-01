@@ -2,6 +2,8 @@
 title: "New Moon in Gemini"
 eventType: lunation
 start: 2027-06-04
+exactAt: 2027-06-04T19:40:00Z
+position: "13°58′ Gemini"
 timezone: "America/Chicago"
 planets: ["Sun", "Moon"]
 sign: "Gemini"

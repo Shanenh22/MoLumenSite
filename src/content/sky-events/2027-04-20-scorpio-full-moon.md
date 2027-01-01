@@ -2,6 +2,8 @@
 title: "Full Moon in Scorpio"
 eventType: lunation
 start: 2027-04-20
+exactAt: 2027-04-20T22:27:00Z
+position: "0°37′ Scorpio"
 timezone: "America/Chicago"
 planets: ["Sun", "Moon"]
 sign: "Scorpio"

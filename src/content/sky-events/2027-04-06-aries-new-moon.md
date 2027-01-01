@@ -2,6 +2,8 @@
 title: "New Moon in Aries"
 eventType: lunation
 start: 2027-04-06
+exactAt: 2027-04-06T23:51:00Z
+position: "16°57′ Aries"
 timezone: "America/Chicago"
 planets: ["Sun", "Moon"]
 sign: "Aries"

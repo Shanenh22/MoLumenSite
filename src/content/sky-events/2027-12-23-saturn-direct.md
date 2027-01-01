@@ -2,6 +2,7 @@
 title: "Saturn Stations Direct in Aries"
 eventType: retrograde
 start: 2027-12-23
+position: "21°01′ Aries"
 timezone: "America/Chicago"
 planets: ["Saturn"]
 sign: "Aries"

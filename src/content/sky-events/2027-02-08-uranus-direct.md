@@ -2,6 +2,7 @@
 title: "Uranus Stations Direct in Gemini"
 eventType: retrograde
 start: 2027-02-08
+position: "1°41′ Gemini"
 timezone: "America/Chicago"
 planets: ["Uranus"]
 sign: "Gemini"

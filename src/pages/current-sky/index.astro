@@ -7,33 +7,25 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import CTABand from '../../components/CTABand.astro';
 import NewsletterForm from '../../components/NewsletterForm.astro';
 import SkyViewTabs from '../../components/SkyViewTabs.astro';
-import { SKY_TYPE_LABELS, utcKey } from '../../lib/sky-calendar';
+import { SKY_TYPE_LABELS, dayKeyInTimeZone, utcKey } from '../../lib/sky-calendar';
 import { isSkyEventPublished } from '../../lib/sky-publishing';
 
-const dateKeyInTimeZone = (date: Date, timeZone: string) => {
-  const parts = Object.fromEntries(
-    new Intl.DateTimeFormat('en-US', {
-      timeZone,
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-    })
-      .formatToParts(date)
-      .filter((part) => ['year', 'month', 'day'].includes(part.type))
-      .map((part) => [part.type, part.value])
-  );
-  return `${parts.year}-${parts.month}-${parts.day}`;
-};
-
 const now = new Date();
-const todayKey = dateKeyInTimeZone(now, site.timezone);
-const events = (await getCollection('skyEvents'))
-  .filter(
-    (e) =>
-      isSkyEventPublished(e.data, now) &&
-      utcKey(e.data.displayThrough ?? e.data.end ?? e.data.start) >= todayKey
-  )
+const todayKey = dayKeyInTimeZone(now, site.timezone);
+const published = (await getCollection('skyEvents'))
+  .filter((e) => isSkyEventPublished(e.data, now))
   .sort((a, b) => a.data.start.valueOf() - b.data.start.valueOf());
+const throughKey = (e: (typeof published)[number]) =>
+  utcKey(e.data.displayThrough ?? e.data.end ?? e.data.start);
+/**
+ * "Next" and "active" are different answers. A retrograde that began months ago
+ * is still worth showing, but listing it first under "what is happening next"
+ * made the page look out of date. Anything that starts today or later is
+ * upcoming; anything already underway goes in its own short list.
+ */
+const events = published.filter((e) => utcKey(e.data.start) >= todayKey);
+const spans = published.filter((e) => e.data.end && throughKey(e) >= todayKey);
+const isActive = (e: (typeof published)[number]) => utcKey(e.data.start) < todayKey;
 // Keep extra cards in the HTML so the browser can roll the list forward at
 // midnight Central without requiring a fresh site deployment. Only three show.
 const nextEvents = events.slice(0, 12);
@@ -98,7 +90,7 @@ const crumbs = [{ label: 'Current Sky', href: '/current-sky/' }];
             <article
               class:list={['card', { 'current-sky-feature': index === 0 }]}
               data-next-event
-              data-event-through={utcKey(e.data.displayThrough ?? e.data.end ?? e.data.start)}
+              data-event-through={utcKey(e.data.start)}
               hidden={index >= 3}
             >
               <p class="card__meta" style="margin: 0;">{typeLabels[e.data.eventType] ?? e.data.eventType} · {fmt(e.data.start)}</p>
@@ -112,9 +104,28 @@ const crumbs = [{ label: 'Current Sky', href: '/current-sky/' }];
         <p>There are no published upcoming events in this view right now.</p>
       )}
 
+      {spans.length > 0 && (
+        <div class="current-sky-active" data-active-sky hidden={!spans.some(isActive)}>
+          <h3>Still active</h3>
+          <ul>
+            {spans.map((e) => (
+              <li
+                data-active-event
+                data-event-start={utcKey(e.data.start)}
+                data-event-through={throughKey(e)}
+                hidden={!isActive(e)}
+              >
+                <a href={`/current-sky/events/${e.id.replace(/\.mdx?$/, '')}/`}>{e.data.title}</a>
+                <span class="card__meta">{fmt(e.data.start)} – {fmt(e.data.end!)}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
       <div class="current-sky-actions">
         <a class="btn btn--primary" href="/current-sky/calendar/">Open the Sky Calendar</a>
-        <a class="btn btn--ghost" href="/current-sky/the-sky-in-2026/">See the larger 2026 picture</a>
+        <a class="btn btn--ghost" href="/current-sky/the-sky-in-2027/">See the larger 2027 picture</a>
       </div>
     </div>
   </section>
@@ -158,7 +169,7 @@ const crumbs = [{ label: 'Current Sky', href: '/current-sky/' }];
             {monthEvents.map((e) => (
               <li
                 data-event-type={e.data.eventType}
-                data-event-through={utcKey(e.data.displayThrough ?? e.data.end ?? e.data.start)}
+                data-event-through={utcKey(e.data.start)}
               >
                 <span class="event-type">{typeLabels[e.data.eventType] ?? e.data.eventType}</span>
                 <h3 style="margin: var(--space-1) 0;">
@@ -192,7 +203,7 @@ const crumbs = [{ label: 'Current Sky', href: '/current-sky/' }];
           the terminology is new, start with <a href="/explore/transits/">how transits work</a>,
           <a href="/explore/retrogrades/">retrogrades</a>, or <a href="/explore/eclipses/">eclipses</a>.
         </p>
-        <p><a href="/current-sky/the-sky-in-2026/"><strong>The Sky in 2026</strong></a> steps back from individual dates to look at some of the larger movements shaping the year.</p>
+        <p><a href="/current-sky/the-sky-in-2027/"><strong>The Sky in 2027</strong></a> gathers the year's eclipses, retrogrades, and longer movements in one place. <a href="/current-sky/the-sky-in-2026/">The Sky in 2026</a> is still here for comparison.</p>
       </div>
       <div class="flow">
         <p class="eyebrow">A monthly note from me</p>
@@ -250,6 +261,18 @@ const crumbs = [{ label: 'Current Sky', href: '/current-sky/' }];
     });
   }
 
+  function refreshActiveEvents(today: string) {
+    const box = document.querySelector<HTMLElement>('[data-active-sky]');
+    if (!box) return;
+    let shown = 0;
+    box.querySelectorAll<HTMLElement>('[data-active-event]').forEach((li) => {
+      const active = (li.dataset.eventStart ?? '') < today && isCurrent(li, today);
+      li.hidden = !active;
+      if (active) shown += 1;
+    });
+    box.hidden = shown === 0;
+  }
+
   const bar = document.querySelector<HTMLElement>('[data-sky-filters]');
   const buttons = bar?.querySelectorAll<HTMLButtonElement>('button') ?? [];
   const items = document.querySelectorAll<HTMLElement>('[data-event-type]');
@@ -272,6 +295,7 @@ const crumbs = [{ label: 'Current Sky', href: '/current-sky/' }];
   function refreshCurrentSky() {
     const today = todayKeyInTimeZone();
     refreshNextEvents(today);
+    refreshActiveEvents(today);
     const active = bar?.querySelector<HTMLButtonElement>('button[aria-pressed="true"]');
     applyFilter(active?.dataset.filter ?? 'all', today);
   }
@@ -304,6 +328,25 @@ const crumbs = [{ label: 'Current Sky', href: '/current-sky/' }];
   .current-sky-feature {
     border-color: rgb(15 110 107 / 0.35);
     background: var(--color-teal-tint);
+  }
+  .current-sky-active {
+    margin-top: var(--space-6);
+  }
+  .current-sky-active h3 {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-lg);
+  }
+  .current-sky-active ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .current-sky-active li:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+    align-items: baseline;
+    padding-block: var(--space-2);
   }
   .current-sky-actions {
     display: flex;

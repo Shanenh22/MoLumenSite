@@ -2,6 +2,8 @@
 title: "Full Moon in Pisces"
 eventType: lunation
 start: 2027-09-15
+exactAt: 2027-09-15T23:04:00Z
+position: "22°53′ Pisces"
 timezone: "America/Chicago"
 planets: ["Sun", "Moon"]
 sign: "Pisces"

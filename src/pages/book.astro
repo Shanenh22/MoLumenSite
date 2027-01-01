@@ -213,8 +213,7 @@ const groups = [
       const toggle = document.createElement('button');
       toggle.type = 'button';
       toggle.className = 'booking-group__toggle';
-      const count = secondary.querySelectorAll('input[name="booking-service"]').length;
-      toggle.textContent = `Show ${count} follow-up readings ↓`;
+      toggle.textContent = 'Show follow-up options ↓';
       toggle.setAttribute('aria-expanded', 'false');
       const list = secondary.querySelector<HTMLElement>('.booking-list');
       if (!list) return;
@@ -225,8 +224,8 @@ const groups = [
         secondary.dataset.collapsed = open ? 'true' : 'false';
         toggle.setAttribute('aria-expanded', String(!open));
         toggle.textContent = open
-          ? `Show ${count} follow-up readings ↓`
-          : 'Hide follow-up readings ↑';
+          ? 'Show follow-up options ↓'
+          : 'Hide follow-up options ↑';
       });
       legend.after(toggle);
     });
@@ -261,6 +260,7 @@ const groups = [
     }
 
     fieldset.booking-group--returning > legend {
+      float: left;
       width: 100%;
       margin-bottom: var(--space-2);
       font-family: var(--font-sans);
@@ -269,6 +269,10 @@ const groups = [
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--color-teal);
+    }
+
+    fieldset.booking-group--returning > legend + * {
+      clear: both;
     }
 
     fieldset.booking-group--returning > legend span {

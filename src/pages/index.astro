@@ -6,7 +6,7 @@ import { photos, scenes } from '../config/images';
 import { orderServices, eligibilityLabel } from '../config/booking.ts';
 import YouTubeFacade from '../components/YouTubeFacade.astro';
 import { site } from '../config/site';
-import { utcKey } from '../lib/sky-calendar';
+import { dayKeyInTimeZone, utcKey } from '../lib/sky-calendar';
 import { isSkyEventPublished } from '../lib/sky-publishing';
 
 const welcomeId = site.integrations.welcomeVideoId;
@@ -16,20 +16,22 @@ const services = orderServices(await getCollection('services'), (s) => s.data.sl
 // on the client without a new deployment. Only 2 are shown at a time; the rest
 // stay hidden until earlier ones expire. Mirrors the current-sky page approach.
 const now = new Date();
+const todayKey = dayKeyInTimeZone(now, site.timezone);
 const skyEvents = (await getCollection('skyEvents'))
-  .filter((e) => isSkyEventPublished(e.data, now) && e.data.start >= now)
+  .filter((e) => isSkyEventPublished(e.data, now) && utcKey(e.data.start) >= todayKey)
   .sort((a, b) => a.data.start.valueOf() - b.data.start.valueOf())
   .slice(0, 6);
 const fmt = (d: Date) =>
-  d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' });
+  d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 ---
 
 <BaseLayout
+  seoTitle="Astrology Readings Online | Mo Lumen, Dallas–Fort Worth"
   title="Home"
-  description="Thoughtful astrology readings with Mo Lumen: natal, relationship, solar return, and transit consultations that connect chart patterns with real life while keeping your choices your own."
+  description="One-to-one astrology readings with Mo Lumen by Zoom or phone, based in Dallas–Fort Worth. Natal chart readings from $150, recording included."
   path="/"
 >
-  <section class="hero hero--home" style={`--hero-image: url('${scenes.heroWorkspace.src}');`}>
+  <section class="hero hero--home" style={`--hero-image: url('${scenes.heroWorkspace.src}'); --hero-image-small: url('/images/hero-workspace-960.webp');`}>
     <div class="container">
       <div>
         <p class="eyebrow">✦ Mo Lumen Astrology</p>
@@ -51,11 +53,10 @@ const fmt = (d: Date) =>
         <img
           src="/images/mo-home-760.webp"
           srcset="/images/mo-home-420.webp 420w, /images/mo-home-760.webp 760w, /images/mo-home.webp 1000w"
-          sizes="(min-width: 900px) 380px, 100vw"
+          sizes="(min-width: 900px) 380px, 190px"
           alt={photos.moHome.alt}
           width={photos.moHome.width}
           height={photos.moHome.height}
-          fetchpriority="high"
         />
         <figcaption>Mo: astrologer, teacher, and writer</figcaption>
       </figure>
@@ -81,6 +82,8 @@ const fmt = (d: Date) =>
       </div>
       <img
         src={scenes.chartDetail.src}
+        srcset={scenes.chartDetail.srcset}
+        sizes="(min-width: 900px) 50vw, 100vw"
         alt={scenes.chartDetail.alt}
         width={scenes.chartDetail.width}
         height={scenes.chartDetail.height}
@@ -171,16 +174,16 @@ const fmt = (d: Date) =>
       <div class="container">
         <p class="eyebrow">Current sky</p>
         <h2>What I'm watching next</h2>
-        {/* Up to 6 events are in the HTML; JS shows only the first 2 that are
-            still current. hidden is the default; the client script reveals them.
-            data-event-through matches the same convention as current-sky/index.astro. */}
+        {/* Up to 6 events are in the HTML and the first 2 are visible without
+            JavaScript, so crawlers read real upcoming dates. The client script
+            rolls the pair forward as events pass. */}
         <div class="grid grid--2" style="margin-top: var(--space-6);" data-home-sky-events>
-          {skyEvents.map((e) => (
+          {skyEvents.map((e, index) => (
             <article
               class="card"
               data-sky-event
-              data-event-through={utcKey(e.data.displayThrough ?? e.data.end ?? e.data.start)}
-              hidden
+              data-event-through={utcKey(e.data.start)}
+              hidden={index >= 2}
             >
               <p class="card__meta">{fmt(e.data.start)}</p>
               <h3><a href={`/current-sky/events/${e.id.replace(/\.mdx?$/, '')}/`}>{e.data.title}</a></h3>
@@ -198,17 +201,24 @@ const fmt = (d: Date) =>
     // Runs on page load and re-checks every minute so the section stays current
     // even when the visitor's tab has been open across midnight.
     // Mirrors the rollover logic used on /current-sky/.
-    function todayUTCKey(): string {
-      const d = new Date();
-      const y = d.getUTCFullYear();
-      const m = String(d.getUTCMonth() + 1).padStart(2, '0');
-      const day = String(d.getUTCDate()).padStart(2, '0');
-      return `${y}-${m}-${day}`;
+    // Event dates are Central, so "today" has to be as well.
+    function todayKey(): string {
+      const parts = Object.fromEntries(
+        new Intl.DateTimeFormat('en-US', {
+          timeZone: 'America/Chicago',
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+        })
+          .formatToParts(new Date())
+          .map((part) => [part.type, part.value])
+      );
+      return `${parts.year}-${parts.month}-${parts.day}`;
     }
 
     function refreshHomeSky(): void {
       const cards = document.querySelectorAll<HTMLElement>('[data-sky-event]');
-      const today = todayUTCKey();
+      const today = todayKey();
       let shown = 0;
       cards.forEach((card) => {
         const through = card.dataset.eventThrough ?? '';

@@ -1,7 +1,8 @@
 ---
 title: "Full Moon in Taurus"
 eventType: lunation
-start: 2026-10-26
+start: 2026-10-25
+exactAt: 2026-10-26T04:12:00Z
 timezone: "America/Chicago"
 planets: ["Sun", "Moon"]
 sign: "Taurus"

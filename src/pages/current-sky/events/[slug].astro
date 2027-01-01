@@ -5,6 +5,8 @@ import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import CTABand from '../../../components/CTABand.astro';
 import RisingSignGuidance from '../../../components/RisingSignGuidance.astro';
 import { bandFor, celestial, ocean, type SiteImage } from '../../../config/images';
+import RetrogradeHouses from '../../../components/RetrogradeHouses.astro';
+import { exactTimeLabel } from '../../../lib/sky-calendar';
 import { isSkyEventPublished } from '../../../lib/sky-publishing';
 
 export async function getStaticPaths() {
@@ -36,6 +38,22 @@ const monthYear = e.start.toLocaleDateString('en-US', {
   timeZone: 'UTC',
 });
 const pageTitle = `${e.title}: ${monthYear}`;
+/** People search for the event and its date, so single-day events carry the full date. */
+const heading = e.end || e.title.includes(':') ? e.title : `${e.title}: ${fmt(e.start)}`;
+const datedTitle = `${heading} | Mo Lumen Astrology`;
+const seoTitle = e.seoTitle ?? (!e.end && datedTitle.length <= 60 ? datedTitle : undefined);
+const isMoon = e.eventType === 'lunation' || e.eventType === 'eclipse';
+const seoDescription =
+  e.seoDescription ??
+  (isMoon && e.exactAt && e.position
+    ? `${e.title}, ${fmt(e.start)} at ${e.exactAt.toLocaleTimeString('en-US', {
+        hour: 'numeric',
+        minute: '2-digit',
+        timeZone: 'America/Chicago',
+      })} Central, ${e.position}. What it means and where it falls for your rising sign.`
+    : e.summary);
+const moment =
+  e.eventType === 'eclipse' ? 'eclipse' : /new moon/i.test(e.title) ? 'new moon' : /full moon/i.test(e.title) ? 'full moon' : 'transit';
 const crumbs = [
   { label: 'Current Sky', href: '/current-sky/' },
   { label: e.title, href: `/current-sky/events/${slug}/` },
@@ -58,7 +76,9 @@ const heroImage = heroFor();
 
 <BaseLayout
   title={pageTitle}
-  description={e.summary}
+  seoTitle={seoTitle}
+  description={seoDescription}
+  shareImage={heroImage.src}
   path={`/current-sky/events/${slug}/`}
   breadcrumbs={crumbs}
   ogType="article"
@@ -69,7 +89,7 @@ const heroImage = heroFor();
       <div class="container">
         <div>
           <p class="eyebrow">{e.eventType}{e.sign ? ` · ${e.sign}` : ''}</p>
-          <h1>{e.title}</h1>
+          <h1>{heading}</h1>
           <p class="card__meta">
             {fmt(e.start)}{e.end ? ` – ${fmt(e.end)}` : ''} · by
             <a href="/about/">Mo Lumen</a> · <a href="/credentials/">Credentials</a>
@@ -89,7 +109,26 @@ const heroImage = heroFor();
     </section>
     <section class="section">
       <div class="container prose flow">
+        {(e.exactAt || e.position) && (
+          <dl class="sky-facts">
+            {e.exactAt && <div><dt>Exact</dt><dd>{exactTimeLabel(e.exactAt)}</dd></div>}
+            {e.position && !e.end && <div><dt>Position</dt><dd>{e.position}</dd></div>}
+            {e.end && e.position && <div><dt>Turns retrograde</dt><dd>{fmt(e.start)}, at {e.position}</dd></div>}
+            {e.signChange && e.endPosition && <div><dt>Returns to {e.endPosition.split(' ').at(-1)}</dt><dd>{fmt(e.signChange)}</dd></div>}
+            {e.end && e.endPosition && <div><dt>Turns direct</dt><dd>{fmt(e.end)}, at {e.endPosition}</dd></div>}
+          </dl>
+        )}
         <Content />
+        <aside class="callout">
+          <p><strong>Have a question of your own about this {moment}?</strong></p>
+          <p>
+            Your rising sign gives the broad picture. A reading looks at your whole chart, the timing
+            around it, and what is actually happening in your life.
+          </p>
+          <p style="margin-bottom: 0;">
+            <a class="btn btn--primary" href="/reading-finder/">Find Your Reading</a>
+          </p>
+        </aside>
         <hr />
         <p class="card__meta">
           Dates and planetary positions describe the shared astronomical sky. The interpretation
@@ -99,6 +138,10 @@ const heroImage = heroFor();
         </p>
       </div>
     </section>
+
+    {e.end && e.sign && (
+      <RetrogradeHouses planet={e.planets[0]} sign={e.sign} endSign={e.endPosition?.split(' ').at(-1)} />
+    )}
 
     <RisingSignGuidance eventType={e.eventType} title={e.title} sign={e.sign} />
   </article>
@@ -138,3 +181,30 @@ const heroImage = heroFor();
     secondaryHref="/current-sky/calendar/"
   />
 </BaseLayout>
+
+<style>
+  .sky-facts {
+    margin: 0 0 var(--space-8);
+    border-block: var(--border-hairline);
+  }
+  .sky-facts > div {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+    gap: var(--space-1) var(--space-4);
+    padding-block: var(--space-3);
+  }
+  .sky-facts > div + div {
+    border-top: var(--border-hairline);
+  }
+  .sky-facts dt {
+    font-weight: 700;
+  }
+  .sky-facts dd {
+    margin: 0;
+  }
+  @media (max-width: 480px) {
+    .sky-facts > div {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -3,6 +3,8 @@ title: "Uranus Stations Retrograde in Gemini"
 eventType: retrograde
 start: 2026-09-10
 end: 2027-02-08
+position: "5°42′ Gemini"
+endPosition: "1°41′ Gemini"
 timezone: "America/Chicago"
 planets: ["Uranus"]
 sign: "Gemini"

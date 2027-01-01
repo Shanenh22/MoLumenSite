@@ -8,6 +8,8 @@ const services = defineCollection({
     name: z.string(),
     shortName: z.string(),
     slug: z.string(),
+    seoTitle: z.string().optional(), // complete Google title, 60 characters or fewer
+    seoDescription: z.string().optional(), // Google description, 155 characters or fewer
     purpose: z.string(), // plain-English, visitor language
     method: z.string(), // astrological method
     bestFor: z.array(z.string()),
@@ -52,6 +54,7 @@ const blog = defineCollection({
   loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/blog" }),
   schema: z.object({
     title: z.string(),
+    seoTitle: z.string().optional(), // complete Google title, 60 characters or fewer
     description: z.string(),
     publishDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
@@ -83,6 +86,16 @@ const skyEvents = defineCollection({
     timezone: z.string().default("America/Chicago"),
     planets: z.array(z.string()).default([]),
     sign: z.string().optional(),
+    /** Exact moment in UTC. Shown in Central and Eastern on the event page. */
+    exactAt: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.date().optional()),
+    /** Zodiac position at `start`, e.g. "17°18′ Capricorn". */
+    position: z.string().optional(),
+    /** Retrogrades only: position at `end`, and the date the planet backs into the previous sign. */
+    endPosition: z.string().optional(),
+    signChange: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.date().optional()),
+    /** Optional search-result title and description. The page heading stays `title`. */
+    seoTitle: z.string().optional(),
+    seoDescription: z.string().optional(),
     summary: z.string(), // informational
     interpretation: z.boolean().default(false), // true when body contains Mo's take
     featured: z.boolean().default(false),

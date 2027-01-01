@@ -108,6 +108,26 @@ for (const file of walk(SRC_PAGES)) {
   }
 }
 
+/** Content entries: each file is one URL, so each gets its own real date. */
+for (const [dir, base] of [
+  ["src/content/sky-events", "/current-sky/events/"],
+  ["src/content/blog", "/blog/"],
+  ["src/content/services", "/readings/"],
+]) {
+  for (const file of walk(dir)) {
+    if (!/\.(mdx?|json)$/.test(file)) continue;
+    const d = gitDate(file);
+    const id = relative(dir, file)
+      .split(sep)
+      .join("/")
+      .replace(/\.(mdx?|json)$/, "");
+    if (d) {
+      exact[`${base}${id}/`] = d;
+      resolved++;
+    }
+  }
+}
+
 for (const fam of DYNAMIC_FAMILIES) {
   const d = newest(fam.files);
   if (d) {

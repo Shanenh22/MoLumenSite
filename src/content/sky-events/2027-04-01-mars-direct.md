@@ -2,6 +2,7 @@
 title: "Mars Stations Direct in Leo"
 eventType: retrograde
 start: 2027-04-01
+position: "20°56′ Leo"
 timezone: "America/Chicago"
 planets: ["Mars"]
 sign: "Leo"

@@ -81,6 +81,9 @@ content:
             required: true
             options:
               maxlength: 120
+          - name: seoTitle
+            label: Google title (optional, 60 characters or fewer)
+            type: string
           - name: description
             label: Summary / search description
             type: text
@@ -189,6 +192,24 @@ content:
             list: true
           - name: sign
             label: Sign
+            type: string
+          - name: exactAt
+            label: Exact time in UTC (example 2027-01-07T20:24:00Z)
+            type: string
+          - name: position
+            label: Zodiac position (example 17°18′ Capricorn)
+            type: string
+          - name: endPosition
+            label: Retrogrades only, position at the end date
+            type: string
+          - name: signChange
+            label: Retrogrades only, date the planet returns to the previous sign
+            type: string
+          - name: seoTitle
+            label: Google title (optional, 60 characters or fewer)
+            type: string
+          - name: seoDescription
+            label: Google description (optional, 155 characters or fewer)
             type: string
           - name: summary
             label: Short summary
@@ -349,6 +370,12 @@ content:
             label: Short name
             type: string
             required: true
+          - name: seoTitle
+            label: Google title (optional, 60 characters or fewer)
+            type: string
+          - name: seoDescription
+            label: Google description (optional, 155 characters or fewer)
+            type: string
           - name: purpose
             label: Main description
             type: text

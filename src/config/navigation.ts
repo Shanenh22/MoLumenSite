@@ -98,7 +98,7 @@ export const footerNav: Record<string, NavLink[]> = {
     { label: "Current Sky", href: "/current-sky/" },
     { label: "Rising Sign Guide", href: "/horoscopes/" },
     { label: "Sky Calendar", href: "/current-sky/calendar/" },
-    { label: "The Sky in 2026", href: "/current-sky/the-sky-in-2026/" },
+    { label: "The Sky in 2027", href: "/current-sky/the-sky-in-2027/" },
     { label: "Archive", href: "/current-sky/archive/" },
   ],
   "From Mo": [

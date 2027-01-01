@@ -379,7 +379,7 @@ details.faq summary {
   font-size: var(--text-lg);
   font-family: var(--font-serif);
   padding: var(--space-2);
-  list-style-position: outside;
+  list-style-position: inside;
 }
 details.faq[open] summary {
   color: var(--color-teal);
@@ -1734,6 +1734,16 @@ blockquote {
   margin-bottom: 0;
   min-width: 34rem;
 }
+/* Short tables that fit a phone by wrapping instead of scrolling. */
+.table-scroll--fit table {
+  min-width: 0;
+}
+@media (max-width: 480px) {
+  .table-scroll--fit :is(th, td) {
+    padding-inline: var(--space-1);
+    font-size: var(--text-sm);
+  }
+}
 
 /* Booking service picker.
    The seven radios are wrapped in a fieldset so the option set has a
@@ -2589,6 +2599,9 @@ fieldset.booking-group > legend span {
 }
 .prose.flow > h2:first-child {
   margin-top: 0;
+}
+.prose.flow > .eyebrow + h2 {
+  margin-top: var(--space-3);
 }
 .prose.flow > h3 {
   margin-top: var(--space-8);
@@ -3771,4 +3784,11 @@ td > a:only-child {
 }
 .next-lunation .card__meta {
   margin: 0 0 var(--space-4);
+}
+
+/* Phones do not need the full-width hero file. */
+@media (max-width: 640px) {
+  .hero--home::before {
+    background-image: var(--hero-image-small, var(--hero-image));
+  }
 }

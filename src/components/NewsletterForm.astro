@@ -63,7 +63,12 @@ const scriptUrl = site.integrations.kitFormScriptUrl;
       true
     );
 
-    if (window.__molumenKitFormLoaded) return;
+    /**
+     * Kit is a third party, so it loads only on the newsletter page itself or
+     * when someone presses the button. Until then no request leaves the page.
+     */
+    const load = () => {
+    if (window.__molumenKitFormLoaded) return false;
     window.__molumenKitFormLoaded = true;
 
     const fallback = host.querySelector('.kit-form-fallback');
@@ -77,6 +82,17 @@ const scriptUrl = site.integrations.kitFormScriptUrl;
       host.innerHTML = '<p class="kit-form-fallback"><a class="btn btn--accent" href="/newsletter/">Join the newsletter</a></p>';
     });
     host.appendChild(embed);
+    return true;
+    };
+
+    if (location.pathname === '/newsletter/') {
+      load();
+      return;
+    }
+    host.querySelector('.kit-form-fallback a')?.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      if (load()) e.preventDefault();
+    });
   })();
 </script>
 

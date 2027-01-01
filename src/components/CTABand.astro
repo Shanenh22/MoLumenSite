@@ -101,6 +101,15 @@ const secondaryLabel = props.secondaryLabel ?? defaults.secondaryLabel;
 const secondaryHref = props.secondaryHref ?? defaults.secondaryHref;
 const secondary = props.secondary ?? true;
 
+/**
+ * Learning pages are where most strangers arrive, and nothing in them said that
+ * readings exist. One quiet line, after the learning step, not a Book button.
+ */
+const isLearning =
+  path.startsWith('/explore/') || path.startsWith('/blog/') || path === '/start-here/' || path.startsWith('/tools/');
+const alreadyPointsToReadings = [buttonHref, secondaryHref].some((h) => /^\/(readings|reading-finder|book)\//.test(h));
+const showReadingLink = isLearning && !alreadyPointsToReadings;
+
 const sameTarget = secondaryHref === buttonHref;
 const showSecondary = secondary && !sameTarget;
 ---
@@ -117,6 +126,13 @@ const showSecondary = secondary && !sameTarget;
       showSecondary && (
         <p class="cta-band__secondary">
           <a href={secondaryHref}>{secondaryLabel} →</a>
+        </p>
+      )
+    }
+    {
+      showReadingLink && (
+        <p class="cta-band__secondary">
+          <a href="/readings/natal/">Curious about your own chart? See what a natal chart reading covers →</a>
         </p>
       )
     }

@@ -127,8 +127,9 @@ const schema = [
     description: d.description,
     datePublished: d.publishDate.toISOString(),
     ...(d.updatedDate ? { dateModified: d.updatedDate.toISOString() } : {}),
-    author: { '@type': 'Person', name: 'Mo Lumen', url: `${site.url}/about/` },
-    publisher: { '@type': 'Organization', name: site.name },
+    image: [new URL(hero.src, site.url).href],
+    author: { '@type': 'Person', '@id': `${site.url}/about/#mo`, name: 'Maureen "Mo" Lumen', url: `${site.url}/about/` },
+    publisher: { '@type': 'ProfessionalService', '@id': `${site.url}/#business`, name: site.name, url: site.url },
     mainEntityOfPage: `${site.url}/blog/${slug}/`,
   },
 ];
@@ -136,6 +137,7 @@ const schema = [
 
 <BaseLayout
   title={d.title}
+  seoTitle={d.seoTitle}
   description={d.description}
   path={`/blog/${slug}/`}
   breadcrumbs={crumbs}

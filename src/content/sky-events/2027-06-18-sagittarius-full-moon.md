@@ -2,6 +2,8 @@
 title: "Full Moon in Sagittarius"
 eventType: lunation
 start: 2027-06-18
+exactAt: 2027-06-19T00:44:00Z
+position: "27°33′ Sagittarius"
 timezone: "America/Chicago"
 planets: ["Sun", "Moon"]
 sign: "Sagittarius"

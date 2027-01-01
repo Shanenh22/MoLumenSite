@@ -1,7 +1,8 @@
 ---
 title: "New Moon in Sagittarius"
 eventType: lunation
-start: 2026-12-09
+start: 2026-12-08
+exactAt: 2026-12-09T00:52:00Z
 timezone: "America/Chicago"
 planets: ["Sun", "Moon"]
 sign: "Sagittarius"

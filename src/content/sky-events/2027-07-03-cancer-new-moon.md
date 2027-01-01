@@ -2,6 +2,8 @@
 title: "New Moon in Cancer"
 eventType: lunation
 start: 2027-07-03
+exactAt: 2027-07-04T03:02:00Z
+position: "11°57′ Cancer"
 timezone: "America/Chicago"
 planets: ["Sun", "Moon"]
 sign: "Cancer"

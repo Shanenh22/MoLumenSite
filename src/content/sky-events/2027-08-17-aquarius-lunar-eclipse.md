@@ -2,9 +2,12 @@
 title: "Full Moon Penumbral Lunar Eclipse in Aquarius"
 eventType: eclipse
 start: 2027-08-17
+exactAt: 2027-08-17T07:29:00Z
+position: "24°12′ Aquarius"
 timezone: "America/Chicago"
 planets: ["Sun", "Moon"]
 sign: "Aquarius"
+seoTitle: "Lunar Eclipse in Aquarius: August 17, 2027 | Mo Lumen"
 summary: "A penumbral lunar eclipse at 24° Aquarius follows the Leo solar eclipse. Aquarius's independence, objectivity, reform-mindedness, and humanitarian perspective meet Leo's warmth, generosity, creativity, and personal leadership."
 featured: false
 sourceNote: "Eclipse types and magnitudes from NASA GSFC eclipse catalogue and timeanddate.com 2027 eclipse list; degrees/signs from cafeastrology.com 2027 moon phases (ET), 2026-08-07"

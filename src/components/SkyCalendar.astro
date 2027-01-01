@@ -102,6 +102,14 @@ const dayOfWeek = (key: string) =>
   });
 ---
 
+<script is:inline>document.documentElement.classList.add('js-cal')</script>
+<style is:global>
+  /* Keep the stacked months out of sight until the script below picks one, so
+     the page does not jump. Without JavaScript the class is never added. */
+  .js-cal .sky-calendar:not([data-enhanced]) {
+    visibility: hidden;
+  }
+</style>
 <div
   class="sky-calendar"
   data-sky-calendar

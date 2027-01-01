@@ -7,16 +7,19 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import CTABand from '../components/CTABand.astro';
 import NewsletterForm from '../components/NewsletterForm.astro';
 import NextLunations from '../components/NextLunations.astro';
+import { dayKeyInTimeZone, utcKey } from '../lib/sky-calendar';
 import { isSkyEventPublished } from '../lib/sky-publishing';
+import { site } from '../config/site';
 
 const now = new Date();
+const todayKey = dayKeyInTimeZone(now, site.timezone);
 const allLunations = (await getCollection('skyEvents')).filter(
   (e) =>
     isSkyEventPublished(e.data, now) &&
     (e.data.eventType === 'lunation' || e.data.eventType === 'eclipse')
 );
 const recent = allLunations
-  .filter((e) => e.data.start < now)
+  .filter((e) => utcKey(e.data.start) < todayKey)
   .sort((a, b) => b.data.start.valueOf() - a.data.start.valueOf())
   .slice(0, 4);
 const fmt = (d: Date) =>
@@ -25,8 +28,9 @@ const crumbs = [{ label: 'Rising Sign Guide', href: '/horoscopes/' }];
 ---
 
 <BaseLayout
+  seoTitle="New and Full Moon Horoscopes by Rising Sign | Mo Lumen"
   title="Rising Sign Guide: a lens on each lunation"
-  description="Mo Lumen offers rising-sign guidance with new moons and eclipses: a whole-sign-house lens on where to look, without pretending to predict what will happen."
+  description="Find your rising sign to see which house the next new moon, full moon, or eclipse falls in, and what to notice. Written by astrologer Mo Lumen."
   path="/horoscopes/"
   breadcrumbs={crumbs}
 >

@@ -3,9 +3,12 @@ title: "Pluto Stations Retrograde in Aquarius"
 eventType: retrograde
 start: 2027-05-08
 end: 2027-10-17
+position: "7°11′ Aquarius"
+endPosition: "4°45′ Aquarius"
 timezone: "America/Chicago"
 planets: ["Pluto"]
 sign: "Aquarius"
+seoTitle: "Pluto Retrograde 2027: May 8 to October 17 | Mo Lumen"
 summary: "Pluto stations retrograde at 7° Aquarius and remains retrograde until October 17. Aquarius adds independence, objectivity, reform, and a humanitarian, inclusive perspective to a much longer Pluto cycle."
 featured: false
 sourceNote: "Stations, degrees and ingress from cafeastrology.com 2027 planetary overview (ET), 2026-08-07"

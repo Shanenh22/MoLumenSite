@@ -314,8 +314,8 @@ ok(mobile.checkedVisible, "the default selection is not hidden inside the collap
 ok(mobile.collapsed === "true", `follow-up group starts collapsed (got ${mobile.collapsed})`);
 ok(mobile.visible === 3, `3 readings visible before expanding (got ${mobile.visible})`);
 ok(
-  /Show 6 follow-up readings/.test(mobile.toggle || ""),
-  `toggle offers the 6 follow-ups (got ${mobile.toggle})`,
+  /Show follow-up options/.test(mobile.toggle || ""),
+  `toggle offers the follow-ups (got ${mobile.toggle})`,
 );
 ok(
   mobile.calendarTop < 844 * 2,

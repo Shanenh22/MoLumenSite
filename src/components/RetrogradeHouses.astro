@@ -1,0 +1,53 @@
+---
+/**
+ * Which whole-sign houses a retrograde covers for each rising sign.
+ *
+ * House arithmetic plus the existing house labels only. It adds no
+ * interpretation: what the retrograde means there stays with Mo's own text.
+ */
+import { HOUSE_GUIDANCE, ZODIAC, houseFor, ordinal } from '../data/lunation-guidance';
+
+interface Props {
+  planet: string;
+  sign: string;
+  endSign?: string;
+}
+const { planet, sign, endSign } = Astro.props;
+const signs = endSign && endSign !== sign ? [sign, endSign] : [sign];
+const rows = ZODIAC.map((rising) => ({
+  rising,
+  houses: signs.map((s) => houseFor(rising, s)),
+}));
+---
+
+<section class="section section--sea" id="by-rising-sign">
+  <div class="container prose flow">
+    <p class="eyebrow">A rising-sign lens</p>
+    <h2>Which houses {planet} covers by rising sign</h2>
+    <p>
+      Find your <strong>rising sign</strong> to see the area of life to watch. This uses
+      <a href="/explore/house-systems/">whole-sign houses</a>. It shows where to look, not what will
+      happen there. Don't know your rising sign? <a href="/birth-time/">Start with your birth time</a>.
+    </p>
+    <div class="table-scroll table-scroll--fit" tabindex="0" role="region" aria-label={`${planet} retrograde houses by rising sign`}>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Rising sign</th>
+            {signs.map((s) => <th scope="col">{planet} in {s}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr>
+              <th scope="row">{r.rising}</th>
+              {r.houses.map((h) => (
+                <td>{h ? `${ordinal(h)} house: ${HOUSE_GUIDANCE[h].arena}` : ''}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

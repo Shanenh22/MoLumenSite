@@ -2,6 +2,7 @@
 title: "Jupiter Stations Direct in Leo"
 eventType: retrograde
 start: 2027-04-12
+position: "17°00′ Leo"
 timezone: "America/Chicago"
 planets: ["Jupiter"]
 sign: "Leo"

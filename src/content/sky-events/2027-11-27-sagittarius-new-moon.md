@@ -2,6 +2,8 @@
 title: "New Moon in Sagittarius"
 eventType: lunation
 start: 2027-11-27
+exactAt: 2027-11-28T03:24:00Z
+position: "5°39′ Sagittarius"
 timezone: "America/Chicago"
 planets: ["Sun", "Moon"]
 sign: "Sagittarius"

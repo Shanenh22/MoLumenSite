@@ -2,9 +2,12 @@
 title: "Full Moon Penumbral Lunar Eclipse in Virgo"
 eventType: eclipse
 start: 2027-02-20
+exactAt: 2027-02-20T23:24:00Z
+position: "2°06′ Virgo"
 timezone: "America/Chicago"
 planets: ["Sun", "Moon"]
 sign: "Virgo"
+seoTitle: "Lunar Eclipse in Virgo: February 20, 2027 | Mo Lumen"
 summary: "A penumbral lunar eclipse at 2° Virgo, two weeks after the Aquarius solar eclipse. The eclipse is visually subtle, while astrologically the Virgo–Pisces axis brings questions of discernment, care, order, receptivity, and what can or cannot be controlled into the same frame."
 featured: false
 sourceNote: "Eclipse types and magnitudes from NASA GSFC eclipse catalogue and timeanddate.com 2027 eclipse list; degrees/signs from cafeastrology.com 2027 moon phases (ET), 2026-08-07"

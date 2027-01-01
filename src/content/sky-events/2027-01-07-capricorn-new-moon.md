@@ -2,6 +2,8 @@
 title: "New Moon in Capricorn"
 eventType: lunation
 start: 2027-01-07
+exactAt: 2027-01-07T20:24:00Z
+position: "17°18′ Capricorn"
 timezone: "America/Chicago"
 planets: ["Sun", "Moon"]
 sign: "Capricorn"

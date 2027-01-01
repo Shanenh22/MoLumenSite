@@ -51,7 +51,7 @@ const schema: object[] = [
     '@type': 'Service',
     name: s.name,
     description: s.purpose,
-    provider: { '@type': 'ProfessionalService', name: site.name, url: site.url },
+    provider: { '@type': 'ProfessionalService', '@id': `${site.url}/#business`, name: site.name, url: site.url },
     url: new URL(`/readings/${s.slug}/`, site.url).href,
     ...(s.priceConfirmed && s.price
       ? {
@@ -98,7 +98,8 @@ if (faqs.length > 0) {
 
 <BaseLayout
   title={s.name}
-  description={`${s.purpose} ${s.durationLabel}. Book online with Mo Lumen Astrology.`}
+  seoTitle={s.seoTitle}
+  description={s.seoDescription ?? `${s.purpose} ${s.durationLabel}. Book online with Mo Lumen Astrology.`}
   path={`/readings/${s.slug}/`}
   breadcrumbs={crumbs}
   schema={schema}

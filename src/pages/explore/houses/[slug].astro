@@ -30,7 +30,7 @@ const heroImage = bandFor(h.slug);
 const breakImage = bandFor(h.slug, 5);
 ---
 
-<BaseLayout title={`The ${h.name}: meaning in the birth chart`} description={`The ${h.name.toLowerCase()} (${h.latin}, ${h.angularity.toLowerCase()}): what it describes, how different traditions read it, and why planets there still need whole-chart context.`} path={`/explore/houses/${h.slug}/`} breadcrumbs={crumbs}>
+<BaseLayout seoTitle={`${h.number}${['st', 'nd', 'rd'][h.number - 1] ?? 'th'} House in Astrology: Meaning | Mo Lumen`} title={`The ${h.name}: meaning in the birth chart`} description={`The ${h.name.toLowerCase()} (${h.latin}, ${h.angularity.toLowerCase()}): what it describes, how different traditions read it, and what planets there can show.`} path={`/explore/houses/${h.slug}/`} breadcrumbs={crumbs}>
   <Breadcrumbs crumbs={crumbs} />
   <section class="hero hero--split">
     <div class="container">

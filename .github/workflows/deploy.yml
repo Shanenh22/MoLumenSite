@@ -4,12 +4,13 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # Future Current Sky years can be owner-reviewed in advance while remaining
-  # hidden behind the publishing gate. This annual July 1 rebuild lets a
-  # scheduled year enter the static site, sitemap, search index and calendar
-  # without requiring a content edit that morning. 11:15 UTC is 6:15 AM CDT.
+  # Daily rebuild of already-approved content. Upcoming dates, the archive and
+  # the Rising Sign Guide are filtered at build time, so without this they go
+  # stale between content edits. It also lets an owner-reviewed future Current
+  # Sky year enter the site on its release date (2028 on July 1, 2027).
+  # 11:15 UTC is 5:15 AM CST / 6:15 AM CDT.
   schedule:
-    - cron: '15 11 1 7 *'
+    - cron: '15 11 * * *'
 
 concurrency:
   group: deploy-${{ github.ref }}

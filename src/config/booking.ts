@@ -171,7 +171,7 @@ export function bookingActions(service: {
       {
         event: service.bookingEventId,
         label: 'Book this reading',
-        ariaLabel: `Book the ${service.name}`,
+        ariaLabel: `Book this reading: ${service.name}`,
         href: bookingHref(service.bookingEventId),
         recommended: false,
         price,
@@ -199,10 +199,12 @@ export function bookingActions(service: {
     const distinguisher = sameDuration
       ? o.label.charAt(0).toLowerCase() + o.label.slice(1)
       : o.durationLabel;
+    const label = price ? `Book ${distinguisher} · ${price}` : `Book ${distinguisher}`;
     return {
       event,
-      label: price ? `Book ${distinguisher} · ${price}` : `Book ${distinguisher}`,
-      ariaLabel: `Book the ${service.shortName} reading, ${o.label}${price ? `, ${price}` : ''}`,
+      label,
+      // Starts with the visible words so voice control can match it (WCAG 2.5.3).
+      ariaLabel: `${label}, ${service.shortName} reading`,
       href: bookingHref(event),
       recommended: Boolean(o.note),
       price,

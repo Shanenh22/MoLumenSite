@@ -10,23 +10,27 @@
  */
 import { getCollection } from 'astro:content';
 import { guidanceForEvent, ordinal } from '../data/lunation-guidance';
+import { dayKeyInTimeZone, utcKey } from '../lib/sky-calendar';
 import { isSkyEventPublished } from '../lib/sky-publishing';
+import { site } from '../config/site';
 import RisingSignPicker from './RisingSignPicker.astro';
 
 const now = new Date();
+const todayKey = dayKeyInTimeZone(now, site.timezone);
 const upcoming = (await getCollection('skyEvents'))
   .filter(
     (e) =>
       isSkyEventPublished(e.data, now) &&
       (e.data.eventType === 'lunation' || e.data.eventType === 'eclipse') &&
-      e.data.start >= now
+      utcKey(e.data.start) >= todayKey
   )
   .sort((a, b) => a.data.start.valueOf() - b.data.start.valueOf())
-  .slice(0, 3)
+  .slice(0, 4)
   .map((e) => ({
     slug: e.id.replace(/\.mdx?$/, ''),
     title: e.data.title,
     start: e.data.start,
+    key: utcKey(e.data.start),
     guidance: guidanceForEvent(e.data.eventType, e.data.title, e.data.sign),
   }))
   .filter((e) => e.guidance.length > 0);
@@ -54,8 +58,8 @@ const fmt = (d: Date) =>
 
         <RisingSignPicker context="horoscopes" />
 
-        {upcoming.map((e) => (
-          <div class="next-lunation">
+        {upcoming.map((e, index) => (
+          <div class="next-lunation" data-next-lunation={e.key} hidden={index >= 3}>
             <h3>
               <a href={`/current-sky/events/${e.slug}/`}>{e.title}</a>
             </h3>
@@ -88,3 +92,24 @@ const fmt = (d: Date) =>
     </section>
   )
 }
+
+<script>
+  // Show the next three lunations by Central date, even between deployments.
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/Chicago',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    })
+      .formatToParts(new Date())
+      .map((part) => [part.type, part.value])
+  );
+  const today = `${parts.year}-${parts.month}-${parts.day}`;
+  let shown = 0;
+  document.querySelectorAll<HTMLElement>('[data-next-lunation]').forEach((el) => {
+    const show = (el.dataset.nextLunation ?? '') >= today && shown < 3;
+    el.hidden = !show;
+    if (show) shown += 1;
+  });
+</script>

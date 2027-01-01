@@ -11,7 +11,7 @@ const schema = [
   {
     '@context': 'https://schema.org', '@type': 'Article', headline: 'How to find your birth time', description,
     mainEntityOfPage: { '@type': 'WebPage', '@id': new URL('/birth-time/', site.url).href },
-    author: { '@type': 'Person', name: 'Maureen "Mo" Lumen', url: new URL('/about/', site.url).href },
+    author: { '@type': 'Person', '@id': `${site.url}/about/#mo`, name: 'Maureen "Mo" Lumen', url: new URL('/about/', site.url).href },
     publisher: { '@type': 'Organization', name: site.name, url: site.url }, inLanguage: 'en-US', isAccessibleForFree: true,
     about: [{ '@type': 'Thing', name: 'Birth time' }, { '@type': 'Thing', name: 'Ascendant' }, { '@type': 'Thing', name: 'Natal chart' }],
   },

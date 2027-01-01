@@ -2,6 +2,8 @@
 # Keep in sync with docs/research/url-inventory-redirect-map.md.
 
 /services-2            /readings/                 301
+/services              /readings/                 301
+/faq                   /frequently-asked-questions/ 301
 /appointments          /book/                     301
 /blog/new-moon-in-pisces-3knsx-ty3bb   /current-sky/events/2025-02-27-pisces-new-moon/   301
 /blog/new-moon-in-aqaurius-3knsx       /current-sky/archive/                             301
@@ -26,7 +28,6 @@
 /home-copy-of-mo-lumen /                          301
 /instagram-landing     /videos/                   301
 /instagram-landing-copy /videos/                  301
-/404-copy              /404/                      301
 /privacy-copy          /privacy/                  301
 /terms-copy            /terms/                    301
 /site-credit-copy      /                          301

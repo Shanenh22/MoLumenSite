@@ -2,6 +2,8 @@
 title: "New Moon in Virgo"
 eventType: lunation
 start: 2027-08-31
+exactAt: 2027-08-31T17:41:00Z
+position: "8°06′ Virgo"
 timezone: "America/Chicago"
 planets: ["Sun", "Moon"]
 sign: "Virgo"

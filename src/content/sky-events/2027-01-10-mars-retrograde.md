@@ -3,9 +3,14 @@ title: "Mars Stations Retrograde in Virgo"
 eventType: retrograde
 start: 2027-01-10
 end: 2027-04-01
+position: "10°26′ Virgo"
+endPosition: "20°56′ Leo"
+signChange: 2027-02-21
 timezone: "America/Chicago"
 planets: ["Mars"]
 sign: "Virgo"
+seoTitle: "Mars Retrograde 2027: Dates, Signs and Meaning | Mo Lumen"
+seoDescription: "Mars is retrograde January 10 to April 1, 2027, from 10° Virgo back to 21° Leo. What it means, what it does not, and which houses it covers."
 summary: "Mars stations retrograde in Virgo on January 10 and remains retrograde until April 1, retreating into Leo along the way. Astrologically, the cycle invites a closer look at effort, frustration, assertion, and direction without assuming that action must stall or that everyone experiences the period the same way."
 featured: false
 sourceNote: "Stations, degrees and ingress from cafeastrology.com 2027 planetary overview (ET), 2026-08-07"

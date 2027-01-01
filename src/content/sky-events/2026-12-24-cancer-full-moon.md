@@ -1,7 +1,8 @@
 ---
 title: "Full Moon in Cancer"
 eventType: lunation
-start: 2026-12-24
+start: 2026-12-23
+exactAt: 2026-12-24T01:28:00Z
 timezone: "America/Chicago"
 planets: ["Sun", "Moon"]
 sign: "Cancer"

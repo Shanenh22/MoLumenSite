@@ -2,9 +2,12 @@
 title: "New Moon Annular Solar Eclipse in Aquarius"
 eventType: eclipse
 start: 2027-02-06
+exactAt: 2027-02-06T15:56:00Z
+position: "17°38′ Aquarius"
 timezone: "America/Chicago"
 planets: ["Sun", "Moon"]
 sign: "Aquarius"
+seoTitle: "Solar Eclipse in Aquarius: February 6, 2027 | Mo Lumen"
 summary: "An annular solar eclipse at 17° Aquarius. Astrologically, Aquarius emphasizes independence, objectivity, originality, reform, and a humanitarian, inclusive perspective."
 featured: true
 sourceNote: "Eclipse types and magnitudes from NASA GSFC eclipse catalogue and timeanddate.com 2027 eclipse list; degrees/signs from cafeastrology.com 2027 moon phases (ET), 2026-08-07"

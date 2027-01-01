@@ -2,6 +2,7 @@
 title: "Pluto Stations Direct in Aquarius"
 eventType: retrograde
 start: 2027-10-17
+position: "4°45′ Aquarius"
 timezone: "America/Chicago"
 planets: ["Pluto"]
 sign: "Aquarius"

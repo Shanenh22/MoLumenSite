@@ -2,6 +2,7 @@
 title: "Neptune Stations Direct in Aries"
 eventType: retrograde
 start: 2027-12-15
+position: "3°51′ Aries"
 timezone: "America/Chicago"
 planets: ["Neptune"]
 sign: "Aries"

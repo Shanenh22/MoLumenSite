@@ -2,6 +2,8 @@
 title: "New Moon in Pisces"
 eventType: lunation
 start: 2027-03-08
+exactAt: 2027-03-08T09:29:00Z
+position: "17°35′ Pisces"
 timezone: "America/Chicago"
 planets: ["Sun", "Moon"]
 sign: "Pisces"

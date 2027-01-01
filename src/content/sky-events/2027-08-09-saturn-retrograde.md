@@ -3,9 +3,12 @@ title: "Saturn Stations Retrograde in Aries"
 eventType: retrograde
 start: 2027-08-09
 end: 2027-12-23
+position: "27°53′ Aries"
+endPosition: "21°01′ Aries"
 timezone: "America/Chicago"
 planets: ["Saturn"]
 sign: "Aries"
+seoTitle: "Saturn Retrograde 2027: August 9 to December 23 | Mo Lumen"
 summary: "Saturn stations retrograde at 28° Aries and remains retrograde until December 23. Saturn retrogrades every year; the more interesting context is its continuing passage through Aries alongside Neptune, bringing structure, consequence, ideals, uncertainty, and initiation into the same long-term field."
 featured: false
 sourceNote: "Stations, degrees and ingress from cafeastrology.com 2027 planetary overview (ET), 2026-08-07"

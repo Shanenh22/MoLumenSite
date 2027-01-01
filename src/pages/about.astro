@@ -31,10 +31,11 @@ const schema = [
   {
     '@context': 'https://schema.org',
     '@type': 'Person',
+    '@id': `${site.url}/about/#mo`,
     name: 'Maureen "Mo" Lumen',
     jobTitle: 'Astrologer',
     url: `${site.url}/about/`,
-    worksFor: { '@type': 'ProfessionalService', name: site.name, url: site.url },
+    worksFor: { '@id': `${site.url}/#business` },
     memberOf: [
       { '@type': 'Organization', name: 'National Council for Geocosmic Research (NCGR)' },
       { '@type': 'Organization', name: 'Organization for Professional Astrologers (OPA)' },
@@ -45,6 +46,7 @@ const schema = [
 ---
 
 <BaseLayout
+  seoTitle="About Mo Lumen, Astrologer in Dallas–Fort Worth, TX"
   title="About Mo: astrologer, teacher, writer"
   description="Meet Maureen 'Mo' Lumen: astrologer, teacher, writer, and lifelong observer of patterns, cycles, and the ways the pieces of a life fit together."
   path="/about/"

@@ -1,6 +1,6 @@
 # MoLumen Project State
 
-Last reviewed: 2026-08-14
+Last reviewed: 2027-01-01
 
 Read for cross-session status only. Code/config is authoritative for implementation facts.
 
@@ -8,7 +8,7 @@ Read for cross-session status only. Code/config is authoritative for implementat
 - Astro 5 static site: **Mo Lumen Astrology**; legal name **Mo Lumen Astrological Services**.
 - Seven readings, Reading Finder, and service-aware booking are implemented. `src/config/booking.ts` owns reading order, eligibility, actions, `/book/`, and event mappings.
 - Pages CMS handles routine content; Explore remains code-managed. `src/content.config.ts` + `.pages.yml` are the live content/CMS contract.
-- Current Sky public coverage extends through Dec. 2027. Owner-reviewed 2028 drafts become publishable July 1, 2027 through the centralized gate and scheduled rebuild; 2028 drafts without `ownerReview: true` stay private. No 2027 annual overview exists.
+- Current Sky public coverage extends through Dec. 2027. Owner-reviewed 2028 drafts become publishable July 1, 2027 through the centralized gate and scheduled rebuild; 2028 drafts without `ownerReview: true` stay private. `/current-sky/the-sky-in-2027/` is the annual overview, built from the verified event entries; its interpretation awaits Mo's review.
 - Birth Time guide/toolkit/PDF, sky calendar, Birth Time Confidence, and rising-sign preference are implemented.
 - Newsletter = **a monthly note from Mo**; “The Sky This Month” is one section. Welcome-video UI/schema requires real metadata.
 - Courses, Guides, and Videos stay out of navigation while immature. Courses/Guides are noindexed; Videos is noindexed while empty.

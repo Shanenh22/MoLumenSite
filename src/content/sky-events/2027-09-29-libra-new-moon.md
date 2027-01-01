@@ -2,6 +2,8 @@
 title: "New Moon in Libra"
 eventType: lunation
 start: 2027-09-29
+exactAt: 2027-09-30T02:36:00Z
+position: "6°43′ Libra"
 timezone: "America/Chicago"
 planets: ["Sun", "Moon"]
 sign: "Libra"

@@ -56,7 +56,7 @@ requireTokens('src/lib/sky-publishing.ts', [
   "2028: '2027-07-01'",
   'if (!data.ownerReview) return false;',
 ]);
-requireTokens('.github/workflows/deploy.yml', ["cron: '15 11 1 7 *'"]);
+requireTokens('.github/workflows/deploy.yml', ["cron: '15 11 * * *'"]);
 
 // The legacy redirect inventory is documentation; public/_redirects is the
 // deploy source of truth. Guard the known canonical targets against stale docs.

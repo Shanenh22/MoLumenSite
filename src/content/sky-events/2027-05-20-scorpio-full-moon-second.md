@@ -2,9 +2,12 @@
 title: "Full Moon at the End of Scorpio"
 eventType: lunation
 start: 2027-05-20
+exactAt: 2027-05-20T10:59:00Z
+position: "29°14′ Scorpio"
 timezone: "America/Chicago"
 planets: ["Sun", "Moon"]
 sign: "Scorpio"
+seoTitle: "Full Moon in Scorpio: May 20, 2027 | Mo Lumen Astrology"
 summary: "The second Scorpio full moon of 2027 falls at 29°, after the April full moon at the beginning of the sign. The repetition keeps the Taurus–Scorpio contrast of steadiness and intensity, simplicity and depth, in view across two lunations."
 featured: false
 sourceNote: "Dates, degrees and signs from cafeastrology.com 2027 moon phases (ET), cross-checked against astro-seek.com and truenortharts.com 2027 lunar calendars, 2026-08-07"

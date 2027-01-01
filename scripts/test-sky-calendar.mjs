@@ -9,13 +9,13 @@
  * developer's machine if the developer happens to sit in UTC, and invisible in
  * CI if CI runs in UTC too (it does). So the whole grid is built twice, in a
  * zone 10 hours behind UTC and one 14 hours ahead, and the two must be
- * identical to each other and to the dates in the content filenames.
+ * identical to each other and to each event's start date.
  *
  * Everything else here is ordinary: navigation, filters, empty months, deep
  * links, the two responsive layouts, and the no-JavaScript state.
  */
 import { chromiumPath } from "./lib/chromium-path.mjs";
-import { readdirSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { startDistServer } from "./lib/dist-server.mjs";
 
 const { chromium } = await import("playwright");
@@ -80,9 +80,22 @@ ok(
   JSON.stringify(west) === JSON.stringify(east),
   `${west.length} vs ${east.length} entries`,
 );
-const wrongDay = west.filter((r) => r.slug.slice(0, 10) !== r.cell);
+/**
+ * Compare with the frontmatter `start`, not the filename. The filename is the
+ * published URL and stays put; `start` is the Central date, and for events just
+ * after midnight Eastern the two differ by a day.
+ */
+const startOf = Object.fromEntries(
+  published.map((slug) => [
+    slug,
+    readFileSync(`src/content/sky-events/${slug}.md`, "utf8").match(
+      /^start:\s*"?(\d{4}-\d{2}-\d{2})/m,
+    )?.[1],
+  ]),
+);
+const wrongDay = west.filter((r) => startOf[r.slug] !== r.cell);
 ok(
-  "every event sits on the date in its own filename",
+  "every event sits on its own start date",
   wrongDay.length === 0,
   wrongDay
     .slice(0, 5)

@@ -4,6 +4,7 @@ import FurtherReading from '../../components/FurtherReading.astro';
 import SeaBreak from '../../components/SeaBreak.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import CTABand from '../../components/CTABand.astro';
+import RetrogradeTable from '../../components/RetrogradeTable.astro';
 import { celestial, ocean } from '../../config/images';
 const crumbs = [
   { label: 'Explore Astrology', href: '/explore/' },
@@ -20,8 +21,9 @@ const motionStages = [
 ---
 
 <BaseLayout
+  seoTitle="Retrogrades Explained, With 2027 Dates | Mo Lumen"
   title="Retrogrades Explained"
-  description="Retrograde motion is an apparent reversal caused by orbital perspective. Learn how astrologers interpret Mercury, Venus, Mars, and outer-planet retrogrades without treating them as disasters."
+  description="Retrograde motion is a trick of perspective. What Mercury, Mars, and outer-planet retrogrades mean in astrology, with every 2027 retrograde date."
   path="/explore/retrogrades/"
   breadcrumbs={crumbs}
 >
@@ -60,6 +62,14 @@ const motionStages = [
           <p>Astrologers may associate the period with review, return, reconsideration, revision, or a less straightforward expression of the planet involved.</p>
         </article>
       </div>
+
+      <h2 id="retrogrades-2027">Retrogrades in 2027</h2>
+      <p>
+        These are the retrograde periods that touch 2027, in US Central dates. Each link goes to my
+        note on that cycle. Venus is not retrograde at any point in 2027, and Jupiter,
+        already retrograde as the year begins, turns direct on April 12.
+      </p>
+      <RetrogradeTable year={2027} />
 
       <h2>The astronomy</h2>
       <p>

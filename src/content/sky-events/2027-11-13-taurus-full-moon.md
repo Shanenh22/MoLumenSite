@@ -2,6 +2,8 @@
 title: "Full Moon in Taurus"
 eventType: lunation
 start: 2027-11-13
+exactAt: 2027-11-14T03:26:00Z
+position: "21°31′ Taurus"
 timezone: "America/Chicago"
 planets: ["Sun", "Moon"]
 sign: "Taurus"

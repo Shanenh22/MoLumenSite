@@ -9,7 +9,7 @@ https://molumen.shanenh.workers.dev/
 - Build command: `npm run build` · Deploy command: `npx wrangler deploy` · Path: `/`
 - Non-production branches build with `npx wrangler versions upload` (preview deploys).
 - Every push to `main` auto-deploys staging.
-- The deploy workflow also rebuilds every July 1 so owner-reviewed future Current Sky content can cross a scheduled publication gate without requiring a manual content edit that morning.
+- The deploy workflow also rebuilds every morning (11:15 UTC). Upcoming dates, the archive and the Rising Sign Guide are filtered at build time, and owner-reviewed future Current Sky content crosses its publication gate the same way. It publishes only what is already on `main`.
 
 ## Environment variables
 
