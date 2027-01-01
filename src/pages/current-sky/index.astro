@@ -58,8 +58,8 @@ const crumbs = [{ label: 'Current Sky', href: '/current-sky/' }];
         <p class="eyebrow">The sky right now</p>
         <h1>Current sky</h1>
         <p class="lede">
-          See what is changing next, when it changes, and what I find worth noticing about it. The
-          dates and positions are astronomy; the interpretation is astrology. I keep those two
+          What the moon and planets are doing now and next, and what I find worth noticing about it.
+          The dates and positions are astronomy; the interpretation is astrology. I keep those two
           things distinct on purpose.
         </p>
       </div>
@@ -162,9 +162,12 @@ const crumbs = [{ label: 'Current Sky', href: '/current-sky/' }];
       </div>
       <p class="visually-hidden" aria-live="polite" data-sky-status></p>
 
-      {[...byMonth.entries()].map(([month, monthEvents]) => (
-        <section data-month>
-          <h2>{month}</h2>
+      {[...byMonth.entries()].map(([month, monthEvents], index) => (
+        <details class="sky-month" data-month open={index < 2}>
+          <summary>
+            <h2>{month}</h2>
+            <span class="card__meta">{monthEvents.length} event{monthEvents.length === 1 ? '' : 's'}</span>
+          </summary>
           <ol class="timeline" style="margin-bottom: var(--space-8);">
             {monthEvents.map((e) => (
               <li
@@ -182,7 +185,7 @@ const crumbs = [{ label: 'Current Sky', href: '/current-sky/' }];
               </li>
             ))}
           </ol>
-        </section>
+        </details>
       ))}
 
       {events.length === 0 && (
@@ -276,7 +279,7 @@ const crumbs = [{ label: 'Current Sky', href: '/current-sky/' }];
   const bar = document.querySelector<HTMLElement>('[data-sky-filters]');
   const buttons = bar?.querySelectorAll<HTMLButtonElement>('button') ?? [];
   const items = document.querySelectorAll<HTMLElement>('[data-event-type]');
-  const months = document.querySelectorAll<HTMLElement>('[data-month]');
+  const months = document.querySelectorAll<HTMLDetailsElement>('[data-month]');
   const status = document.querySelector<HTMLElement>('[data-sky-status]');
 
   function applyFilter(filter: string, today: string, announce = false) {
@@ -289,6 +292,15 @@ const crumbs = [{ label: 'Current Sky', href: '/current-sky/' }];
     months.forEach((m) => {
       m.hidden = [...m.querySelectorAll<HTMLElement>('[data-event-type]')].every((li) => li.hidden);
     });
+    // A filter is a request to see matches, so open the months that have them.
+    if (announce) {
+      let visible = 0;
+      months.forEach((m) => {
+        if (m.hidden) return;
+        m.open = filter !== 'all' || visible < 2;
+        visible += 1;
+      });
+    }
     if (announce && status) status.textContent = `${shown} event${shown === 1 ? '' : 's'} shown`;
   }
 
@@ -347,6 +359,36 @@ const crumbs = [{ label: 'Current Sky', href: '/current-sky/' }];
     gap: var(--space-1) var(--space-4);
     align-items: baseline;
     padding-block: var(--space-2);
+  }
+  .sky-month {
+    border-bottom: var(--border-hairline);
+  }
+  .sky-month summary {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 56px;
+    cursor: pointer;
+    list-style: none;
+  }
+  .sky-month summary::-webkit-details-marker {
+    display: none;
+  }
+  .sky-month summary::before {
+    content: '+';
+    width: 1ch;
+    font-size: var(--text-xl);
+    color: var(--color-teal);
+  }
+  .sky-month[open] summary::before {
+    content: '−';
+  }
+  .sky-month h2 {
+    margin: 0;
+    font-size: var(--text-xl);
+  }
+  .sky-month .timeline {
+    margin-top: var(--space-4);
   }
   .current-sky-actions {
     display: flex;

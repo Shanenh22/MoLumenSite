@@ -3,9 +3,10 @@
  * Rising-sign display preference, not a profile.
  *
  * Desktop shows all twelve signs and moves the selected sign first. Mobile uses
- * a native select and shows only the selected card so the reader does not have
- * to scroll through eleven unrelated horoscopes. Choosing "Show all signs"
- * restores the complete set. The preference is remembered on the device.
+ * a native select: nothing but a prompt until a sign is chosen, then only that
+ * card, so nobody scrolls through eleven unrelated horoscopes. "Show all signs"
+ * shows the complete set. The preference is remembered on the device. Without
+ * JavaScript every card is visible.
  *
  * Reordering moves DOM nodes; it never uses CSS `order`, so reading, visual,
  * and tab order remain aligned.
@@ -42,10 +43,15 @@ const signs = ZODIAC.map((name) => ({ name, slug: name.toLowerCase() }));
   <div class="rising-picker__select">
     <label class="visually-hidden" for={`rising-select-${context}`}>Choose your rising sign</label>
     <select id={`rising-select-${context}`} data-rising-select aria-labelledby={`rising-prompt-${context}`}>
-      <option value="">Show all signs</option>
+      <option value="">Choose your sign</option>
       {signs.map((s) => <option value={s.slug}>{s.name}</option>)}
+      <option value="all">Show all signs</option>
     </select>
   </div>
+
+  <p class="rising-picker__wait" data-rising-wait hidden>
+    Choose your sign to see your note.
+  </p>
 
   <div class="rising-picker__state" data-rising-state hidden>
     <span data-rising-state-text></span>
@@ -80,8 +86,19 @@ const signs = ZODIAC.map((name) => ({ name, slug: name.toLowerCase() }));
     text-underline-offset: 0.2em;
   }
 
+  @media (min-width: 768px) {
+    .rising-picker__wait {
+      display: none;
+    }
+  }
+</style>
+
+{/* Global on purpose: the card grids live in other components, so scoped
+    selectors never reached them and the phone view showed all twelve cards. */}
+<style is:global>
   @media (max-width: 767px) {
-    [data-rising-grid][data-has-rising='true'] > [data-sign]:not(.is-yours) {
+    [data-rising-grid][data-has-rising='true'] > [data-sign]:not(.is-yours),
+    [data-rising-grid][data-has-rising='waiting'] > [data-sign] {
       display: none;
     }
 
@@ -102,6 +119,8 @@ const signs = ZODIAC.map((name) => ({ name, slug: name.toLowerCase() }));
     const clear = picker.querySelector<HTMLButtonElement>('[data-rising-clear]')!;
     const state = picker.querySelector<HTMLElement>('[data-rising-state]')!;
     const stateText = picker.querySelector<HTMLElement>('[data-rising-state-text]')!;
+    const wait = picker.querySelector<HTMLElement>('[data-rising-wait]')!;
+    const phone = window.matchMedia('(max-width: 767px)');
     const status = picker.querySelector<HTMLElement>('[data-rising-status]')!;
 
     const track = (event: string, params: Record<string, string> = {}) =>
@@ -110,12 +129,15 @@ const signs = ZODIAC.map((name) => ({ name, slug: name.toLowerCase() }));
     const grids = () => document.querySelectorAll<HTMLElement>('[data-rising-grid]');
     const capitalise = (slug: string) => slug.charAt(0).toUpperCase() + slug.slice(1);
 
-    function apply(slug: string | null, announce: boolean) {
+    function apply(slug: string | null, announce: boolean, showAll = false) {
       chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.rising === slug)));
-      select.value = slug ?? '';
+      select.value = slug ?? (showAll ? 'all' : '');
+      wait.hidden = Boolean(slug) || showAll;
       state.hidden = !slug;
       stateText.textContent = slug
-        ? `${capitalise(slug)} rising is shown first. All other signs are still listed.`
+        ? phone.matches
+          ? `Showing ${capitalise(slug)} rising.`
+          : `${capitalise(slug)} rising is shown first. All other signs are still listed.`
         : '';
 
       grids().forEach((grid) => {
@@ -130,7 +152,7 @@ const signs = ZODIAC.map((name) => ({ name, slug: name.toLowerCase() }));
           const badge = card.querySelector<HTMLElement>('[data-yours-badge]');
           if (badge) badge.hidden = !mine;
         });
-        grid.dataset.hasRising = slug ? 'true' : 'false';
+        grid.dataset.hasRising = slug ? 'true' : showAll ? 'false' : 'waiting';
         if (!slug) return;
         const mine = cards.find((c) => c.dataset.sign === slug);
         if (mine) grid.insertBefore(mine, grid.firstChild);
@@ -138,7 +160,9 @@ const signs = ZODIAC.map((name) => ({ name, slug: name.toLowerCase() }));
 
       if (announce) {
         status.textContent = slug
-          ? `${capitalise(slug)} rising selected. The other signs are still listed.`
+          ? phone.matches
+            ? `${capitalise(slug)} rising selected.`
+            : `${capitalise(slug)} rising selected. The other signs are still listed.`
           : 'Rising-sign preference cleared. Showing all twelve rising signs.';
       }
     }
@@ -157,7 +181,7 @@ const signs = ZODIAC.map((name) => ({ name, slug: name.toLowerCase() }));
 
     function clearPreference() {
       clearRising();
-      apply(null, true);
+      apply(null, true, true);
       track('rising_sign_cleared', { context });
     }
 
@@ -165,7 +189,7 @@ const signs = ZODIAC.map((name) => ({ name, slug: name.toLowerCase() }));
       chip.addEventListener('click', () => choose(chip.dataset.rising!, 'chip')),
     );
     select.addEventListener('change', () => {
-      if (select.value === '') clearPreference();
+      if (select.value === '' || select.value === 'all') clearPreference();
       else choose(select.value, 'select');
     });
     clear.addEventListener('click', clearPreference);

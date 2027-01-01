@@ -60,6 +60,8 @@ expectIncluded('relationship astrology', '/explore/relationships/', 5);
 expectIncluded('relationship reading', '/readings/relationship/', 5);
 expectIncluded('cancellation', '/booking-policy/', 5);
 expectIncluded('refund', '/booking-policy/', 8);
+expectIncluded('horoscope', '/horoscopes/', 3);
+expectIncluded('cost', '/readings/', 5);
 expectIncluded('recording', '/booking-policy/', 8);
 expectIncluded('career purpose', '/explore/personal-purpose/', 8);
 

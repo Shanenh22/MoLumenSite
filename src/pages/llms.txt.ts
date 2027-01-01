@@ -96,7 +96,7 @@ ${serviceLines.join("\n")}
 
 - [Current sky](${site.url}/current-sky/): shared planetary cycles and events, with astronomy and interpretation kept distinct
 - [Sky calendar](${site.url}/current-sky/calendar/): dates for the Current Sky event set
-- [Rising Sign Guide](${site.url}/horoscopes/): broad rising-sign whole-sign-house lenses, not individualized forecasts
+- [Horoscopes by rising sign](${site.url}/horoscopes/): broad rising-sign whole-sign-house lenses, not individualized forecasts
 - [The sky in 2027](${site.url}/current-sky/the-sky-in-2027/): this year's eclipses, retrogrades, and longer cycles
 - [The sky in 2026](${site.url}/current-sky/the-sky-in-2026/): last year in overview
 - [Archive](${site.url}/current-sky/archive/): earlier Current Sky writing

@@ -460,6 +460,7 @@ details.faq .faq__body {
 .nav-desktop a,
 .nav-desktop button {
   display: inline-flex;
+  min-height: 44px;
   align-items: center;
   gap: 0.3em;
   padding: var(--space-2) var(--space-3);
@@ -507,7 +508,7 @@ details.faq .faq__body {
   display: block;
 }
 .nav-desktop .submenu a {
-  display: block;
+  display: flex;
   width: 100%;
   font-size: 0.92rem;
 }
@@ -689,6 +690,11 @@ details.faq .faq__body {
   min-height: 48px;
   padding-inline-start: calc(var(--space-4) + 30px);
   color: var(--color-stone);
+}
+.mobile-nav a[aria-current="page"] {
+  color: var(--color-gold-soft);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
 }
 .mobile-nav .brand,
 .mobile-nav .nav-toggle {
@@ -3790,5 +3796,38 @@ td > a:only-child {
 @media (max-width: 640px) {
   .hero--home::before {
     background-image: var(--hero-image-small, var(--hero-image));
+  }
+}
+
+/* Phone rhythm. Desktop spacing stacked up to an extra screen per page. */
+@media (max-width: 767px) {
+  .section {
+    padding-block: var(--space-10);
+  }
+  .card > * {
+    margin-block: 0;
+  }
+  .site-footer {
+    margin-top: 0;
+    padding-top: var(--space-10);
+  }
+  .footer-phone-skip {
+    display: none;
+  }
+}
+
+/* Landscape phones: a tall sticky header and banner left half a screen. */
+@media (max-height: 500px) and (max-width: 980px) {
+  .site-header {
+    position: static;
+  }
+  .consent {
+    padding: var(--space-2);
+  }
+  .consent__inner {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-4);
   }
 }

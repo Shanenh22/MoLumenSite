@@ -13,7 +13,7 @@ const groups = [
   {
     title: 'Before you book',
     intro: 'The questions that usually decide whether a reading feels like the right next step.',
-    match: (q: string) => /which reading|online readings|what actually happens/i.test(q),
+    match: (q: string) => /which reading|online readings|what actually happens|cancel/i.test(q),
   },
   {
     title: 'Your chart & birth time',
@@ -32,7 +32,7 @@ const groups = [
   },
 ];
 const grouped = groups.map((g) => ({ ...g, items: faqs.filter((f) => g.match(f.data.question)) }));
-const crumbs = [{ label: 'FAQs', href: '/frequently-asked-questions/' }];
+const crumbs = [{ label: 'Readings', href: '/readings/' }, { label: 'FAQs', href: '/frequently-asked-questions/' }];
 const schema = [
   {
     '@context': 'https://schema.org',
@@ -115,7 +115,7 @@ const schema = [
   <CTABand
     heading="Still deciding whether a reading fits?"
     body="Tell me what is bringing you here and the Reading Finder will point you toward the most likely fit and explain why."
-    buttonLabel="Try the Reading Finder"
+    buttonLabel="Find Your Reading"
     buttonHref="/reading-finder/"
     secondaryLabel="See what a reading is actually like"
     secondaryHref="/how-readings-work/"

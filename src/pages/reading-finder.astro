@@ -63,12 +63,12 @@ const eventHrefs = Object.fromEntries(
   services.flatMap((s) => bookingActions(s.data).map((a) => [a.event, a.href]))
 );
 
-const crumbs = [{ label: 'Reading Finder', href: '/reading-finder/' }];
+const crumbs = [{ label: 'Readings', href: '/readings/' }, { label: 'Find Your Reading', href: '/reading-finder/' }];
 ---
 
 <BaseLayout
   title="Reading Finder, which astrology reading fits you?"
-  description="Answer five quick questions about what brings you here and get Mo's suggestion for which astrology reading may fit. No account, nothing stored, no pressure."
+  description="Answer a few quick questions about what brings you here and get Mo's suggestion for which astrology reading may fit. No account, nothing stored, no pressure."
   path="/reading-finder/"
   breadcrumbs={crumbs}
 >
@@ -79,7 +79,7 @@ const crumbs = [{ label: 'Reading Finder', href: '/reading-finder/' }];
       <p class="eyebrow">A little help choosing</p>
       <h1>Find your reading</h1>
       <p class="lede">
-        Five quick questions about what brings you here, followed by the reading I would suggest
+        A few quick questions about what brings you here, followed by the reading I would suggest
         and why. Your answers stay in your browser; nothing is stored or sent to me unless you
         choose to send it.
       </p>
@@ -152,11 +152,11 @@ const crumbs = [{ label: 'Reading Finder', href: '/reading-finder/' }];
               <legend>How much time feels right?</legend>
               <label class="choice"
                 ><input type="radio" name="depth" value="full" />
-                <span>I'd like more room for the conversation (90 minutes)</span></label
+                <span>I'd like more room for the conversation (90 minutes, $200)</span></label
               >
               <label class="choice"
                 ><input type="radio" name="depth" value="focused" />
-                <span>A solid first reading feels right for now (60 minutes)</span></label
+                <span>A solid first reading feels right for now (60 minutes, $150)</span></label
               >
               <label class="choice"
                 ><input type="radio" name="depth" value="unsure" />
@@ -213,29 +213,11 @@ const crumbs = [{ label: 'Reading Finder', href: '/reading-finder/' }];
             </fieldset>
           </div>
 
-          <div data-step="when" hidden>
-            <fieldset>
-              <legend>When are you hoping to do this?</legend>
-              <label class="choice"
-                ><input type="radio" name="when" value="soon" />
-                <span>Soon: in the next few weeks</span></label
-              >
-              <label class="choice"
-                ><input type="radio" name="when" value="months" />
-                <span>Sometime in the next few months</span></label
-              >
-              <label class="choice"
-                ><input type="radio" name="when" value="exploring" />
-                <span>No timeline. I'm still deciding whether a reading is for me</span></label
-              >
-            </fieldset>
-          </div>
-
           <div class="finder__controls">
             <button type="button" class="btn btn--ghost" data-back hidden>Back</button>
             <button type="button" class="btn btn--primary" data-next>Next</button>
             <button type="button" class="btn btn--ghost" data-restart hidden>Start over</button>
-            <span class="finder__progress" data-progress>Question 1 of 5</span>
+            <span class="finder__progress" data-progress>Question 1 of 4</span>
           </div>
         </form>
 
@@ -300,9 +282,12 @@ const crumbs = [{ label: 'Reading Finder', href: '/reading-finder/' }];
     function nextStepId(): string | null {
       const current = path[path.length - 1];
       if (current === 'focus') return 'who';
-      if (current === 'who') return answer('who') === 'established' ? 'est-need' : 'depth';
+      if (current === 'who') {
+        // A relationship reading has one length, so there is nothing more to choose.
+        if (answer('focus') === 'relationship') return 'birthtime';
+        return answer('who') === 'established' ? 'est-need' : 'depth';
+      }
       if (current === 'depth' || current === 'est-need') return 'birthtime';
-      if (current === 'birthtime') return 'when';
       return null;
     }
 
@@ -399,8 +384,8 @@ const crumbs = [{ label: 'Reading Finder', href: '/reading-finder/' }];
       const idx = path.indexOf(stepId);
       backBtn.hidden = idx === 0;
       restartBtn.hidden = idx === 0;
-      nextBtn.textContent = stepId === 'when' ? 'Show me what you’d suggest' : 'Next';
-      progress.textContent = `Question ${idx + 1} of 5`;
+      nextBtn.textContent = stepId === 'birthtime' ? 'Show me what you’d suggest' : 'Next';
+      progress.textContent = `Question ${idx + 1} of ${answer('focus') === 'relationship' && idx > 0 ? 3 : 4}`;
       trackStep(stepId, idx);
       stepEls[stepId].querySelector<HTMLInputElement>('input')?.focus();
     }
@@ -446,12 +431,10 @@ const crumbs = [{ label: 'Reading Finder', href: '/reading-finder/' }];
       const a = alt ? services[alt] : null;
       const bookHref = (book && eventHrefs[book]) || p.bookHref;
       const bookLabel = book ? 'Book this reading' : p.bookLabel;
-      const when = answer('when');
       const birth = answer('birthtime');
 
       track('reading_finder_complete', { recommendation: primary });
       track('reading_recommendation_view', { service: primary });
-      if (when) track('reading_finder_intent', { intent: when });
 
       Object.values(stepEls).forEach((el) => (el.hidden = true));
       result.hidden = false;
@@ -460,7 +443,6 @@ const crumbs = [{ label: 'Reading Finder', href: '/reading-finder/' }];
       nextBtn.hidden = true;
       progress.textContent = 'Here’s what I’d suggest';
 
-      const ready = when === 'soon';
       const mailBody = [
         'Hi Mo,',
         '',
@@ -471,12 +453,6 @@ const crumbs = [{ label: 'Reading Finder', href: '/reading-finder/' }];
         '• Worked together before: ' + (answer('who') === 'established' ? 'yes' : 'no'),
         '• Birth time: ' +
           (birth === 'yes' ? 'I have it' : birth === 'approx' ? 'roughly' : "don't have it"),
-        '• Timing: ' +
-          (when === 'soon'
-            ? 'in the next few weeks'
-            : when === 'months'
-              ? 'in the next few months'
-              : 'still deciding'),
         '',
         'My question is:',
         '',
@@ -501,22 +477,17 @@ const crumbs = [{ label: 'Reading Finder', href: '/reading-finder/' }];
           <dt>You'll need</dt><dd>${esc(p.birth)}</dd>
         </dl>
         <div class="finder__exits">
-          <a class="btn ${ready ? 'btn--primary' : 'btn--ghost'}" href="${bookHref}">${esc(bookLabel)}</a>
-          <a class="btn ${ready ? 'btn--ghost' : 'btn--primary'}" href="${mailto}">Send this to me first</a>
+          <a class="btn btn--primary" href="${bookHref}">${esc(bookLabel)}</a>
+          <a class="btn btn--ghost" href="${mailto}">Send this to me first</a>
           <a class="btn btn--ghost" href="/readings/${p.slug}/">Full details</a>
         </div>
         <p class="card__meta">
           “Send this to me” opens your own email with your answers filled in, so you can add the
           actual question before you decide anything. Nothing is sent until you press send.
         </p>
-        ${a ? `<p>Also worth a look: <a href="/readings/${a.slug}/">${esc(a.name)}</a>: ${esc(a.purpose)}</p>` : ''}
-        ${
-          when === 'exploring'
-            ? `<p>If you're still deciding, there is no reason to rush into a reading. <a href="/current-sky/">Current Sky</a>, <a href="/explore/">Explore Astrology</a>, and the newsletter are all ways to spend more time with how I approach the subject first.</p>`
-            : ''
-        }`;
+        ${a ? `<p>Also worth a look: <a href="/readings/${a.slug}/">${esc(a.name)}</a>: ${esc(a.purpose)}</p>` : ''}`;
       const nurture = document.querySelector<HTMLElement>('[data-finder-nurture]');
-      if (nurture) nurture.hidden = when !== 'exploring';
+      if (nurture) nurture.hidden = false;
 
       result.querySelector('h2')?.setAttribute('tabindex', '-1');
       (result.querySelector('h2') as HTMLElement)?.focus();

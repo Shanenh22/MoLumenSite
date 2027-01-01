@@ -5,7 +5,7 @@ import CTABand from '../components/CTABand.astro';
 import { scenes } from '../config/images';
 import { site } from '../config/site';
 
-const crumbs = [{ label: 'Find your birth time', href: '/birth-time/' }];
+const crumbs = [{ label: 'Learn Astrology', href: '/explore/' }, { label: 'Find Your Birth Time', href: '/birth-time/' }];
 const description = 'Where a birth time is recorded, how to request it, what to ask relatives, and how much precision actually matters. Plus what a reading can still do when the time is uncertain.';
 const schema = [
   {
@@ -44,6 +44,7 @@ const schema = [
       <p class="eyebrow">Go straight to your situation</p>
       <h2>What do you know right now?</h2>
       <div class="grid grid--3" style="margin-top: var(--space-6);">
+        <a class="card birth-time-route" href="#rising-sign"><strong>I want my rising sign</strong><span>I have my birth details. Show me how to find it.</span></a>
         <a class="card birth-time-route" href="#accuracy"><strong>I have a time</strong><span>I want to know whether it is accurate enough.</span></a>
         <a class="card birth-time-route" href="#records"><strong>I want the official record</strong><span>Show me where to look and what to request.</span></a>
         <a class="card birth-time-route" href="#family"><strong>I only have family memory</strong><span>Help me ask better questions and keep track of uncertainty.</span></a>
@@ -51,6 +52,22 @@ const schema = [
         <a class="card birth-time-route" href="#unknown"><strong>I have no birth time</strong><span>Tell me what a chart can still do reliably.</span></a>
         <a class="card birth-time-route" href="/birth-time-toolkit/#confidence-check"><strong>I want a quick confidence check</strong><span>Three questions, about ninety seconds.</span></a>
       </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose flow">
+      <h2 id="rising-sign">How to find your rising sign</h2>
+      <ol>
+        <li>Gather your birth date, the city you were born in, and your birth time, as exact as you can.</li>
+        <li>Enter them into any free online birth chart calculator.</li>
+        <li>Look for "Ascendant," "ASC," or "Rising." The sign next to it is your rising sign.</li>
+      </ol>
+      <p>
+        No birth time? Then the rising sign cannot be known for certain, and I would leave it open
+        rather than guess. You can still read the rest of these pages, and
+        <a href="#unknown">you can still have a reading</a>.
+      </p>
     </div>
   </section>
 

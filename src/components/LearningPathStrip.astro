@@ -1,0 +1,51 @@
+---
+/** Keeps a beginner on the nine-step path instead of losing it after step one. */
+import { learningPath } from '../data/learning-path';
+const index = learningPath.findIndex((s) => s.href === Astro.url.pathname);
+const next = learningPath[index + 1];
+---
+
+{
+  index >= 0 && (
+    <nav class="path-strip" aria-label="Beginner learning path">
+      <div class="container">
+        <p>
+          <strong>
+            Step {index + 1} of {learningPath.length}
+          </strong>{' '}
+          in the beginner path
+        </p>
+        {next && (
+          <a class="btn btn--primary" href={next.href}>
+            Next: {next.title} →
+          </a>
+        )}
+        <a class="path-strip__back" href="/start-here/">
+          See all nine steps
+        </a>
+      </div>
+    </nav>
+  )
+}
+
+<style>
+  .path-strip {
+    border-block: var(--border-hairline);
+    background: var(--color-teal-tint);
+    padding-block: var(--space-5);
+  }
+  .path-strip .container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-5);
+  }
+  .path-strip p {
+    margin: 0;
+  }
+  .path-strip__back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+</style>

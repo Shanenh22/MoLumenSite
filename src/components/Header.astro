@@ -1,5 +1,7 @@
 ---
+import { getCollection } from 'astro:content';
 import { primaryNav, ctaNav } from '../config/navigation';
+import { finalCtaAction } from '../config/booking.ts';
 import Icon from './Icon.astro';
 import LogoMark from './LogoMark.astro';
 const current = Astro.url.pathname;
@@ -8,12 +10,22 @@ const isWithin = (href?: string) =>
 const navState = (href?: string) =>
   href && current === href ? 'page' : isWithin(href) ? 'location' : undefined;
 const groupIsCurrent = (group: (typeof primaryNav)[number]) =>
-  isWithin(group.href) || Boolean(group.children?.some((link) => isWithin(link.href)));
+  isWithin(group.href) ||
+  Boolean(group.children?.some((link) => isWithin(link.href))) ||
+  Boolean(group.match?.some((href) => isWithin(href)));
+/**
+ * On a reading's own page the header button books that reading. Without this it
+ * opened /book/ with the natal reading selected, whatever page you came from.
+ */
+const currentReading = (await getCollection('services')).find(
+  (s) => current === `/readings/${s.data.slug}/`
+);
+const bookHref = currentReading ? finalCtaAction(currentReading.data).href : ctaNav.href;
 const navIcons: Record<string, string> = {
   Readings: 'chart',
-  'Explore Astrology': 'book',
+  'Learn Astrology': 'book',
   'Current Sky': 'moon',
-  'From Mo': 'sun',
+  'About Mo': 'sun',
 };
 ---
 
@@ -61,7 +73,7 @@ const navIcons: Record<string, string> = {
       <span>Search</span>
     </a>
 
-    <a class="btn btn--accent header-cta" href={ctaNav.href} aria-label={ctaNav.label}>
+    <a class="btn btn--accent header-cta" href={bookHref} aria-label={ctaNav.label}>
       <span class="header-cta__long">{ctaNav.label}</span>
       <span class="header-cta__short">Book</span>
     </a>
@@ -137,7 +149,7 @@ const navIcons: Record<string, string> = {
         </svg>
         Search the site
       </a>
-      <a class="btn btn--accent mobile-nav__book" href={ctaNav.href}>{ctaNav.label}</a>
+      <a class="btn btn--accent mobile-nav__book" href={bookHref}>{ctaNav.label}</a>
     </div>
   </dialog>
 </header>
@@ -157,6 +169,15 @@ const navIcons: Record<string, string> = {
       btn.setAttribute('aria-expanded', String(!open));
     });
   });
+  // Tabbing out of an open menu closes it.
+  groups.forEach((li) =>
+    li.addEventListener('focusout', (e) => {
+      const next = e.relatedTarget as Node | null;
+      if (!next || li.contains(next)) return;
+      li.dataset.open = 'false';
+      li.querySelector('button')!.setAttribute('aria-expanded', 'false');
+    })
+  );
   document.addEventListener('click', (e) => {
     if (!(e.target as Element).closest('[data-nav-group]')) {
       groups.forEach((g) => {

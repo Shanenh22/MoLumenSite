@@ -16,7 +16,7 @@ const i = aspects.findIndex((x) => x.slug === a.slug);
 const prev = aspects[(i + aspects.length - 1) % aspects.length];
 const next = aspects[(i + 1) % aspects.length];
 const crumbs = [
-  { label: 'Explore Astrology', href: '/explore/' },
+  { label: 'Learn Astrology', href: '/explore/' },
   { label: 'Aspects', href: '/explore/aspects/' },
   { label: a.name, href: `/explore/aspects/${a.slug}/` },
 ];
@@ -90,7 +90,7 @@ const breakImage = bandFor(a.slug, 5);
     </div>
   </section>
 
-  <CTABand heading={`The ${a.name} is one relationship in a larger system`} body="Name the planets first, then the relationship, then the larger chart. Geometry gives structure; synthesis gives it meaning." buttonLabel="Explore the Aspects" buttonHref="/explore/aspects/" secondaryLabel="Practice combining the pieces" secondaryHref="/tools/explore-your-chart/" />
+  <CTABand heading={`The ${a.name} is one relationship in a larger system`} body="Name the planets first, then the relationship, then the larger chart. Geometry gives structure; synthesis gives it meaning." buttonLabel="Explore the Aspects" buttonHref="/explore/aspects/" secondaryLabel="Try the Interactive Chart Guide" secondaryHref="/tools/explore-your-chart/" />
 </BaseLayout>
 
 <style>

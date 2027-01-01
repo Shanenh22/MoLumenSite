@@ -104,6 +104,8 @@ const moonKind = (t: string) => (/new moon/i.test(t) ? 'New moon' : 'Full moon')
       <RetrogradeTable year={2027} />
 
       <h2 id="moons">New and full moons in 2027</h2>
+      <details class="faq">
+        <summary>Show all 25 dates and times</summary>
       <div class="table-scroll table-scroll--fit" tabindex="0" role="region" aria-label="New and full moons in 2027">
         <table>
           <thead><tr><th scope="col">Date</th><th scope="col">Exact (Central)</th><th scope="col">Moon</th><th scope="col">Position</th></tr></thead>
@@ -119,6 +121,7 @@ const moonKind = (t: string) => (/new moon/i.test(t) ? 'New moon' : 'Full moon')
           </tbody>
         </table>
       </div>
+      </details>
       <p class="card__meta">
         Dates and times are US Central. Positions are astronomy; the interpretation below is astrology.
       </p>

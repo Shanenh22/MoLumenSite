@@ -426,6 +426,22 @@ ok(
 await noJs.close();
 
 await ctx.close();
+
+console.log("\nOn a phone, one sign at a time");
+{
+  const phone = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const p = await phone.newPage();
+  await p.goto(EVENT, { waitUntil: "load" });
+  const visible = () =>
+    p.$$eval("[data-rising-grid] [data-sign]", (els) => els.filter((e) => e.offsetParent).length);
+  ok("no cards until a sign is chosen", (await visible()) === 0, `${await visible()}`);
+  await p.selectOption("[data-rising-select]", "libra");
+  ok("only the chosen sign shows", (await visible()) === 1, `${await visible()}`);
+  await p.selectOption("[data-rising-select]", "all");
+  ok("every sign can still be shown", (await visible()) === 12, `${await visible()}`);
+  await phone.close();
+}
+
 await browser.close();
 server.close();
 

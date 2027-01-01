@@ -14,15 +14,23 @@ export function normalizeSearchText(value = '') {
 
 function stem(token) {
   if (token.length > 5 && token.endsWith('ies')) return `${token.slice(0, -3)}y`;
-  if (token.length > 5 && token.endsWith('es')) return token.slice(0, -2);
+  if (token.length > 5 && /(s|x|z|ch|sh)es$/.test(token)) return token.slice(0, -2);
   if (token.length > 4 && token.endsWith('s') && !token.endsWith('ss')) return token.slice(0, -1);
   return token;
 }
 
+/** Everyday words for things the pages call something else. */
+const SYNONYMS = {
+  cost: 'price',
+  fee: 'price',
+  pricing: 'price',
+  rate: 'price',
+};
+
 function queryTokens(query) {
   const raw = normalizeSearchText(query).split(/\s+/).filter(Boolean);
   const useful = raw.filter((token) => !STOPWORDS.has(token));
-  return [...new Set((useful.length ? useful : raw).map(stem))];
+  return [...new Set((useful.length ? useful : raw).map(stem).map((t) => SYNONYMS[t] ?? t))];
 }
 
 function tokenSet(text) {

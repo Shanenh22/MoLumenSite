@@ -13,13 +13,13 @@ const ok = (condition, label, detail = '') => {
 };
 
 const expected = {
-  Readings: ['Reading Finder', 'All Readings', 'How Readings Work', 'FAQs'],
-  'Explore Astrology': ['Start Here', 'Explore All Topics', 'How a Chart Works', 'Interactive Chart Guide', 'Glossary'],
-  'Current Sky': ['Current Sky', 'Rising Sign Guide', 'Sky Calendar'],
-  'From Mo': ['About Mo', 'Blog', 'Newsletter', 'Contact Mo'],
+  Readings: ['All Readings & Prices', 'Find Your Reading', 'How Readings Work', 'FAQs', 'Gift a Reading'],
+  'Learn Astrology': ['Start Here', 'All Topics', 'Blog'],
+  'Current Sky': ["What's Happening Now", 'Calendar', 'Horoscopes by Rising Sign'],
+  'About Mo': ['Meet Mo', 'Training & Credentials', 'Newsletter', 'Contact'],
 };
 
-const footerHeadings = ['Readings', 'Explore Astrology', 'Current Sky', 'From Mo'];
+const footerHeadings = ['Readings', 'Learn Astrology', 'Current Sky', 'About Mo'];
 
 try {
   console.log('\nNavigation — breakpoint handoff');
@@ -66,8 +66,11 @@ try {
   }
   const allDesktopText = JSON.stringify(desktopGroups);
   ok(!allDesktopText.includes('Prepare for Your Reading'), 'post-booking preparation is not promoted as a primary reading choice');
-  ok(!allDesktopText.includes('Credentials'), 'credentials stay available contextually rather than in primary navigation');
-  ok(allDesktopText.includes('Interactive Chart Guide'), 'interactive teaching tool is labeled without implying personal chart calculation');
+  ok(allDesktopText.includes('Gift a Reading'), 'gift buyers can find the gift page from the menu');
+  await desktop.goto(`${URL}readings/relationship/`, { waitUntil: 'load' });
+  const bookFromReading = await desktop.$eval('.header-cta', (a) => a.getAttribute('href'));
+  ok(bookFromReading === '/book/?service=relationship', 'the header button books the reading being viewed', bookFromReading ?? '');
+  await desktop.goto(URL, { waitUntil: 'load' });
 
   const readingsTrigger = desktop.locator('.nav-desktop [data-nav-group]').filter({ hasText: 'Readings' }).locator(':scope > button');
   await readingsTrigger.click();
@@ -104,7 +107,7 @@ try {
   ok(searchAndBook.book, 'mobile menu keeps Book a Reading as the primary action');
 
   const readingsMobile = mobile.locator('.mobile-group').filter({ hasText: 'Readings' });
-  const exploreMobile = mobile.locator('.mobile-group').filter({ hasText: 'Explore Astrology' });
+  const exploreMobile = mobile.locator('.mobile-group').filter({ hasText: 'Learn Astrology' });
   await readingsMobile.click();
   const readingLinks = await mobile.$$eval('#mnav-0 a', (links) => links.map((a) => a.textContent?.trim()));
   ok(JSON.stringify(readingLinks) === JSON.stringify(expected.Readings), 'mobile Readings submenu matches desktop intent', JSON.stringify(readingLinks));
@@ -116,7 +119,7 @@ try {
     readingsHidden: document.querySelector('#mnav-0')?.hidden,
     exploreHidden: document.querySelector('#mnav-1')?.hidden,
   }));
-  ok(JSON.stringify(accordionState.expanded) === JSON.stringify(['Explore Astrology']), 'opening a mobile group closes the previous group', JSON.stringify(accordionState.expanded));
+  ok(JSON.stringify(accordionState.expanded) === JSON.stringify(['Learn Astrology']), 'opening a mobile group closes the previous group', JSON.stringify(accordionState.expanded));
   ok(accordionState.readingsHidden === true && accordionState.exploreHidden === false, 'mobile accordion panels match aria-expanded state');
 
   const mobileFooter = await mobile.$$eval('.footer-nav-mobile summary', (nodes) => nodes.map((node) => node.textContent?.trim()));

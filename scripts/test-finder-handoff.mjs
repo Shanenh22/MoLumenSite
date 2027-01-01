@@ -71,7 +71,7 @@ for (const [slug, expected] of CASES) {
  *
  * The handoff cases above start at /book/ with a query string, so they prove
  * the mapping and nothing about whether the finder still produces those
- * slugs. These walk the real five questions.
+ * slugs. These walk the real questions.
  */
 const ok = (cond, label) => {
   console.log(`  ${cond ? "PASS" : "FAIL"}  ${label}`);
@@ -82,66 +82,66 @@ const ok = (cond, label) => {
 const WALKS = [
   {
     name: "new client, 60 minutes",
-    answers: { focus: "crossroads", who: "new", depth: "focused", birthtime: "yes", when: "soon" },
+    answers: { focus: "crossroads", who: "new", depth: "focused", birthtime: "yes" },
     expectBook: "/book/?service=natal-60",
-    expectNurture: false,
+    expectNurture: true,
   },
   {
     name: "new client, 90 minutes",
-    answers: { focus: "patterns", who: "new", depth: "full", birthtime: "yes", when: "soon" },
+    answers: { focus: "patterns", who: "new", depth: "full", birthtime: "yes" },
     expectBook: "/book/?service=natal-90",
-    expectNurture: false,
+    expectNurture: true,
   },
   {
     name: "new client, unsure of length",
-    answers: { focus: "season", who: "new", depth: "unsure", birthtime: "no", when: "months" },
+    answers: { focus: "season", who: "new", depth: "unsure", birthtime: "no" },
     expectBook: "/book/?service=natal-90",
-    expectNurture: false,
+    expectNurture: true,
   },
   {
     name: "relationship",
-    answers: { focus: "relationship", who: "new", depth: "full", birthtime: "yes", when: "soon" },
+    answers: { focus: "relationship", who: "new", depth: "full", birthtime: "yes" },
     expectBook: "/book/?service=relationship",
-    expectNurture: false,
+    expectNurture: true,
   },
   {
     name: "returning — deeper",
-    answers: { focus: "patterns", who: "established", "est-need": "deeper", birthtime: "yes", when: "soon" },
+    answers: { focus: "patterns", who: "established", "est-need": "deeper", birthtime: "yes" },
     /* Want More Clarity is priced by how recently the natal reading was, and
        the finder never asks. It must send the reader to the priced options
        rather than resolve `want-more-clarity` through /book/'s service map,
        which lands on the $100 within-three-months rate. */
     expectBook: "/readings/want-more-clarity/#options",
     expectBookLabel: "Review booking options",
-    expectNurture: false,
+    expectNurture: true,
   },
   {
     name: "returning — year ahead",
-    answers: { focus: "crossroads", who: "established", "est-need": "year", birthtime: "yes", when: "soon" },
+    answers: { focus: "crossroads", who: "established", "est-need": "year", birthtime: "yes" },
     expectBook: "/book/?service=solar-return",
-    expectNurture: false,
+    expectNurture: true,
   },
   {
     name: "returning — navigating change",
-    answers: { focus: "season", who: "established", "est-need": "change", birthtime: "yes", when: "soon" },
+    answers: { focus: "season", who: "established", "est-need": "change", birthtime: "yes" },
     expectBook: "/book/?service=life-changes",
-    expectNurture: false,
+    expectNurture: true,
   },
   {
     name: "returning — monthly",
-    answers: { focus: "curious", who: "established", "est-need": "monthly", birthtime: "yes", when: "soon" },
+    answers: { focus: "curious", who: "established", "est-need": "monthly", birthtime: "yes" },
     expectBook: "/book/?service=monthly-transits",
-    expectNurture: false,
+    expectNurture: true,
   },
   {
     name: "returning — one topic",
-    answers: { focus: "curious", who: "established", "est-need": "one-topic", birthtime: "yes", when: "soon" },
+    answers: { focus: "curious", who: "established", "est-need": "one-topic", birthtime: "yes" },
     expectBook: "/book/?service=quick-check-in",
-    expectNurture: false,
+    expectNurture: true,
   },
   {
     name: "still exploring — nurture path",
-    answers: { focus: "curious", who: "new", depth: "unsure", birthtime: "approx", when: "exploring" },
+    answers: { focus: "curious", who: "new", depth: "unsure", birthtime: "approx" },
     expectBook: "/book/?service=natal-90",
     expectNurture: true,
   },
@@ -205,11 +205,13 @@ for (const walk of WALKS) {
     `${walk.name}: newsletter nurture ${walk.expectNurture ? "shown" : "hidden"} (got ${r.nurtureVisible})`,
   );
 
-  /* Step analytics. Five questions means five step events, each fired once —
+  /* Step analytics. Each question asked means one step event, each fired once —
      and the payload must never carry an answer, because two of the questions
      are about birth time and personal circumstance. */
   const steps = r.events.filter(([n]) => n === "reading_finder_step");
-  ok(steps.length === 5, `${walk.name}: 5 reading_finder_step events (got ${steps.length})`);
+  // A relationship question has one length, so it skips the depth and need steps.
+  const asked = walk.answers.focus === "relationship" ? 3 : 4;
+  ok(steps.length === asked, `${walk.name}: ${asked} reading_finder_step events (got ${steps.length})`);
   const answerValues = Object.values(walk.answers);
   const stepPayload = JSON.stringify(steps);
   ok(

@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import LearningPathStrip from './LearningPathStrip.astro';
 interface Props {
   heading?: string;
   body?: string;
@@ -114,6 +115,7 @@ const sameTarget = secondaryHref === buttonHref;
 const showSecondary = secondary && !sameTarget;
 ---
 
+<LearningPathStrip />
 <section class="section section--night center">
   <div class="container flow">
     <div class="divider"><Icon name="star" size={18} /></div>

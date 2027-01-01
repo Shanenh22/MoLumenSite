@@ -17,7 +17,7 @@ const prev = houses[(i + houses.length - 1) % houses.length];
 const next = houses[(i + 1) % houses.length];
 const opposite = houses.find((x) => x.name === h.opposite);
 const crumbs = [
-  { label: 'Explore Astrology', href: '/explore/' },
+  { label: 'Learn Astrology', href: '/explore/' },
   { label: 'The 12 Houses', href: '/explore/houses/' },
   { label: h.name, href: `/explore/houses/${h.slug}/` },
 ];

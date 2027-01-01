@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { scenes } from '../config/images';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { site } from '../config/site';
-const crumbs = [{ label: 'Contact', href: '/contact/' }];
+const crumbs = [{ label: 'About Mo', href: '/about/' }, { label: 'Contact', href: '/contact/' }];
 ---
 
 <BaseLayout
@@ -40,7 +40,7 @@ const crumbs = [{ label: 'Contact', href: '/contact/' }];
         <article class="card">
           <h3>Not sure which reading fits?</h3>
           <p>Answer five plain-language questions and see the reading I would point you toward and why.</p>
-          <p style="margin-top: auto;"><a class="btn btn--ghost" href="/reading-finder/">Use the Reading Finder</a></p>
+          <p style="margin-top: auto;"><a class="btn btn--ghost" href="/reading-finder/">Find Your Reading</a></p>
         </article>
         <article class="card">
           <h3>Ready to book?</h3>

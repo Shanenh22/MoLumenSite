@@ -376,6 +376,9 @@ content:
           - name: seoDescription
             label: Google description (optional, 155 characters or fewer)
             type: string
+          - name: bookingLine
+            label: One plain line shown on the booking page
+            type: string
           - name: purpose
             label: Main description
             type: text

@@ -9,6 +9,7 @@
   "slug": "natal",
   "seoTitle": "Natal Chart Reading (Birth Chart Reading) | Mo Lumen",
   "seoDescription": "A live birth chart reading with Mo Lumen by Zoom or phone. 60 minutes $150, 90 minutes $200. Includes a recording and your chart. New clients welcome.",
+  "bookingLine": "Your birth chart, read as a whole. Start here if you're new.",
   "purpose": "A first look at your birth chart as a whole: the patterns that repeat across it, the current conditions surrounding you now, and the questions that become clearer when those pieces are read together.",
   "method": "We begin by looking for the patterns that carry the most weight across the natal chart rather than moving through a list of placements. Then I bring in relevant transits, progressions, and other timing techniques to understand what is especially active now. I explain what I am seeing and why; your questions and lived experience help us refine which possibilities are actually meaningful in your life.",
   "bestFor": [
@@ -37,7 +38,8 @@
       "label": "60 minutes: the essentials",
       "durationLabel": "1 hour",
       "price": 150,
-      "bookingEventId": "natal-60"
+      "bookingEventId": "natal-60",
+      "bookingLine": "The same whole-chart reading, with less time for questions."
     }
   ],
   "audience": "new",

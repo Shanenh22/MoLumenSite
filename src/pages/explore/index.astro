@@ -4,7 +4,7 @@ import { ocean } from '../../config/images';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import CTABand from '../../components/CTABand.astro';
 
-const crumbs = [{ label: 'Explore Astrology', href: '/explore/' }];
+const crumbs = [{ label: 'Learn Astrology', href: '/explore/' }];
 
 const routes = [
   {
@@ -150,8 +150,8 @@ const libraries = [
       <p class="lede">Open a section below to browse the complete reference library.</p>
 
       <div class="explore-library" style="margin-top: var(--space-6);">
-        {libraries.map((library, index) => (
-          <details class="explore-library__group" open={index === 0}>
+        {libraries.map((library) => (
+          <details class="explore-library__group" open={false}>
             <summary>
               <span>{library.title}</span>
               <small>{library.intro}</small>
@@ -176,11 +176,11 @@ const libraries = [
         <p class="eyebrow">Learn by doing</p>
         <h2>See the grammar on a chart wheel</h2>
         <p>
-          The <a href="/tools/explore-your-chart/">chart explorer</a> lets you combine a planet,
+          The <a href="/tools/explore-your-chart/">interactive chart guide</a> lets you combine a planet,
           sign, and house, see what each layer contributes, and then learn why that still is not a
           complete interpretation. No birth data is needed.
         </p>
-        <p><a class="btn btn--ghost" href="/tools/explore-your-chart/">Try the Chart Explorer</a></p>
+        <p><a class="btn btn--ghost" href="/tools/explore-your-chart/">Try the Interactive Chart Guide</a></p>
       </div>
       <div class="flow">
         <p class="eyebrow">See Mo think</p>

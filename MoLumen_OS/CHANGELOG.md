@@ -8,6 +8,12 @@ This file contains only recent, human-useful project highlights. Git history is 
 - Added `seoTitle`/`seoDescription` for events, readings and blog posts; search titles are no longer cut with an ellipsis.
 - Every Explore and blog page now links to a reading. Kit loads only on `/newsletter/` or on click.
 
+## 2027-01-01 — simpler navigation and shorter phone pages
+- Menu relabelled (Readings, Learn Astrology, Current Sky, About Mo) with matching breadcrumbs and headings. "Horoscopes by Rising Sign" awaits Mo's approval.
+- The header Book button now carries the reading being viewed.
+- The phone rising-sign picker shows one sign at a time; its rule was scoped to the wrong component and never applied.
+- Current Sky months collapse after the first two; the Reading Finder dropped the timing question; beginner pages show their step.
+
 ## 2026-08-10 — editorial ecosystem and machine-readable cleanup
 - Recentered public copy around Mo's practice: warm authority without mystique, collaborative astrological synthesis, wonder with complexity, and retained client agency.
 - Reworked the learning journey so Explore teaches and deepens, Current Sky interprets shared cycles, Horoscopes stay a broad rising-sign lens, Blog develops durable ideas, Newsletter remains broader monthly correspondence, and personal questions move toward the Reading Finder rather than directly to checkout.

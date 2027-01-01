@@ -11,6 +11,7 @@ const services = defineCollection({
     seoTitle: z.string().optional(), // complete Google title, 60 characters or fewer
     seoDescription: z.string().optional(), // Google description, 155 characters or fewer
     purpose: z.string(), // plain-English, visitor language
+    bookingLine: z.string().optional(), // one plain line under the name on /book/
     method: z.string(), // astrological method
     bestFor: z.array(z.string()),
     notFor: z.array(z.string()),
@@ -27,6 +28,7 @@ const services = defineCollection({
           price: z.number(),
           bookingEventId: z.string().default(""),
           note: z.string().optional(),
+          bookingLine: z.string().optional(), // overrides the service line on /book/
         }),
       )
       .default([]), // variants of the same reading (e.g. 60/90-minute natal)

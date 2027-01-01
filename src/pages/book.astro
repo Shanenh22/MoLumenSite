@@ -24,6 +24,7 @@ const bookables = services.flatMap((s) =>
         event: o.bookingEventId || s.data.bookingEventId,
         audience: s.data.audience,
         note: o.note ?? '',
+        line: o.bookingLine ?? s.data.bookingLine,
       }))
     : [
         {
@@ -38,6 +39,7 @@ const bookables = services.flatMap((s) =>
           event: s.data.bookingEventId,
           audience: s.data.audience,
           note: '',
+          line: s.data.bookingLine,
         },
       ]
 );
@@ -142,6 +144,7 @@ const groups = [
                         />
                         <span class="choice__body">
                           <span class="choice__name">{b.name}</span>
+                          {b.line && <span class="choice__line">{b.line}</span>}
                           <span class="choice__meta">
                             <span class="choice__tag">{b.duration}</span>
                             <a class="choice__details" href={`/readings/${b.service}/`}>
@@ -158,7 +161,7 @@ const groups = [
             }
           </div>
           <p class="booking-mobile-next">
-            <a class="btn btn--primary" href="#pick-a-time">Choose a time ↓</a>
+            <a class="btn btn--primary" href="#pick-a-time" data-choose-time>Choose a time ↓</a>
           </p>
         </div>
 
@@ -200,6 +203,10 @@ const groups = [
 </BaseLayout>
 
 <script>
+  // On phones this is the one button under the list, so it opens the calendar too.
+  document.querySelector('[data-choose-time]')?.addEventListener('click', () => {
+    document.querySelector<HTMLButtonElement>('[data-load-embed]')?.click();
+  });
   const secondary = document.querySelector<HTMLFieldSetElement>('[data-group-index="1"]');
   if (secondary && window.matchMedia('(max-width: 767px)').matches) {
     requestAnimationFrame(() => {
@@ -233,6 +240,31 @@ const groups = [
 </script>
 
 <style is:global>
+  .choice__line {
+    display: block;
+    font-size: var(--text-sm);
+    font-weight: 400;
+  }
+
+  .choice--book .choice__details {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-block: -10px;
+    padding-inline: var(--space-2);
+  }
+
+  @media (max-width: 767px) {
+    .choice--book {
+      row-gap: var(--space-1);
+      padding-block: var(--space-3);
+    }
+
+    .choice--book .choice__meta {
+      margin-top: 2px;
+    }
+  }
+
   .booking-mobile-next {
     display: none;
   }
@@ -293,9 +325,8 @@ const groups = [
       padding: var(--space-3) var(--space-4);
       border: 1px solid var(--color-teal);
       border-radius: var(--radius-md);
-      background: var(--color-teal);
-      color: #ffffff;
-      box-shadow: 0 2px 10px rgb(15 110 107 / 0.22);
+      background: var(--surface);
+      color: var(--color-teal);
       font-size: var(--text-base);
       font-weight: 700;
     }

@@ -16,7 +16,7 @@ const prev = signs[(i + signs.length - 1) % signs.length];
 const next = signs[(i + 1) % signs.length];
 const opposite = signs.find((x) => x.name === s.opposite);
 const crumbs = [
-  { label: 'Explore Astrology', href: '/explore/' },
+  { label: 'Learn Astrology', href: '/explore/' },
   { label: 'The 12 Signs', href: '/explore/signs/' },
   { label: s.name, href: `/explore/signs/${s.slug}/` },
 ];
@@ -32,6 +32,7 @@ const breakImage = bandFor(s.slug, 5);
         <p class="eyebrow">Sign · How?</p>
         <h1><span aria-hidden="true">{s.glyph}</span> {s.name}</h1>
         <p class="lede">{s.style}</p>
+        <p class="card__meta">Sun season: {s.dates}</p>
       </div>
       <img class="hero__img" src={heroImage.src} srcset={heroImage.srcset} sizes="100vw" alt={heroImage.alt} width={heroImage.width} height={heroImage.height} fetchpriority="high" />
     </div>

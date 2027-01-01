@@ -17,7 +17,7 @@ const i = planets.findIndex((x) => x.slug === p.slug);
 const prev = planets[(i + planets.length - 1) % planets.length];
 const next = planets[(i + 1) % planets.length];
 const crumbs = [
-  { label: 'Explore Astrology', href: '/explore/' },
+  { label: 'Learn Astrology', href: '/explore/' },
   { label: 'The Planets', href: '/explore/planets/' },
   { label: p.name, href: `/explore/planets/${p.slug}/` },
 ];
@@ -111,7 +111,7 @@ const breakImage = bandFor(p.slug, 5);
     body="You now have the function. Add style, area of experience, relationships, and lived context before turning one placement into a conclusion."
     buttonLabel="Explore the Planets"
     buttonHref="/explore/planets/"
-    secondaryLabel="Practice combining the pieces"
+    secondaryLabel="Try the Interactive Chart Guide"
     secondaryHref="/tools/explore-your-chart/"
   />
 </BaseLayout>

@@ -10,6 +10,8 @@ export interface NavLink {
 export interface NavGroup {
   label: string;
   href?: string;
+  /** Pages that belong to this group without being in its menu, so it still highlights. */
+  match?: string[];
   children?: NavLink[];
 }
 
@@ -33,41 +35,48 @@ export const primaryNav: NavGroup[] = [
   {
     label: "Readings",
     href: "/readings/",
+    match: ["/book/", "/prepare-for-your-reading/"],
     children: [
-      { label: "Reading Finder", href: "/reading-finder/" },
-      { label: "All Readings", href: "/readings/" },
+      { label: "All Readings & Prices", href: "/readings/" },
+      { label: "Find Your Reading", href: "/reading-finder/" },
       { label: "How Readings Work", href: "/how-readings-work/" },
       { label: "FAQs", href: "/frequently-asked-questions/" },
+      { label: "Gift a Reading", href: "/readings/gift/" },
     ],
   },
   {
-    label: "Explore Astrology",
+    label: "Learn Astrology",
     href: "/explore/",
+    match: [
+      "/tools/",
+      "/birth-time/",
+      "/birth-time-toolkit/",
+      "/resources/",
+    ],
     children: [
       { label: "Start Here", href: "/start-here/" },
-      { label: "Explore All Topics", href: "/explore/" },
-      { label: "How a Chart Works", href: "/explore/birth-chart-basics/" },
-      { label: "Interactive Chart Guide", href: "/tools/explore-your-chart/" },
-      { label: "Glossary", href: "/explore/glossary/" },
+      { label: "All Topics", href: "/explore/" },
+      { label: "Blog", href: "/blog/" },
     ],
   },
   {
     label: "Current Sky",
     href: "/current-sky/",
     children: [
-      { label: "Current Sky", href: "/current-sky/" },
-      { label: "Rising Sign Guide", href: "/horoscopes/" },
-      { label: "Sky Calendar", href: "/current-sky/calendar/" },
+      { label: "What's Happening Now", href: "/current-sky/" },
+      { label: "Calendar", href: "/current-sky/calendar/" },
+      { label: "Horoscopes by Rising Sign", href: "/horoscopes/" },
     ],
   },
   {
-    label: "From Mo",
+    label: "About Mo",
     href: "/about/",
+    match: ["/approach/"],
     children: [
-      { label: "About Mo", href: "/about/" },
-      { label: "Blog", href: "/blog/" },
+      { label: "Meet Mo", href: "/about/" },
+      { label: "Training & Credentials", href: "/credentials/" },
       { label: "Newsletter", href: "/newsletter/" },
-      { label: "Contact Mo", href: "/contact/" },
+      { label: "Contact", href: "/contact/" },
     ],
   },
 ];
@@ -81,32 +90,34 @@ export const ctaNav: NavLink = { label: "Book a Reading", href: "/book/" };
  */
 export const footerNav: Record<string, NavLink[]> = {
   Readings: [
-    { label: "All Readings", href: "/readings/" },
-    { label: "Reading Finder", href: "/reading-finder/" },
+    { label: "All Readings & Prices", href: "/readings/" },
+    { label: "Find Your Reading", href: "/reading-finder/" },
     { label: "How Readings Work", href: "/how-readings-work/" },
-    { label: "Book a Reading", href: "/book/" },
+    { label: "FAQs", href: "/frequently-asked-questions/" },
     { label: "Gift a Reading", href: "/readings/gift/" },
+    { label: "Book a Reading", href: "/book/" },
   ],
-  "Explore Astrology": [
+  "Learn Astrology": [
     { label: "Start Here", href: "/start-here/" },
-    { label: "Explore All Topics", href: "/explore/" },
+    { label: "All Topics", href: "/explore/" },
+    { label: "Blog", href: "/blog/" },
     { label: "Interactive Chart Guide", href: "/tools/explore-your-chart/" },
+    { label: "Find Your Birth Time", href: "/birth-time/" },
     { label: "Glossary", href: "/explore/glossary/" },
     { label: "Resources", href: "/resources/" },
   ],
   "Current Sky": [
-    { label: "Current Sky", href: "/current-sky/" },
-    { label: "Rising Sign Guide", href: "/horoscopes/" },
-    { label: "Sky Calendar", href: "/current-sky/calendar/" },
+    { label: "What's Happening Now", href: "/current-sky/" },
+    { label: "Calendar", href: "/current-sky/calendar/" },
+    { label: "Horoscopes by Rising Sign", href: "/horoscopes/" },
     { label: "The Sky in 2027", href: "/current-sky/the-sky-in-2027/" },
     { label: "Archive", href: "/current-sky/archive/" },
   ],
-  "From Mo": [
-    { label: "About Mo", href: "/about/" },
-    { label: "Blog", href: "/blog/" },
+  "About Mo": [
+    { label: "Meet Mo", href: "/about/" },
+    { label: "Training & Credentials", href: "/credentials/" },
     { label: "Newsletter", href: "/newsletter/" },
-    { label: "Contact Mo", href: "/contact/" },
-    { label: "Credentials", href: "/credentials/" },
+    { label: "Contact", href: "/contact/" },
   ],
 };
 
@@ -119,6 +130,6 @@ export const policyNav: NavLink[] = [
   { label: "Privacy", href: "/privacy/" },
   { label: "Terms", href: "/terms/" },
   { label: "Disclaimer", href: "/disclaimer/" },
-  { label: "Booking Policy", href: "/booking-policy/" },
+  { label: "Cancel or Reschedule", href: "/booking-policy/" },
   { label: "Accessibility", href: "/accessibility/" },
 ];

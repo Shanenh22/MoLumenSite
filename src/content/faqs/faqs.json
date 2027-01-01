@@ -65,14 +65,14 @@
   {
     "id": "no-birth-time",
     "question": "What if I don't know my birth time?",
-    "answer": "You still have options, and you should not guess. If you want to look for your birth time before booking, the birth-time guide shows where to check, including birth records, hospital records, family documents, and relatives who may remember. When you book, enter the most accurate birth information you have on the intake form and let me know whether the time is exact, approximate, or unknown. An unknown time limits some techniques, especially those involving the rising sign and houses, but other parts of the chart remain useful. We can work with what is reliable and be clear about what remains uncertain.",
+    "answer": "Yes, you can still have a reading, and you should not guess. If you want to look for your birth time before booking, the birth-time guide shows where to check, including birth records, hospital records, family documents, and relatives who may remember. When you book, enter the most accurate birth information you have on the intake form and let me know whether the time is exact, approximate, or unknown. An unknown time limits some techniques, especially those involving the rising sign and houses, but other parts of the chart remain useful. We can work with what is reliable and be clear about what remains uncertain.",
     "scope": "global",
     "order": 4
   },
   {
     "id": "which-reading",
     "question": "Which reading should I start with?",
-    "answer": "First-time clients start with the Natal Chart Reading because it establishes the chart and the lived context that later readings can build on. The Relationship Consultation is also open to new clients when the relationship itself is the reason you are coming. If you have already had your natal reading with me, follow-up options include Want More Clarity, Solar Return, Life Changes, Monthly Transits, and Quick Check-In. The Reading Finder can suggest a place to start in five questions.",
+    "answer": "First-time clients start with the Natal Chart Reading because it establishes the chart and the lived context that later readings can build on. The Relationship Consultation is also open to new clients when the relationship itself is the reason you are coming. If you have already had your natal reading with me, follow-up options include Want More Clarity, Solar Return, Life Changes, Monthly Transits, and Quick Check-In. The Reading Finder can suggest a place to start in a few short questions.",
     "scope": "global",
     "order": 5
   },
@@ -110,5 +110,12 @@
     "answer": "After booking, you will receive a confirmation with your meeting information and preparation notes. At the scheduled time we meet by Zoom or phone; appointment times display in your own time zone when you book. The consultation is conversational and the recording is included.",
     "scope": "global",
     "order": 10
+  },
+  {
+    "id": "cancel-or-reschedule",
+    "question": "How do I cancel or reschedule?",
+    "answer": "Use the link in your confirmation email. There is no charge up to 48 hours before your session. Inside 48 hours, email mo@molumen.com. The booking policy has the full terms.",
+    "scope": "global",
+    "order": 11
   }
 ]
